@@ -1,0 +1,181 @@
+export type Locale = 'en' | 'ru';
+
+export type OperativeRole = 'CLIENT' | 'CREATOR' | 'OPERATIVE';
+
+export type RpgClassId = 'CYBER_ATHLETE' | 'CONTENT_ARCHITECT' | 'SOLO_SURVIVOR';
+
+export type BuffCardId =
+  | 'overclocked_timeline'
+  | 'endurance_core'
+  | 'night_ops'
+  | 'alpha_creator';
+
+export type RewardBonusId =
+  | 'NIX_DROP_10'
+  | 'SECRET_SFX_DROP'
+  | 'BRO_BAZA_PASS'
+  | 'NIXZZON_WALLPAPERS';
+
+export type BeaconId = 'profile' | 'hero_video' | 'codex' | 'card_drop';
+
+export type QuestId =
+  | 'explore_sections'
+  | 'toggle_comms'
+  | 'hero_recon'
+  | 'class_calibration'
+  | 'watch_transmission'
+  | 'arsenal_inspect'
+  | 'card_drop';
+
+export interface Achievement {
+  id: string;
+  titleEn: string;
+  titleRu: string;
+  descEn: string;
+  descRu: string;
+  xp: number;
+  questId?: QuestId;
+}
+
+export interface ActivityLogEntry {
+  id: string;
+  timestamp: string;
+  actionEn: string;
+  actionRu: string;
+  xpDelta?: number;
+}
+
+export interface OperativeInventory {
+  cards: BuffCardId[];
+  bonuses: RewardBonusId[];
+}
+
+export interface OperativeProfile {
+  callsign: string;
+  role: OperativeRole;
+  avatarId: number;
+  rpgClass: RpgClassId | null;
+  drawnCard: BuffCardId | null;
+  callingCardIndex: number;
+  testedBeacons: BeaconId[];
+  xp: number;
+  level: number;
+  unlockedAchievements: string[];
+  completedQuests: QuestId[];
+  visitedSections: string[];
+  watchedProjects: string[];
+  inventory: OperativeInventory;
+  activityLog: ActivityLogEntry[];
+  promoUnlocked: boolean;
+  promoCode: string;
+}
+
+export interface TelemetryMetric {
+  id: 'active_quest' | 'reach_30d' | 'bro_baza' | 'live_ops';
+  code: string;
+  labelEn: string;
+  labelRu: string;
+  value: string;
+  subEn: string;
+  subRu: string;
+  detailEn: string;
+  detailRu: string;
+}
+
+export interface TelemetryData {
+  progression: {
+    mode: 'challenge34' | 'media_milestone';
+    challengeDeadline: string;
+    challenge34: {
+      day: number;
+      total: number;
+      pct: number;
+    };
+    mediaMilestone: {
+      ytSubsCurrent: number;
+      ytSubsTarget: number;
+      reachCurrent: number;
+      reachTarget: number;
+    };
+  };
+  heroStats: TelemetryMetric[];
+  dossier: {
+    challengeDay: number;
+    challengeTotal: number;
+    challengePct: number;
+    broBazaOperatives: number;
+    broBazaVoiceHours: number;
+    monthlyStreamHours: string;
+    streamFocus: string;
+  };
+}
+
+export type ProjectCategory = 'IRL QUEST' | 'CINEMATIC EDIT' | 'SURVIVAL';
+
+export interface ProjectItem {
+  id: string;
+  code: string;
+  youtubeId: string;
+  title: string;
+  titleRu: string;
+  channel: string;
+  category: ProjectCategory;
+  codec: string;
+  resolution: string;
+  duration: string;
+  summaryEn: string;
+  summaryRu: string;
+  youtubeUrl: string;
+  tags: string[];
+}
+
+export interface ProductItem {
+  id: string;
+  sku: string;
+  name: string;
+  nameRu: string;
+  badge: string;
+  tier: 'LEGENDARY' | 'TACTICAL' | 'SUPPLY_DROP';
+  priceUsd: number;
+  priceLabel: string;
+  priceLabelRu: string;
+  specs: string;
+  specsRu: string;
+  descriptionEn: string;
+  descriptionRu: string;
+  highlights: string[];
+  instantDownloadUrl?: string;
+}
+
+export interface ProductsPayload {
+  paymentConfig: {
+    telegramDirect: string;
+    telegramBaza: string;
+    usdtTrc20: string;
+    tonAddress: string;
+  };
+  items: ProductItem[];
+}
+
+export interface SocialNode {
+  id: string;
+  platform: string;
+  handle: string;
+  metric: string;
+  url: string;
+  tier: 1 | 2;
+  accent: string;
+  scale?: 'flagship' | 'medium';
+  radarX: number;
+  radarY: number;
+}
+
+export interface SocialsPayload {
+  commandHq: {
+    status: string;
+    discordUrl: string;
+    telegramUrl: string;
+  };
+  tier1: SocialNode[];
+  tier2: SocialNode[];
+}

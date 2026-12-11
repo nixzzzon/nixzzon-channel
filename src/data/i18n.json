@@ -1,0 +1,774 @@
+{
+  "en": {
+    "boot": {
+      "line1": "INITIALIZING NIXZZON OS",
+      "line2": "LOADING TELEMETRY",
+      "line3": "ACCESS GRANTED",
+      "skip": "SKIP",
+      "version": "KERNEL v2.6.0 // BUILD_2026"
+    },
+    "topbar": {
+      "sysOnline": "NIXZZON // ONLINE",
+      "nav01": "01 // DOSSIER",
+      "nav02": "02 // CODEX",
+      "nav03": "03 // ARCHIVE",
+      "nav04": "04 // ARSENAL",
+      "nav05": "05 // BRO BAZA",
+      "nav06": "06 // DROP",
+      "lvl": "LVL",
+      "sfxOn": "SFX",
+      "sfxOff": "MUTE",
+      "amb": "AMB",
+      "utc": "UTC"
+    },
+    "hero": {
+      "tag": "OPERATOR: NIXZZON // DIGITAL ATHLETE",
+      "headline": "GAMIFYING REALITY",
+      "subtitle": "YOUTUBE CONTENT & STREAMING // SPORT CHALLENGES // EDITING PRODUCTION",
+      "ctaPrimary": "EXPLORE TRANSMISSIONS",
+      "ctaSecondary": "OPEN ARSENAL",
+      "monitorHeader": "NIXZZON // CHANNEL TRAILER",
+      "featuredHeader": "FEATURED MISSION // GTA 6-STAR LOOT",
+      "watchFeatured": "WATCH FEATURED VIDEO",
+      "backToTrailer": "BACK TO TRAILER",
+      "openYoutube": "YOUTUBE",
+      "rec": "LIVE",
+      "mute": "MUTE",
+      "unmute": "UNMUTE",
+      "milestoneLabel": "NEXT MEDIA MILESTONE",
+      "milestoneSubs": "YOUTUBE SUBS",
+      "milestoneReach": "30D REACH"
+    },
+    "dossier": {
+      "tag": "01 // OPERATOR DOSSIER",
+      "title": "NIXZZON // ORIGIN & STATS",
+      "badgeActive": "ACTIVE",
+      "portraitFooter": "NIXZZON // PLAYER CARD",
+      "timelineHeading": "ORIGIN TIMELINE",
+      "statsHeading": "ATTRIBUTE MATRIX",
+      "questLogHeading": "ACTIVE MISSIONS",
+      "broadcastHeading": "LIVE STREAM OPS",
+      "broadcastChannel": "@NIXZZZON",
+      "broadcastCta": "YOUTUBE CHANNEL",
+      "broBazaStatus": "237 OPERATIVES // 321H VOICE",
+      "timeline": [
+        {
+          "year": "2012",
+          "badge": "ARCHIVE // 2012",
+          "title": "2012 // FIRST SPAWN",
+          "desc": "Started running YouTube inspired by BlackSilverUfa walkthroughs — back then games became more than a hobby, turning into a live storytelling format."
+        },
+        {
+          "year": "2013",
+          "badge": "ARCHIVE // 2013",
+          "title": "2013 // STREET & IRON",
+          "desc": "Dove into home bodybuilding & extreme sports: skate, snowboard, inline, ice skates, BMX, graffiti & breakdance. Started filming & editing in Windows Live Movie Maker — from action clips and gameplay to a S.T.A.L.K.E.R. series with my best friend."
+        },
+        {
+          "year": "2014",
+          "badge": "ARCHIVE // 2014",
+          "title": "2014 // SKILL TREE",
+          "desc": "Enrolled in Premiere Pro & After Effects courses, grinding editing and motion graphics nonstop — immediately testing every new technique in my own videos and intros."
+        },
+        {
+          "year": "2020",
+          "badge": "ARCHIVE // 2020",
+          "title": "2020 // VFX DEGREE",
+          "desc": "Graduated from HSE University in Special Effects — locking in a solid foundation in directing, compositing & visual production."
+        },
+        {
+          "year": "2026",
+          "badge": "LIVE // 2026",
+          "title": "2026 // GAMIFYING REALITY",
+          "desc": "Unifying all experience into one system: translating RPG mechanics into real life, testing myself through intense sport challenges & scaling production with new AI tech."
+        }
+      ],
+      "stats": [
+        {
+          "code": "STR",
+          "label": "PHYSICAL INTEGRITY",
+          "value": 92,
+          "desc": "18 kg IRL challenges & zero-excuse daily conditioning."
+        },
+        {
+          "code": "DEX",
+          "label": "TIMELINE APM",
+          "value": 97,
+          "desc": "Frame-accurate Premiere assembly & rapid sound stems."
+        },
+        {
+          "code": "INT",
+          "label": "SYSTEM DESIGN",
+          "value": 95,
+          "desc": "Habits & production pipelines engineered into RPG loops."
+        },
+        {
+          "code": "PER",
+          "label": "DIRECTING",
+          "value": 94,
+          "desc": "Retention engineering & diegetic HUD storytelling."
+        }
+      ],
+      "roadmap": [
+        {
+          "code": "QST-34",
+          "title": "CHALLENGE 34 [12/34]",
+          "status": "IN PROGRESS",
+          "tone": "active",
+          "progress": 35
+        },
+        {
+          "code": "SYS-01",
+          "title": "PREMIERE PROJECT V1.0",
+          "status": "DEPLOYED",
+          "tone": "deployed",
+          "progress": 100
+        },
+        {
+          "code": "SYS-02",
+          "title": "RPG LIFE PLANNER V1.0",
+          "status": "IN DEV",
+          "tone": "dev",
+          "progress": 68
+        }
+      ]
+    },
+    "protocol": {
+      "tag": "02 // SYSTEM CODEX",
+      "title": "LIFE GAMIFICATION // SYSTEM CODE",
+      "subtitle": "TURN CHAOTIC DAYS INTO MEASURABLE QUESTS & TANGIBLE OUTPUT.",
+      "codexLabel": "SELECT SYSTEM LAW",
+      "principles": [
+        {
+          "code": "LAW_01",
+          "title": "LIFE AS AN RPG",
+          "shortTag": "XP LOOP // LEVEL MATRIX",
+          "bullets": [
+            "Habits & sprints map directly to XP thresholds",
+            "Attribute tracking replaces vague motivation",
+            "Daily streaks lock in measurable progression"
+          ]
+        },
+        {
+          "code": "LAW_02",
+          "title": "PHYSICAL DISCIPLINE",
+          "shortTag": "CHALLENGE 34 // 18KG LOAD",
+          "bullets": [
+            "Weighted IRL missions forge baseline endurance",
+            "34-day streaks build unbreakable execution",
+            "Documented field telemetry over empty talk"
+          ]
+        },
+        {
+          "code": "LAW_03",
+          "title": "MEDIA ENGINEERING",
+          "shortTag": "PREMIERE // 48KHZ SFX",
+          "bullets": [
+            "Modular Premiere presets remove edit friction",
+            "48kHz tactical SFX stems boost retention",
+            "RPG planners sync training & output"
+          ]
+        }
+      ],
+      "quizHeader": "PICK YOUR BUILD",
+      "quizRewardTag": "+150 XP",
+      "stepLabel": "STEP",
+      "ofLabel": "OF",
+      "recalibrate": "CHANGE BUILD",
+      "resultTag": "BUILD EQUIPPED",
+      "recommendedLabel": "NEXT STEP",
+      "goArsenal": "OPEN ARSENAL",
+      "goBroBaza": "JOIN BRO BAZA",
+      "questions": [
+        {
+          "id": "goal",
+          "prompt": "01 // WHAT IS YOUR MAIN GOAL?",
+          "options": [
+            { "id": "physical", "label": "SPORT & IRL CHALLENGES", "sub": "Strength, streaks & stamina", "classId": "CYBER_ATHLETE" },
+            { "id": "media", "label": "VIDEO EDITING & VFX", "sub": "Speed, retention & sound", "classId": "CONTENT_ARCHITECT" },
+            { "id": "autonomy", "label": "DAILY FOCUS & SYSTEM", "sub": "Clarity, habits & quests", "classId": "SOLO_SURVIVOR" }
+          ]
+        },
+        {
+          "id": "style",
+          "prompt": "02 // HOW DO YOU LIKE TO PLAY?",
+          "options": [
+            { "id": "raid", "label": "SQUAD RAIDS", "sub": "Co-op accountability in Bro Baza", "classId": "CYBER_ATHLETE" },
+            { "id": "build", "label": "PRECISION CRAFT", "sub": "4K timelines & audio impact", "classId": "CONTENT_ARCHITECT" },
+            { "id": "recon", "label": "SOLO GRIND", "sub": "Steady XP & personal logs", "classId": "SOLO_SURVIVOR" }
+          ]
+        },
+        {
+          "id": "boss",
+          "prompt": "03 // PICK YOUR MAIN BOSS TO BEAT",
+          "options": [
+            { "id": "stamina", "label": "BROKEN STREAKS", "sub": "Low energy & skipped workouts", "classId": "CYBER_ATHLETE" },
+            { "id": "workflow", "label": "SLOW TIMELINE", "sub": "Cluttered edits & weak pacing", "classId": "CONTENT_ARCHITECT" },
+            { "id": "chaos", "label": "DAILY CHAOS", "sub": "Unstructured days & zero tracking", "classId": "SOLO_SURVIVOR" }
+          ]
+        }
+      ],
+      "classes": {
+        "CYBER_ATHLETE": {
+          "title": "CYBER ATHLETE",
+          "code": "BUILD-01 // VANGUARD",
+          "summary": "Physical milestones, Challenge 34 streaks & Bro Baza squad accountability.",
+          "loadout": "BRO BAZA HQ + RPG PLANNER",
+          "target": "bro-baza"
+        },
+        "CONTENT_ARCHITECT": {
+          "title": "CONTENT ARCHITECT",
+          "code": "BUILD-02 // ENGINEER",
+          "summary": "Frame-level pacing, 4K timelines, tactical SFX & viewer retention.",
+          "loadout": "PREMIERE PROJECT V1 + GAMING SFX V1",
+          "target": "arsenal"
+        },
+        "SOLO_SURVIVOR": {
+          "title": "SOLO SURVIVOR",
+          "code": "BUILD-03 // TACTICIAN",
+          "summary": "Self-reliant operator turning daily chaos into structured XP quests.",
+          "loadout": "RPG PLANNER + CHALLENGE 34",
+          "target": "arsenal"
+        }
+      }
+    },
+    "transmissions": {
+      "tag": "03 // TRANSMISSIONS ARCHIVE",
+      "title": "TRANSMISSIONS // VIEWFINDER",
+      "subtitle": "LAUNCH ANY VIDEO FOR PLAYER & +50 XP.",
+      "filters": {
+        "ALL": "ALL",
+        "IRL QUEST": "IRL QUEST",
+        "CINEMATIC EDIT": "CINEMATIC EDIT",
+        "SURVIVAL": "SURVIVAL"
+      },
+      "rec": "REC",
+      "watchCta": "WATCH",
+      "watchedBadge": "+50 XP LOGGED",
+      "modalClose": "CLOSE",
+      "modalOpenYoutube": "WATCH DIRECTLY ON YOUTUBE",
+      "modalTelemetry": "SIGNAL LOCKED // +50 XP ADDED TO PROFILE"
+    },
+    "arsenal": {
+      "tag": "04 // ARSENAL — LOOT DROP",
+      "title": "ARSENAL // DIGITAL LOADOUT",
+      "subtitle": "EDITING TEMPLATES, RPG SYSTEMS & 48KHZ AUDIO (+75 XP ON INSPECT).",
+      "acquireBtn": "ACQUIRE LOOT",
+      "freeBtn": "CLAIM FREE",
+      "checkoutHeader": "ARSENAL CHECKOUT",
+      "promoLabel": "PROMO CODE (-10%)",
+      "promoPlaceholder": "ENTER CODE (e.g. NIX-DROP-10)",
+      "promoApply": "APPLY",
+      "promoApplied": "-10% APPLIED",
+      "promoInvalid": "INVALID CODE",
+      "promoAutoHint": "NIX-DROP-10 DETECTED & AUTO-APPLIED",
+      "totalLabel": "FINAL TOTAL",
+      "tabTelegram": "TELEGRAM DIRECT",
+      "tabCrypto": "CRYPTO (TRC20 / TON)",
+      "tabInstant": "INSTANT ACCESS",
+      "tgInstructions": "Copy order payload & send directly to @nixzzon:",
+      "copyOrderBtn": "COPY ORDER",
+      "openTgBtn": "OPEN TELEGRAM",
+      "cryptoInstructions": "Transfer exact amount & send TX hash to @nixzzon:",
+      "copyAddr": "COPY ADDRESS",
+      "copiedFlash": "COPIED",
+      "instantDesc": "FREE STARTER DROP READY FOR IMMEDIATE ACCESS.",
+      "instantBtn": "ACCESS GAMING SFX V1",
+      "xpBadge": "+75 XP LOGGED"
+    },
+    "radar": {
+      "tag": "05 // BRO BAZA & RADAR HUB",
+      "title": "BRO BAZA // COMMAND HQ",
+      "hqBadge": "LIVE RADAR // HOVER NODE TO LOCK",
+      "hqTitle": "SQUAD COMMS & ABILITY NODES",
+      "lockedLabel": "TARGET LOCKED",
+      "standbyLabel": "SCANNING ALL CHANNELS",
+      "discordBtn": "DISCORD HQ",
+      "telegramBtn": "TELEGRAM BAZA",
+      "tier1Title": "CORE CHANNELS",
+      "tier2Title": "AUXILIARY NODES",
+      "connect": "OPEN"
+    },
+    "cardGame": {
+      "tag": "06 // TACTICAL DROP — CARD PROTOCOL",
+      "title": "TACTICAL CARD DROP // SUPPLY CACHE",
+      "subtitle": "FLIP 1 OF 3 ENCRYPTED CARDS TO WIN A BONUS REWARD, +100 XP & SAVE IT TO YOUR INVENTORY.",
+      "oddsLabel": "DROP LUCK",
+      "oddsStandard": "STANDARD",
+      "oddsElevated": "BOOSTED // EPIC+",
+      "oddsApex": "MAXED // LEGENDARY",
+      "cardBackTag": "TAP TO DECRYPT",
+      "rewardHeader": "VICTORY DROP // SAVED TO INVENTORY",
+      "copyCode": "COPY REWARD",
+      "copied": "COPIED!",
+      "applyArsenal": "USE IN ARSENAL",
+      "redraw": "RE-DRAW",
+      "cards": {
+        "overclocked_timeline": {
+          "rarity": "LEGENDARY",
+          "code": "DROP-01",
+          "title": "OVERCLOCKED TIMELINE // -10% ARSENAL",
+          "effect": "Unlocks promo code NIX-DROP-10 (-10% off in Arsenal).",
+          "bonusId": "NIX_DROP_10",
+          "rewardCode": "NIX-DROP-10",
+          "rewardLabel": "ARSENAL -10% DISCOUNT"
+        },
+        "endurance_core": {
+          "rarity": "EPIC",
+          "code": "DROP-02",
+          "title": "18KG ENDURANCE CORE // SECRET SFX",
+          "effect": "Unlocks access to the bonus Secret SFX & LUT mini-pack.",
+          "bonusId": "SECRET_SFX_DROP",
+          "rewardCode": "SFX-VAULT-BONUS",
+          "rewardLabel": "SECRET SFX / LUT DROP"
+        },
+        "night_ops": {
+          "rarity": "EPIC",
+          "code": "DROP-03",
+          "title": "NIGHT OPS PROTOCOL // BRO BAZA PASS",
+          "effect": "Grants secret Discord role code SHADOW-OP for Bro Baza HQ.",
+          "bonusId": "BRO_BAZA_PASS",
+          "rewardCode": "SHADOW-OP",
+          "rewardLabel": "DISCORD ROLE: SHADOW-OP"
+        },
+        "alpha_creator": {
+          "rarity": "LEGENDARY",
+          "code": "DROP-04",
+          "title": "ALPHA CREATOR CHIP // 4K WALLPAPERS",
+          "effect": "Unlocks the NIXZZON OS 4K tactical wallpaper bundle.",
+          "bonusId": "NIXZZON_WALLPAPERS",
+          "rewardCode": "NIX-4K-PACK",
+          "rewardLabel": "NIXZZON OS WALLPAPERS"
+        }
+      }
+    },
+    "drawer": {
+      "header": "OPERATIVE CARD",
+      "close": "CLOSE",
+      "cycleCard": "STYLE",
+      "cycleAvatar": "AVATAR",
+      "tabs": {
+        "medals": "MEDALS",
+        "inventory": "INVENTORY",
+        "log": "LOG"
+      },
+      "classUnassigned": "NO BUILD // SECTOR 02",
+      "roles": {
+        "CLIENT": "CLIENT",
+        "CREATOR": "CREATOR",
+        "OPERATIVE": "OPERATIVE"
+      },
+      "xpProgress": "XP",
+      "nextLevel": "NEXT LVL",
+      "maxLevel": "MAX LVL",
+      "medalsTitle": "ACHIEVEMENTS & PROGRESS",
+      "inventoryCards": "COLLECTED BUFF CARDS",
+      "inventoryBonuses": "UNLOCKED BONUSES & PASSES",
+      "inventoryEmpty": "NO ITEMS YET — DRAW A CARD IN SECTOR 06",
+      "promoTitle": "ARSENAL PROMO (-10%)",
+      "promoUnlocked": "ACTIVE IN ARSENAL CHECKOUT",
+      "promoLocked": "DRAW IN SECTOR 06 TO UNLOCK",
+      "copyCode": "COPY",
+      "copied": "COPIED!",
+      "logTitle": "OPERATIVE ACTIVITY TIMELINE",
+      "cloudSyncTitle": "CLOUD SYNC (DISCORD / GOOGLE)",
+      "cloudSyncSub": "COMING IN SPRINT 6 // LOCAL ADAPTER READY",
+      "bonuses": {
+        "NIX_DROP_10": { "title": "ARSENAL -10% CODE", "code": "NIX-DROP-10", "url": "#arsenal" },
+        "SECRET_SFX_DROP": { "title": "SECRET SFX / LUT PACK", "code": "SFX-VAULT-BONUS", "url": "https://t.me/nixzzonbaza" },
+        "BRO_BAZA_PASS": { "title": "BRO BAZA PASS (DISCORD)", "code": "SHADOW-OP", "url": "https://discord.gg/rA4r4srRSS" },
+        "NIXZZON_WALLPAPERS": { "title": "NIXZZON OS 4K WALLPAPERS", "code": "NIX-4K-PACK", "url": "/assets/banner-2026.png" }
+      }
+    },
+    "footer": {
+      "tagline": "NIXZZON.CHANNEL // LIFE GAMIFICATION & MEDIA",
+      "rights": "© 2026 NIXZZON // ALL SYSTEMS NOMINAL"
+    }
+  },
+  "ru": {
+    "boot": {
+      "line1": "ИНИЦИАЛИЗАЦИЯ NIXZZON OS",
+      "line2": "ЗАГРУЗКА ТЕЛЕМЕТРИИ",
+      "line3": "ДОСТУП РАЗРЕШЁН",
+      "skip": "ПРОПУСК",
+      "version": "ЯДРО v2.6.0 // СБОРКА_2026"
+    },
+    "topbar": {
+      "sysOnline": "NIXZZON // ОНЛАЙН",
+      "nav01": "01 // ДОСЬЕ",
+      "nav02": "02 // КОДЕКС",
+      "nav03": "03 // АРХИВ",
+      "nav04": "04 // АРСЕНАЛ",
+      "nav05": "05 // БРО БАЗА",
+      "nav06": "06 // ДРОП",
+      "lvl": "УР.",
+      "sfxOn": "ЗВУК",
+      "sfxOff": "ТИХО",
+      "amb": "AMB",
+      "utc": "UTC"
+    },
+    "hero": {
+      "tag": "ОПЕРАТОР: NIXZZON // ЦИФРОВОЙ АТЛЕТ",
+      "headline": "ГЕЙМИФИКАЦИЯ РЕАЛЬНОСТИ",
+      "subtitle": "YOUTUBE-КОНТЕНТ И СТРИМЫ // СПОРТ-ЧЕЛЛЕНДЖИ // ВИДЕОПРОДАКШН",
+      "ctaPrimary": "СМОТРЕТЬ КЕЙСЫ",
+      "ctaSecondary": "ОТКРЫТЬ АРСЕНАЛ",
+      "monitorHeader": "NIXZZON // ТРЕЙЛЕР КАНАЛА",
+      "featuredHeader": "ГЛАВНАЯ МИССИЯ // GTA 6-STAR ЛУТ",
+      "watchFeatured": "СМОТРЕТЬ ГЛАВНЫЙ РОЛИК",
+      "backToTrailer": "НАЗАД К ТРЕЙЛЕРУ",
+      "openYoutube": "YOUTUBE",
+      "rec": "ЭФИР",
+      "mute": "ВЫКЛ",
+      "unmute": "ЗВУК",
+      "milestoneLabel": "СЛЕДУЮЩИЙ МЕДИА-РУБЕЖ",
+      "milestoneSubs": "ПОДПИСЧИКИ YT",
+      "milestoneReach": "ОХВАТ 30 ДН."
+    },
+    "dossier": {
+      "tag": "01 // ДОСЬЕ ОПЕРАТОРА",
+      "title": "NIXZZON // ИСТОРИЯ И СТАТЫ",
+      "badgeActive": "ACTIVE",
+      "portraitFooter": "NIXZZON // КАРТА ИГРОКА",
+      "timelineHeading": "ХРОНОЛОГИЯ ПУТИ",
+      "statsHeading": "МАТРИЦА СТАТОВ",
+      "questLogHeading": "АКТИВНЫЕ МИССИИ",
+      "broadcastHeading": "ПРЯМЫЕ ЭФИРЫ",
+      "broadcastChannel": "@NIXZZZON",
+      "broadcastCta": "YOUTUBE КАНАЛ",
+      "broBazaStatus": "237 ОПЕРАТИВНИКОВ // 321Ч ГОЛОСА",
+      "timeline": [
+        {
+          "year": "2012",
+          "badge": "ARCHIVE // 2012",
+          "title": "2012 // FIRST SPAWN",
+          "desc": "Начал вести YouTube, вдохновившись прохождениями BlackSilverUfa — тогда игры стали для меня не просто хобби, а форматом живых историй."
+        },
+        {
+          "year": "2013",
+          "badge": "ARCHIVE // 2013",
+          "title": "2013 // STREET & IRON",
+          "desc": "Погрузился в домашний бодибилдинг и экстрим: скейт, сноуборд, ролики, коньки, велик, граффити и брейкданс. Начал всё снимать и монтировать в Windows Live Movie Maker — от экшн-роликов и геймплеев до сериала по S.T.A.L.K.E.R. с лучшим другом."
+        },
+        {
+          "year": "2014",
+          "badge": "ARCHIVE // 2014",
+          "title": "2014 // SKILL TREE",
+          "desc": "Пошел на курсы Premiere Pro и After Effects, плотно прокачивал монтаж и моушн-графику — каждый новый прием сразу обкатывал в своих роликах и заставках."
+        },
+        {
+          "year": "2020",
+          "badge": "ARCHIVE // 2020",
+          "title": "2020 // VFX DEGREE",
+          "desc": "Окончил НИУ ВШЭ по специальности «Спецэффекты» — закрепил профессиональную базу режиссуры монтажа, композитинга и визуального продакшна."
+        },
+        {
+          "year": "2026",
+          "badge": "LIVE // 2026",
+          "title": "2026 // GAMIFYING REALITY",
+          "desc": "Объединяю весь опыт в единую систему: переношу игровые RPG-механики в реальную жизнь, проверяю себя жесткими спорт-челленджами и усиливаю продакшн новыми ИИ-технологиями."
+        }
+      ],
+      "stats": [
+        {
+          "code": "STR",
+          "label": "ФИЗИЧЕСКАЯ СИЛА",
+          "value": 92,
+          "desc": "IRL-челленджи 18 кг и ежедневная силовая дисциплина."
+        },
+        {
+          "code": "DEX",
+          "label": "СКОРОСТЬ МОНТАЖА",
+          "value": 97,
+          "desc": "Покадровая сборка в Premiere и быстрый саунд-дизайн."
+        },
+        {
+          "code": "INT",
+          "label": "СИСТЕМНЫЙ ДИЗАЙН",
+          "value": 95,
+          "desc": "Привычки и пайплайны в виде измеримых RPG-петель."
+        },
+        {
+          "code": "PER",
+          "label": "РЕЖИССУРА",
+          "value": 94,
+          "desc": "Инженерия удержания и диегетический HUD-сторителлинг."
+        }
+      ],
+      "roadmap": [
+        {
+          "code": "QST-34",
+          "title": "CHALLENGE 34 [12/34]",
+          "status": "IN PROGRESS",
+          "tone": "active",
+          "progress": 35
+        },
+        {
+          "code": "SYS-01",
+          "title": "PREMIERE PROJECT V1.0",
+          "status": "DEPLOYED",
+          "tone": "deployed",
+          "progress": 100
+        },
+        {
+          "code": "SYS-02",
+          "title": "RPG LIFE PLANNER V1.0",
+          "status": "IN DEV",
+          "tone": "dev",
+          "progress": 68
+        }
+      ]
+    },
+    "protocol": {
+      "tag": "02 // SYSTEM CODEX",
+      "title": "LIFE GAMIFICATION // КОД СИСТЕМЫ",
+      "subtitle": "ХАОС ДНЕЙ В ИЗМЕРИМЫЕ КВЕСТЫ И РЕАЛЬНЫЙ РЕЗУЛЬТАТ.",
+      "codexLabel": "ВЫБЕРИ ПРИНЦИП СИСТЕМЫ",
+      "principles": [
+        {
+          "code": "LAW_01",
+          "title": "ЖИЗНЬ КАК RPG",
+          "shortTag": "XP ПЕТЛЯ // УРОВНИ",
+          "bullets": [
+            "Привычки и спринты привязаны к порогам XP",
+            "Трекинг статов заменяет размытую мотивацию",
+            "Стрики фиксируют измеримый прогресс"
+          ]
+        },
+        {
+          "code": "LAW_02",
+          "title": "ФИЗИЧЕСКАЯ ДИСЦИПЛИНА",
+          "shortTag": "CHALLENGE 34 // 18 КГ",
+          "bullets": [
+            "Силовые IRL-миссии куют базовую выносливость",
+            "34-дневные стрики формируют железный темп",
+            "Фактическая телеметрия вместо пустых слов"
+          ]
+        },
+        {
+          "code": "LAW_03",
+          "title": "МЕДИА-ИНЖЕНЕРИЯ",
+          "shortTag": "PREMIERE // 48KHZ SFX",
+          "bullets": [
+            "Модульные пресеты Premiere убирают рутину",
+            "Звуковые стемы 48kHz усиливают удержание",
+            "RPG-планнеры синхронизируют спорт и работу"
+          ]
+        }
+      ],
+      "quizHeader": "ВЫБЕРИ СВОЙ БИЛД // PICK YOUR BUILD",
+      "quizRewardTag": "+150 XP",
+      "stepLabel": "ШАГ",
+      "ofLabel": "ИЗ",
+      "recalibrate": "СМЕНИТЬ БИЛД",
+      "resultTag": "БИЛД АКТИВИРОВАН",
+      "recommendedLabel": "СЛЕДУЮЩИЙ ШАГ",
+      "goArsenal": "ОТКРЫТЬ АРСЕНАЛ",
+      "goBroBaza": "ВОЙТИ В BRO BAZA",
+      "questions": [
+        {
+          "id": "goal",
+          "prompt": "01 // КАКАЯ ТВОЯ ГЛАВНАЯ ЦЕЛЬ?",
+          "options": [
+            { "id": "physical", "label": "СПОРТ И IRL-ЧЕЛЛЕНДЖИ", "sub": "Сила, стрики и выносливость", "classId": "CYBER_ATHLETE" },
+            { "id": "media", "label": "МОНТАЖ, ВИДЕО И VFX", "sub": "Ритм, удержание и саунд", "classId": "CONTENT_ARCHITECT" },
+            { "id": "autonomy", "label": "ЛИЧНЫЙ ФОКУС И СИСТЕМА", "sub": "Ясность, привычки и квесты", "classId": "SOLO_SURVIVOR" }
+          ]
+        },
+        {
+          "id": "style",
+          "prompt": "02 // КАКОЙ СТИЛЬ ИГРЫ ТВОЙ?",
+          "options": [
+            { "id": "raid", "label": "КОМАНДНЫЕ РЕЙДЫ", "sub": "Поддержка отряда в Bro Baza", "classId": "CYBER_ATHLETE" },
+            { "id": "build", "label": "ТОЧНЫЙ КРАФТ", "sub": "4K-таймлайны и саунд-импакт", "classId": "CONTENT_ARCHITECT" },
+            { "id": "recon", "label": "СОЛО-ГРИНД", "sub": "Стабильный XP и личный лог", "classId": "SOLO_SURVIVOR" }
+          ]
+        },
+        {
+          "id": "boss",
+          "prompt": "03 // КАКОГО БОССА НУЖНО ПОБЕДИТЬ?",
+          "options": [
+            { "id": "stamina", "label": "СРЫВЫ СТРИКОВ", "sub": "Спад энергии и пропуски тренировок", "classId": "CYBER_ATHLETE" },
+            { "id": "workflow", "label": "МЕДЛЕННЫЙ ТАЙМЛАЙН", "sub": "Рутина монтажа и слабый ритм", "classId": "CONTENT_ARCHITECT" },
+            { "id": "chaos", "label": "ХАОС ДНЕЙ", "sub": "Нет структуры и трекинга задач", "classId": "SOLO_SURVIVOR" }
+          ]
+        }
+      ],
+      "classes": {
+        "CYBER_ATHLETE": {
+          "title": "CYBER ATHLETE",
+          "code": "БИЛД-01 // АВАНГАРД",
+          "summary": "Физические вехи, стрики Challenge 34 и командная ответственность Bro Baza.",
+          "loadout": "BRO BAZA HQ + RPG ПЛАННЕР",
+          "target": "bro-baza"
+        },
+        "CONTENT_ARCHITECT": {
+          "title": "CONTENT ARCHITECT",
+          "code": "БИЛД-02 // ИНЖЕНЕР",
+          "summary": "Покадровый ритм, 4K-таймлайны, тактический SFX и удержание внимания.",
+          "loadout": "PREMIERE PROJECT V1 + GAMING SFX V1",
+          "target": "arsenal"
+        },
+        "SOLO_SURVIVOR": {
+          "title": "SOLO SURVIVOR",
+          "code": "БИЛД-03 // ТАКТИК",
+          "summary": "Автономный оперативник, превращающий хаос дней в чёткие XP-квесты.",
+          "loadout": "RPG ПЛАННЕР + CHALLENGE 34",
+          "target": "arsenal"
+        }
+      }
+    },
+    "transmissions": {
+      "tag": "03 // АРХИВ ТРАНСМИССИЙ",
+      "title": "ТРАНСМИССИИ // ВИДОИСКАТЕЛЬ",
+      "subtitle": "ЗАПУСТИ ВИДЕО ДЛЯ ПРОСМОТРА И +50 XP.",
+      "filters": {
+        "ALL": "ВСЕ",
+        "IRL QUEST": "IRL QUEST",
+        "CINEMATIC EDIT": "CINEMATIC EDIT",
+        "SURVIVAL": "SURVIVAL"
+      },
+      "rec": "ЗАПИСЬ",
+      "watchCta": "СМОТРЕТЬ",
+      "watchedBadge": "+50 XP ПОЛУЧЕНО",
+      "modalClose": "ЗАКРЫТЬ",
+      "modalOpenYoutube": "СМОТРЕТЬ НА YOUTUBE",
+      "modalTelemetry": "СИГНАЛ ЗАХВАЧЕН // +50 XP В ПРОФИЛЬ"
+    },
+    "arsenal": {
+      "tag": "04 // ARSENAL — ЛУТ И СНАРЯЖЕНИЕ",
+      "title": "АРСЕНАЛ // ЦИФРОВОЙ ЛУТ",
+      "subtitle": "ШАБЛОНЫ МОНТАЖА, RPG-СИСТЕМЫ И 48KHZ АУДИО (+75 XP ЗА ОСМОТР).",
+      "acquireBtn": "ПОЛУЧИТЬ ЛУТ",
+      "freeBtn": "ЗАБРАТЬ БЕСПЛАТНО",
+      "checkoutHeader": "ОФОРМЛЕНИЕ ARSENAL",
+      "promoLabel": "ПРОМОКОД (-10%)",
+      "promoPlaceholder": "ВВЕДИ КОД (напр. NIX-DROP-10)",
+      "promoApply": "ПРИМЕНИТЬ",
+      "promoApplied": "-10% ПРИМЕНЕНА",
+      "promoInvalid": "НЕВЕРНЫЙ КОД",
+      "promoAutoHint": "NIX-DROP-10 ПОДСТАВЛЕН АВТОМАТИЧЕСКИ",
+      "totalLabel": "ИТОГО К ОПЛАТЕ",
+      "tabTelegram": "TELEGRAM DIRECT",
+      "tabCrypto": "КРИПТО (TRC20 / TON)",
+      "tabInstant": "МГНОВЕННЫЙ ДОСТУП",
+      "tgInstructions": "Скопируй заказ и отправь напрямую @nixzzon:",
+      "copyOrderBtn": "КОПИРОВАТЬ ЗАКАЗ",
+      "openTgBtn": "ОТКРЫТЬ TELEGRAM",
+      "cryptoInstructions": "Переведи сумму и отправь TX-хэш @nixzzon:",
+      "copyAddr": "КОПИРОВАТЬ АДРЕС",
+      "copiedFlash": "СКОПИРОВАНО",
+      "instantDesc": "БЕСПЛАТНЫЙ STARTER DROP ГОТОВ К СКАЧИВАНИЮ.",
+      "instantBtn": "ПОЛУЧИТЬ GAMING SFX V1",
+      "xpBadge": "+75 XP НАЧИСЛЕНО"
+    },
+    "radar": {
+      "tag": "05 // BRO BAZA И РАДАР-ЦЕНТР",
+      "title": "BRO BAZA // КОМАНДНЫЙ ШТАБ",
+      "hqBadge": "ЖИВОЙ РАДАР // НАВЕДИ НА УЗЕЛ",
+      "hqTitle": "СВЯЗЬ ОТРЯДА И СЛОТЫ КАНАЛОВ",
+      "lockedLabel": "ЦЕЛЬ ЗАХВАЧЕНА",
+      "standbyLabel": "СКАНИРОВАНИЕ ВСЕХ ЧАСТОТ",
+      "discordBtn": "DISCORD HQ",
+      "telegramBtn": "TELEGRAM BAZA",
+      "tier1Title": "ОСНОВНЫЕ КАНАЛЫ",
+      "tier2Title": "ДОП. ЧАСТОТЫ",
+      "connect": "ОТКРЫТЬ"
+    },
+    "cardGame": {
+      "tag": "06 // TACTICAL DROP — КАРТОЧНЫЙ ПРОТОКОЛ",
+      "title": "TACTICAL CARD DROP // ТАКТИЧЕСКИЙ ДРОП",
+      "subtitle": "ВЫБЕРИ 1 ИЗ 3 КАРТ: ВЫИГРАЙ БОНУС-НАГРАДУ, +100 XP И СОХРАНИ ЕЁ В ИНВЕНТАРЬ ПРОФИЛЯ.",
+      "oddsLabel": "УДАЧА ДРОПА",
+      "oddsStandard": "СТАНДАРТ",
+      "oddsElevated": "ПОВЫШЕНА // EPIC+",
+      "oddsApex": "МАКСИМУМ // LEGENDARY",
+      "cardBackTag": "НАЖМИ ДЛЯ ВСКРЫТИЯ",
+      "rewardHeader": "ПОБЕДНЫЙ ДРОП // ДОБАВЛЕН В ИНВЕНТАРЬ",
+      "copyCode": "КОПИРОВАТЬ КОД",
+      "copied": "СКОПИРОВАНО!",
+      "applyArsenal": "ПРИМЕНИТЬ В ARSENAL",
+      "redraw": "ПЕРЕТЯНУТЬ",
+      "cards": {
+        "overclocked_timeline": {
+          "rarity": "LEGENDARY",
+          "code": "DROP-01",
+          "title": "OVERCLOCKED TIMELINE // -10% ARSENAL",
+          "effect": "Открывает промокод NIX-DROP-10 (скидка -10% в Арсенале).",
+          "bonusId": "NIX_DROP_10",
+          "rewardCode": "NIX-DROP-10",
+          "rewardLabel": "СКИДКА -10% В ARSENAL"
+        },
+        "endurance_core": {
+          "rarity": "EPIC",
+          "code": "DROP-02",
+          "title": "18KG ENDURANCE CORE // SECRET SFX",
+          "effect": "Открывает доступ к бонусному мини-паку Secret SFX & LUT.",
+          "bonusId": "SECRET_SFX_DROP",
+          "rewardCode": "SFX-VAULT-BONUS",
+          "rewardLabel": "БОНУС SECRET SFX / LUT"
+        },
+        "night_ops": {
+          "rarity": "EPIC",
+          "code": "DROP-03",
+          "title": "NIGHT OPS PROTOCOL // BRO BAZA PASS",
+          "effect": "Выдаёт секретный код роли SHADOW-OP для Discord Bro Baza.",
+          "bonusId": "BRO_BAZA_PASS",
+          "rewardCode": "SHADOW-OP",
+          "rewardLabel": "РОЛЬ DISCORD: SHADOW-OP"
+        },
+        "alpha_creator": {
+          "rarity": "LEGENDARY",
+          "code": "DROP-04",
+          "title": "ALPHA CREATOR CHIP // 4K ОБОИ",
+          "effect": "Открывает бонусный пак 4K-обоев NIXZZON OS.",
+          "bonusId": "NIXZZON_WALLPAPERS",
+          "rewardCode": "NIX-4K-PACK",
+          "rewardLabel": "4K-ОБОИ NIXZZON OS"
+        }
+      }
+    },
+    "drawer": {
+      "header": "КАРТА ОПЕРАТИВНИКА",
+      "close": "ЗАКРЫТЬ",
+      "cycleCard": "СТИЛЬ",
+      "cycleAvatar": "АВАТАР",
+      "tabs": {
+        "medals": "МЕДАЛИ",
+        "inventory": "ИНВЕНТАРЬ",
+        "log": "ЛОГ"
+      },
+      "classUnassigned": "БИЛД НЕ ВЫБРАН // СЕКТОР 02",
+      "roles": {
+        "CLIENT": "КЛИЕНТ",
+        "CREATOR": "КРЕАТОР",
+        "OPERATIVE": "ОПЕРАТИВНИК"
+      },
+      "xpProgress": "XP",
+      "nextLevel": "СЛЕД. УР.",
+      "maxLevel": "МАКС. УР.",
+      "medalsTitle": "ДОСТИЖЕНИЯ И ПРОГРЕСС",
+      "inventoryCards": "СОБРАННЫЕ КАРТЫ-БАФФЫ",
+      "inventoryBonuses": "ОТКРЫТЫЕ НАГРАДЫ И ПРОПУСКИ",
+      "inventoryEmpty": "ПУСТО — ОТКРОЙ КАРТУ В СЕКТОРЕ 06",
+      "promoTitle": "ПРОМОКОД ARSENAL (-10%)",
+      "promoUnlocked": "АКТИВЕН В ЧЕКАУТЕ ARSENAL",
+      "promoLocked": "ОТКРЫВАЕТСЯ В СЕКТОРЕ 06",
+      "copyCode": "КОПИР.",
+      "copied": "ГОТОВО!",
+      "logTitle": "ХРОНОЛОГИЯ СОБЫТИЙ НА САЙТЕ",
+      "cloudSyncTitle": "CLOUD SYNC (DISCORD / GOOGLE)",
+      "cloudSyncSub": "СКОРО В СПРИНТЕ 6 // АДАПТЕР ХРАНЕНИЯ ГОТОВ",
+      "bonuses": {
+        "NIX_DROP_10": { "title": "ПРОМОКОД ARSENAL -10%", "code": "NIX-DROP-10", "url": "#arsenal" },
+        "SECRET_SFX_DROP": { "title": "ПАК SECRET SFX / LUT", "code": "SFX-VAULT-BONUS", "url": "https://t.me/nixzzonbaza" },
+        "BRO_BAZA_PASS": { "title": "ПРОПУСК BRO BAZA (DISCORD)", "code": "SHADOW-OP", "url": "https://discord.gg/rA4r4srRSS" },
+        "NIXZZON_WALLPAPERS": { "title": "4K-ОБОИ NIXZZON OS", "code": "NIX-4K-PACK", "url": "/assets/banner-2026.png" }
+      }
+    },
+    "footer": {
+      "tagline": "NIXZZON.CHANNEL // LIFE GAMIFICATION И МЕДИА",
+      "rights": "© 2026 NIXZZON // ВСЕ СИСТЕМЫ В ШТАТНОМ РЕЖИМЕ"
+    }
+  }
+}

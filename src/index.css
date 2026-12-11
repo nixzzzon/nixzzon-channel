@@ -1,0 +1,343 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #08080A;
+  --bg-surface: #0D0E12;
+  --accent-red: #FF2A2A;
+  --accent-red-dark: #E60000;
+  --accent-cyan: #00F0FF;
+  --text-primary: #FFFFFF;
+  --border-carbon: #1C1D24;
+  --border-active: #2B2D38;
+  --text-phosphor: #8E92A4;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  * {
+    border-color: var(--border-carbon);
+  }
+}
+
+.font-display {
+  font-family: 'Oswald', 'Tektur', 'Inter', sans-serif;
+}
+
+.font-tektur {
+  font-family: 'Tektur', 'JetBrains Mono', 'Inter', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-body {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Exposed 1px Engineering Grid */
+.tactical-grid {
+  background-image:
+    linear-gradient(to right, rgba(28, 29, 36, 0.72) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 29, 36, 0.72) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.tactical-grid-dense {
+  background-image:
+    linear-gradient(to right, rgba(28, 29, 36, 0.48) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 29, 36, 0.48) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Ultrafine Micro-Grain Film Texture */
+.global-film-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.018;
+}
+
+/* Tactical Anti-Glare Glass Surface */
+.crt-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.03) 0%,
+      rgba(255, 255, 255, 0.012) 28%,
+      transparent 48%,
+      rgba(255, 255, 255, 0.018) 76%,
+      transparent 100%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.012) 0px,
+    rgba(255, 255, 255, 0.012) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Anamorphic Horizontal Glow */
+.anamorphic-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 42, 42, 0.25) 15%,
+    rgba(255, 42, 42, 0.9) 50%,
+    rgba(255, 42, 42, 0.25) 85%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(255, 42, 42, 0.45);
+}
+
+.anamorphic-bar {
+  box-shadow:
+    0 0 10px rgba(255, 42, 42, 0.65),
+    0 0 2px rgba(255, 255, 255, 0.65);
+}
+
+.anamorphic-legendary {
+  box-shadow: 0 0 36px -10px rgba(255, 42, 42, 0.45);
+}
+
+/* Platinum / White Victory Glow & Scanner */
+.victory-glow {
+  box-shadow:
+    0 0 42px -6px rgba(255, 255, 255, 0.42),
+    0 0 18px -4px rgba(210, 235, 255, 0.35);
+}
+
+@keyframes victoryFlash {
+  0% {
+    box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+    filter: brightness(1);
+  }
+  25% {
+    box-shadow: 0 0 55px rgba(255, 255, 255, 0.85);
+    filter: brightness(1.45);
+  }
+  100% {
+    box-shadow: 0 0 28px -6px rgba(255, 255, 255, 0.35);
+    filter: brightness(1);
+  }
+}
+
+.victory-flash {
+  animation: victoryFlash 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes victoryScan {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.victory-scan-line {
+  animation: victoryScan 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Light Sweep Hover */
+.light-sweep {
+  overflow: hidden;
+}
+
+.light-sweep::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-25deg);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.light-sweep:hover::after,
+.group:hover .light-sweep::after {
+  transform: translateX(280%) skewX(-25deg);
+}
+
+/* Chromatic Aberration Burst */
+@keyframes chromaticBurst {
+  0% {
+    text-shadow: 0 0 0 transparent;
+  }
+  25% {
+    text-shadow: -2.5px 0 rgba(255, 42, 42, 0.9), 2.5px 0 rgba(0, 240, 255, 0.85);
+  }
+  65% {
+    text-shadow: 1.5px 0 rgba(255, 42, 42, 0.55), -1.5px 0 rgba(0, 240, 255, 0.5);
+  }
+  100% {
+    text-shadow: 0 0 0 transparent;
+  }
+}
+
+.chromatic-hover:hover {
+  animation: chromaticBurst 260ms steps(2, end);
+}
+
+.chromatic-victory {
+  animation: chromaticBurst 360ms steps(2, end) 2;
+}
+
+/* VHS Signal Lock */
+@keyframes vhsSignalLock {
+  0% {
+    opacity: 0.5;
+    transform: translateX(-5px) skewX(-1.5deg);
+    filter: brightness(1.35) contrast(1.18);
+  }
+  45% {
+    opacity: 0.88;
+    transform: translateX(3px) skewX(0.8deg);
+    filter: brightness(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) skewX(0deg);
+    filter: brightness(1) contrast(1);
+  }
+}
+
+.vhs-lock {
+  animation: vhsSignalLock 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 3D Tactical Card Helpers */
+.card-perspective {
+  perspective: 1200px;
+}
+
+.card-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.card-backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Snappy Avionics Transitions */
+.transition-tactical {
+  transition: all 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes radarSweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(420%);
+  }
+}
+
+@keyframes radarSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-beam-spin {
+  transform-origin: center;
+  animation: radarSpin 4.5s linear infinite;
+}
+
+/* Custom tactical scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08080A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2B2D38;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF2A2A;
+}
+
+/* Tactical Frost / Cold Ops Winter Theme */
+@keyframes frostVignettePulse {
+  0%, 100% {
+    box-shadow: inset 0 0 70px rgba(190, 235, 255, 0.035);
+  }
+  50% {
+    box-shadow: inset 0 0 110px rgba(190, 235, 255, 0.075);
+  }
+}
+
+.winter-vignette {
+  animation: frostVignettePulse 6s ease-in-out infinite;
+}
+
+[data-winter='true'] .frost-cap::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  pointer-events: none;
+  z-index: 30;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(220, 239, 255, 0.45) 14%,
+    rgba(220, 239, 255, 0.78) 38%,
+    rgba(220, 239, 255, 0.3) 56%,
+    rgba(220, 239, 255, 0.7) 82%,
+    transparent 100%
+  );
+  box-shadow: 0 1px 6px rgba(190, 235, 255, 0.25);
+}
+
+[data-winter='true'] .frost-btn:hover {
+  box-shadow: 0 0 18px -4px rgba(190, 235, 255, 0.55);
+}
+

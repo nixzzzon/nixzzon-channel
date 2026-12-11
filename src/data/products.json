@@ -1,0 +1,59 @@
+{
+  "paymentConfig": {
+    "telegramDirect": "https://t.me/nixzzon",
+    "telegramBaza": "https://t.me/nixzzonbaza",
+    "usdtTrc20": "TNixzzonTRC20WalletAddressConfigureInProductsJson",
+    "tonAddress": "UQCNixzzonTONWalletAddressConfigureInProductsJson"
+  },
+  "items": [
+    {
+      "id": "premiere-premium-v1",
+      "sku": "ARS-001",
+      "name": "PREMIERE PREMIUM PROJECT // V1",
+      "nameRu": "PREMIERE PREMIUM PROJECT // V1",
+      "badge": "LEGENDARY",
+      "tier": "LEGENDARY",
+      "priceUsd": 35,
+      "priceLabel": "$35",
+      "priceLabelRu": "$35",
+      "specs": "12GB+ // 4K 120FPS // MASTER SFX",
+      "specsRu": "12GB+ // 4K 120FPS // MASTER SFX",
+      "descriptionEn": "Pro Premiere architecture, speed-ramps & master SFX stems.",
+      "descriptionRu": "Боевая архитектура Premiere Pro, спид-рампы и мастер-SFX.",
+      "highlights": ["12GB+", "4K 120FPS", "MASTER SFX"]
+    },
+    {
+      "id": "rpg-planner",
+      "sku": "ARS-002",
+      "name": "RPG PLANNER",
+      "nameRu": "RPG ПЛАННЕР",
+      "badge": "SYSTEM OS",
+      "tier": "TACTICAL",
+      "priceUsd": 12,
+      "priceLabel": "$0–12",
+      "priceLabelRu": "$0–12",
+      "specs": "XP QUESTS // HABIT MATRIX",
+      "specsRu": "XP КВЕСТЫ // МАТРИЦА",
+      "descriptionEn": "Convert daily discipline into XP quests & habit streaks.",
+      "descriptionRu": "Преврати ежедневную дисциплину в XP-квесты и стрики.",
+      "highlights": ["SYSTEM OS", "XP MATRIX"]
+    },
+    {
+      "id": "gaming-sfx-v1",
+      "sku": "ARS-003",
+      "name": "GAMING SFX V1",
+      "nameRu": "GAMING SFX V1",
+      "badge": "STARTER DROP",
+      "tier": "SUPPLY_DROP",
+      "priceUsd": 0,
+      "priceLabel": "FREE",
+      "priceLabelRu": "FREE",
+      "specs": "48KHZ WAV // 100+ ASSETS",
+      "specsRu": "48KHZ WAV // 100+ ФАЙЛОВ",
+      "descriptionEn": "Tactical UI ticks, latches & impacts at 48kHz.",
+      "descriptionRu": "Тактические UI-клики, затворы и импакты в 48kHz.",
+      "highlights": ["48KHZ", "100+ SFX", "FREE DROP"],
+      "instantDownloadUrl": "https://t.me/nixzzonbaza"
+    }
+  ]
+}

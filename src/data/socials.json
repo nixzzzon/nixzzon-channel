@@ -1,0 +1,103 @@
+{
+  "commandHq": {
+    "status": "237 OPERATIVES // 321H VOICE HQ",
+    "discordUrl": "https://discord.gg/rA4r4srRSS",
+    "telegramUrl": "https://t.me/nixzzonbaza"
+  },
+  "tier1": [
+    {
+      "id": "youtube",
+      "platform": "YOUTUBE // MAIN",
+      "handle": "@NIXZZZON",
+      "metric": "1.88K SUBS // 15.4K VIEWS",
+      "url": "https://www.youtube.com/@nixzzzon",
+      "tier": 1,
+      "scale": "flagship",
+      "accent": "#FF2A2A",
+      "radarX": 134,
+      "radarY": 48
+    },
+    {
+      "id": "discord",
+      "platform": "DISCORD // SQUAD",
+      "handle": "BRO BAZA",
+      "metric": "237 OPERATIVES // 321H VOICE",
+      "url": "https://discord.gg/rA4r4srRSS",
+      "tier": 1,
+      "scale": "flagship",
+      "accent": "#5865F2",
+      "radarX": 50,
+      "radarY": 54
+    },
+    {
+      "id": "telegram",
+      "platform": "TELEGRAM // CORE",
+      "handle": "NIXZZON BAZA",
+      "metric": "DIRECT LOGS & DROPS",
+      "url": "https://t.me/nixzzonbaza",
+      "tier": 1,
+      "scale": "medium",
+      "accent": "#2AABEE",
+      "radarX": 124,
+      "radarY": 132
+    },
+    {
+      "id": "instagram",
+      "platform": "INSTAGRAM // QUEST",
+      "handle": "@NIXZZZZON",
+      "metric": "6.9K REACH // DAY 12/34",
+      "url": "https://www.instagram.com/nixzzzzon",
+      "tier": 1,
+      "scale": "medium",
+      "accent": "#E1306C",
+      "radarX": 54,
+      "radarY": 128
+    }
+  ],
+  "tier2": [
+    {
+      "id": "tiktok",
+      "platform": "TIKTOK",
+      "handle": "@NIXZZONSPORT",
+      "metric": "425+ LIKES // SPORT",
+      "url": "https://www.tiktok.com/@nixzzonsport",
+      "tier": 2,
+      "accent": "#00F2EA",
+      "radarX": 90,
+      "radarY": 30
+    },
+    {
+      "id": "threads",
+      "platform": "THREADS",
+      "handle": "@NIXZZZZON",
+      "metric": "DAILY LOGS 12/34",
+      "url": "https://www.threads.net/@nixzzzzon",
+      "tier": 2,
+      "accent": "#FFFFFF",
+      "radarX": 146,
+      "radarY": 92
+    },
+    {
+      "id": "twitch",
+      "platform": "TWITCH",
+      "handle": "NIXZZZON",
+      "metric": "84.8H LIVE/MO",
+      "url": "https://www.twitch.tv/nixzzzon",
+      "tier": 2,
+      "accent": "#9146FF",
+      "radarX": 36,
+      "radarY": 90
+    },
+    {
+      "id": "yt-edit",
+      "platform": "YT // EDIT LAB",
+      "handle": "@NIXZZONEDIT",
+      "metric": "VFX & BREAKDOWNS",
+      "url": "https://www.youtube.com/@nixzzonedit",
+      "tier": 2,
+      "accent": "#FF2A2A",
+      "radarX": 92,
+      "radarY": 150
+    }
+  ]
+}

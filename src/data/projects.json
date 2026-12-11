@@ -1,0 +1,50 @@
+[
+  {
+    "id": "gta-6-star-loot",
+    "code": "TRN-01",
+    "youtubeId": "499dpgIw0G4",
+    "title": "DELIVERING 40 LBS OF REAL LOOT BEFORE TIME RUNS OUT (GTA 6-STAR CHALLENGE)",
+    "titleRu": "ДОСТАВКА 40 ФУНТОВ РЕАЛЬНОГО ЛУТА ДО КОНЦА ТАЙМЕРА (GTA 6-STAR CHALLENGE)",
+    "channel": "@NIXZZZON",
+    "category": "IRL QUEST",
+    "codec": "PRORES 422 HQ // 10-BIT",
+    "resolution": "4K 120FPS",
+    "duration": "18:42",
+    "summaryEn": "Real-world weighted endurance mission engineered with live GTA HUD overlays, route checkpoints, and high-retention sound design.",
+    "summaryRu": "Реальная миссия на выносливость с грузом 18 кг, живым GTA HUD-интерфейсом, чекпоинтами маршрута и плотным саунд-дизайном.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=499dpgIw0G4",
+    "tags": ["18 KG LOAD", "REAL-LIFE RPG"]
+  },
+  {
+    "id": "matrix-action-trailer",
+    "code": "TRN-02",
+    "youtubeId": "S4kiyoro5sY",
+    "title": "THE MATRIX - ACTION TRAILER [4K] / NIXZZON EDIT",
+    "titleRu": "МАТРИЦА — ЭКШН-ТРЕЙЛЕР [4K] / NIXZZON EDIT",
+    "channel": "@NIXZZONEDIT",
+    "category": "CINEMATIC EDIT",
+    "codec": "4K MASTER // 10-BIT",
+    "resolution": "4K 60FPS",
+    "duration": "02:34",
+    "summaryEn": "Frame-accurate rhythm editing, custom riser stems, kinetic speed-ramps, and cyber-industrial color grading.",
+    "summaryRu": "Покадровый ритм-монтаж, кастомные саунд-стемы, кинетические спид-рампы и кибер-индустриальная цветокоррекция.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=S4kiyoro5sY",
+    "tags": ["4K MASTER", "SOUND DESIGN"]
+  },
+  {
+    "id": "dayz-real-survival",
+    "code": "TRN-03",
+    "youtubeId": "yPyU7mlA6wo",
+    "title": "HOW LONG COULD YOU REALLY SURVIVE IN DAYZ?",
+    "titleRu": "СКОЛЬКО БЫ ТЫ РЕАЛЬНО ПРОЖИЛ В DAYZ?",
+    "channel": "@NIXZZZON",
+    "category": "SURVIVAL",
+    "codec": "PRORES 422 // 4:2:2",
+    "resolution": "4K 60FPS",
+    "duration": "24:15",
+    "summaryEn": "High-APM survival immersion combining tactical field mechanics, diegetic HUD telemetry, and documentary pacing.",
+    "summaryRu": "Высокотемповое погружение в выживание с тактической полевой механикой, диегетическим HUD и документальным ритмом.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=yPyU7mlA6wo",
+    "tags": ["HIGH APM", "IMMERSION"]
+  }
+]

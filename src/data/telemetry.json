@@ -1,0 +1,72 @@
+{
+  "progression": {
+    "mode": "challenge34",
+    "challengeDeadline": "2026-12-31",
+    "challenge34": {
+      "day": 12,
+      "total": 34,
+      "pct": 35
+    },
+    "mediaMilestone": {
+      "ytSubsCurrent": 1880,
+      "ytSubsTarget": 2500,
+      "reachCurrent": 22300,
+      "reachTarget": 30000
+    }
+  },
+  "heroStats": [
+    {
+      "id": "active_quest",
+      "code": "QUEST",
+      "labelEn": "ACTIVE QUEST",
+      "labelRu": "АКТИВНЫЙ КВЕСТ",
+      "value": "12/34",
+      "subEn": "CHALLENGE 34 — DAILY DISCIPLINE",
+      "subRu": "CHALLENGE 34 — ЕЖЕДНЕВНЫЙ СТРИК",
+      "detailEn": "CHALLENGE 34 [DAY 12/34] // DAILY SPORT & CREATIVE DISCIPLINE STREAK",
+      "detailRu": "CHALLENGE 34 [ДЕНЬ 12/34] // ЕЖЕДНЕВНЫЙ СТРИК СПОРТА И ПРОДАКШЕНА"
+    },
+    {
+      "id": "reach_30d",
+      "code": "REACH",
+      "labelEn": "30D REACH",
+      "labelRu": "ОХВАТ 30 ДН.",
+      "value": "22.3K+",
+      "subEn": "YT + INSTAGRAM",
+      "subRu": "YT + INSTAGRAM",
+      "detailEn": "YOUTUBE 15.4K VIEWS + INSTAGRAM 6.9K REACH (LAST 30 DAYS)",
+      "detailRu": "YOUTUBE 15.4K ПРОСМОТРОВ + INSTAGRAM 6.9K ОХВАТ (ЗА 30 ДНЕЙ)"
+    },
+    {
+      "id": "bro_baza",
+      "code": "SQUAD",
+      "labelEn": "BRO BAZA",
+      "labelRu": "BRO BAZA",
+      "value": "237",
+      "subEn": "321H VOICE HQ",
+      "subRu": "321Ч В ГОЛОСЕ",
+      "detailEn": "237 DISCORD OPERATIVES // 321H VOICE CO-OP + TELEGRAM HQ",
+      "detailRu": "237 ОПЕРАТИВНИКОВ В DISCORD // 321Ч ГОЛОСОВЫХ СЕССИЙ + TELEGRAM"
+    },
+    {
+      "id": "live_ops",
+      "code": "LIVE",
+      "labelEn": "LIVE OPS",
+      "labelRu": "СТРИМЫ / МЕС.",
+      "value": "84.8H",
+      "subEn": "4K 120 STREAMS",
+      "subRu": "ЭФИРЫ 4K 120",
+      "detailEn": "84.8H MONTHLY STREAMS // TWITCH + YOUTUBE (GTA VI & SPORT OPS)",
+      "detailRu": "84.8Ч ПРЯМЫХ ЭФИРОВ В МЕСЯЦ // TWITCH + YOUTUBE (GTA VI И СПОРТ)"
+    }
+  ],
+  "dossier": {
+    "challengeDay": 12,
+    "challengeTotal": 34,
+    "challengePct": 35,
+    "broBazaOperatives": 237,
+    "broBazaVoiceHours": 321,
+    "monthlyStreamHours": "84.8H/MO",
+    "streamFocus": "GTA VI // SPORT CHALLENGES // 84.8H/MO"
+  }
+}
