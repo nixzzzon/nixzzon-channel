@@ -185,6 +185,19 @@ function pickBestThumbnail(thumbnails, videoId) {
   );
 }
 
+async function isYouTubeShort(videoId) {
+  try {
+    const res = await fetchWithTimeout(`https://www.youtube.com/shorts/${videoId}`, {
+      method: 'HEAD',
+      redirect: 'manual',
+    });
+    // 200 => valid Shorts endpoint; 302/303 => redirects to /watch?v= (horizontal video)
+    return res.status === 200;
+  } catch {
+    return false;
+  }
+}
+
 function mapVideoRecord(video, extra = {}) {
   const durationSec = parseIsoDurationSec(video?.contentDetails?.duration);
   const id = video.id;
@@ -262,10 +275,15 @@ async function syncYouTube(currentYoutube) {
       next.edit = editRes.stats;
     }
 
-    // 1) Latest Main Video (@nixzzzon): no liveStreamingDetails & duration > 180s
-    const mainCandidate = mainRes.videos.find(
-      (v) => !v.liveStreamingDetails && parseIsoDurationSec(v.contentDetails?.duration) > 180
-    );
+    // 1) Latest Main Video (@nixzzzon): no liveStreamingDetails, duration > 180s, and NOT a Short
+    let mainCandidate = null;
+    for (const v of mainRes.videos) {
+      if (v.liveStreamingDetails) continue;
+      if (parseIsoDurationSec(v.contentDetails?.duration) <= 180) continue;
+      if (await isYouTubeShort(v.id)) continue;
+      mainCandidate = v;
+      break;
+    }
     if (mainCandidate) {
       next.transmissions.mainVideo = mapVideoRecord(mainCandidate, {
         code: 'TRN-01',
@@ -274,10 +292,19 @@ async function syncYouTube(currentYoutube) {
       });
     }
 
-    // 2) Latest Edit Lab (@nixzzonedit): priority duration > 60s
-    const editCandidate =
-      editRes.videos.find((v) => parseIsoDurationSec(v.contentDetails?.duration) > 60) ||
-      editRes.videos[0];
+    // 2) Latest Edit Lab (@nixzzonedit): non-Short horizontal video (priority duration > 60s)
+    const editNonStreams = editRes.videos.filter((v) => !v.liveStreamingDetails);
+    let editCandidate = null;
+    let editFallbackHorizontal = null;
+    for (const v of editNonStreams) {
+      if (await isYouTubeShort(v.id)) continue;
+      if (!editFallbackHorizontal) editFallbackHorizontal = v;
+      if (parseIsoDurationSec(v.contentDetails?.duration) > 60) {
+        editCandidate = v;
+        break;
+      }
+    }
+    editCandidate = editCandidate || editFallbackHorizontal;
     if (editCandidate) {
       next.transmissions.editLab = mapVideoRecord(editCandidate, {
         code: 'TRN-02',

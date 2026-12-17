@@ -16,9 +16,9 @@ export const OperativeAvatar: React.FC<OperativeAvatarProps> = ({
   if (callsign.trim().toUpperCase() === 'NIXZZON') {
     return (
       <img
-        src="/assets/logo.png"
-        alt="NIXZZON Official Emblem"
-        className={`${className} object-contain p-1`}
+        src="/assets/operator-avatar.webp"
+        alt="NIXZZON Operator Avatar"
+        className={`${className} object-cover object-top`}
       />
     );
   }

@@ -22,7 +22,7 @@ import { ArsenalStore } from './components/ArsenalStore';
 import { RadarHub } from './components/RadarHub';
 import { TacticalCardGame } from './components/TacticalCardGame';
 import { OperativeDrawer } from './components/OperativeDrawer';
-import { LevelProgressRail } from './components/LevelProgressRail';
+import { NeonLevelBridge } from './components/NeonLevelSpine';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -107,9 +107,20 @@ const TacticalShell: React.FC = () => {
   return (
     <div
       data-winter={winterEnabled ? 'true' : 'false'}
-      className="relative min-h-screen bg-[#08080A] text-white"
+      className="relative min-h-screen bg-[#060709] text-white"
     >
-      {/* Global Ultrafine Micro-Grain Film Overlay */}
+      {/* Unified Fixed Seamless Backdrop: Tactical Micro-Grid + Atmospheric Ambient Depth */}
+      <div className="pointer-events-none fixed inset-0 z-0 tactical-grid opacity-80" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{
+          background:
+            'radial-gradient(60% 42% at 15% 12%, rgba(255, 42, 42, 0.065) 0%, transparent 70%), radial-gradient(50% 40% at 85% 38%, rgba(56, 189, 248, 0.045) 0%, transparent 70%), radial-gradient(55% 45% at 50% 82%, rgba(245, 158, 11, 0.04) 0%, transparent 72%)',
+        }}
+      />
+
+      {/* Global Film Grain Overlay (opacity: 0.032) */}
       <div className="global-film-noise pointer-events-none fixed inset-0 z-[65]" />
 
       <WinterOverlay enabled={winterEnabled} />
@@ -124,7 +135,7 @@ const TacticalShell: React.FC = () => {
           className="vhs-lock pointer-events-none fixed right-4 bottom-5 z-[75] shadow-[0_0_24px_rgba(255,42,42,0.35)]"
           innerClassName="px-4 py-2.5 font-mono-tech text-[11px] font-semibold tracking-[0.14em] text-white"
         >
-          <span className="mr-2 text-[#FF2A2A]">[HUD]</span>
+          <span className="mr-2 text-[#10B981]">[HUD]</span>
           {notification.text}
         </ChamferBox>
       )}
@@ -135,21 +146,26 @@ const TacticalShell: React.FC = () => {
         onToggleWinter={() => setWinterEnabled((v) => !v)}
       />
 
-      <LevelProgressRail bootComplete={bootComplete} onNavigate={handleNavigate} />
-
-      <main>
+      <main className="relative z-10">
         <HeroHUD onNavigate={handleNavigate} />
+        <NeonLevelBridge sectorIndex={0} bootComplete={bootComplete} onNavigate={handleNavigate} />
         <OperatorDossier />
+        <NeonLevelBridge sectorIndex={1} bootComplete={bootComplete} onNavigate={handleNavigate} />
         <GamificationProtocol onNavigate={handleNavigate} />
+        <NeonLevelBridge sectorIndex={2} bootComplete={bootComplete} onNavigate={handleNavigate} />
         <TransmissionsArchive />
+        <NeonLevelBridge sectorIndex={3} bootComplete={bootComplete} onNavigate={handleNavigate} />
         <ClientEditsShowcase />
+        <NeonLevelBridge sectorIndex={4} bootComplete={bootComplete} onNavigate={handleNavigate} />
         <ArsenalStore />
+        <NeonLevelBridge sectorIndex={5} bootComplete={bootComplete} onNavigate={handleNavigate} />
         <RadarHub />
+        <NeonLevelBridge sectorIndex={6} bootComplete={bootComplete} onNavigate={handleNavigate} />
         <TacticalCardGame onNavigate={handleNavigate} />
       </main>
 
       {/* Clean Minimal Tactical Footer */}
-      <footer className="border-t border-[#1C1D24] bg-[#08080A] py-6">
+      <footer className="relative z-10 border-t border-white/10 bg-[#060709]/90 py-6">
         <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-3 px-4 font-mono-tech text-[10px] tracking-[0.14em] text-[#8E92A4] lg:px-8">
           <span>{t.footer.tagline}</span>
           <span>{t.footer.rights}</span>

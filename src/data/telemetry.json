@@ -28,14 +28,14 @@
     },
     {
       "id": "reach_30d",
-      "code": "REACH",
-      "labelEn": "30D REACH",
-      "labelRu": "ОХВАТ 30 ДН.",
+      "code": "VIEWS",
+      "labelEn": "TOTAL VIEWS",
+      "labelRu": "ПРОСМОТРЫ",
       "value": "22.3K+",
-      "subEn": "YT + INSTAGRAM",
-      "subRu": "YT + INSTAGRAM",
-      "detailEn": "YOUTUBE 15.4K VIEWS + INSTAGRAM 6.9K REACH (LAST 30 DAYS)",
-      "detailRu": "YOUTUBE 15.4K ПРОСМОТРОВ + INSTAGRAM 6.9K ОХВАТ (ЗА 30 ДНЕЙ)"
+      "subEn": "YT CHANNELS + IG",
+      "subRu": "YT КАНАЛЫ + IG",
+      "detailEn": "YOUTUBE 15.4K VIEWS + INSTAGRAM 6.9K REACH",
+      "detailRu": "YOUTUBE 15.4K ПРОСМОТРОВ + INSTAGRAM 6.9K ОХВАТ"
     },
     {
       "id": "bro_baza",

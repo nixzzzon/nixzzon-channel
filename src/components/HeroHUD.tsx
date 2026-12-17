@@ -19,7 +19,8 @@ import { useSectionReveal } from '../hooks/useSectionReveal';
 import { formatCompactCount, useLiveMetrics } from '../hooks/useLiveMetrics';
 import { getChallengeStatus } from '../utils/challengeTracker';
 import { TelemetryData, TelemetryMetric } from '../types';
-import { ChamferBox, ChamferButton } from './ChamferBox';
+import { ChamferButton } from './ChamferBox';
+import { TacticalPanel } from './TacticalPanel';
 import { ScrambleText } from './ScrambleText';
 import { RiveHudSlot } from './RiveHudSlot';
 import { TacticalBar } from './TacticalBar';
@@ -180,10 +181,8 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
       ref={sectionRef}
       id="hero"
       data-section="hero"
-      className="relative overflow-hidden pt-20 pb-8 md:pt-24 md:pb-10"
+      className="relative pt-20 pb-4 md:pt-24 md:pb-6"
     >
-      <div className="pointer-events-none absolute inset-0 tactical-grid opacity-55" />
-
       <div className="relative z-10 mx-auto max-w-[1380px] px-4 lg:px-8">
         {/* Main 2-Column Hero Grid */}
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
@@ -196,18 +195,18 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                   className="h-10 w-10 shrink-0"
                   label="NIXZZON TACTICAL EMBLEM"
                 />
-                <ChamferBox
-                  cut={7}
-                  borderColor="bg-[#2B2D38]"
-                  surfaceClassName="bg-[#0D0E12] px-3 py-1.5"
+                <TacticalPanel
+                  accent="red"
+                  interactive={false}
+                  innerClassName="px-3 py-1.5"
                 >
                   <span className="font-tektur text-xs font-semibold tracking-[0.12em] text-[#FF2A2A]">
                     {t.hero.tag}
                   </span>
-                </ChamferBox>
+                </TacticalPanel>
               </div>
 
-              <h1 className="chromatic-hover font-display text-5xl leading-[0.95] font-bold tracking-[0.02em] text-white uppercase sm:text-6xl xl:text-[72px]">
+              <h1 className="chromatic-hover text-5xl leading-[0.95] font-extrabold tracking-[0.02em] text-white uppercase sm:text-6xl xl:text-[74px]">
                 <ScrambleText text={t.hero.headline} triggerOnView durationMs={520} />
               </h1>
 
@@ -248,16 +247,17 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Right Column: Clean Single Hero Monitor (Trailer Loop <-> Featured YouTube) */}
+          {/* Right Column: Clean Single Hero Monitor (Architectural Frame + Scan Beam) */}
           <div className="lg:col-span-6">
-            <ChamferBox
-              cut={18}
-              borderColor="bg-[#2B2D38]"
+            <TacticalPanel
+              accent="cyan"
+              interactive={false}
+              scanBeam
               className="frost-cap"
               innerClassName="flex flex-col"
             >
               {/* Monitor Top Control Strip */}
-              <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 border-b border-[#1C1D24] bg-[#08080A]/95 px-4 py-2.5 font-mono-tech text-[10px] tracking-[0.12em]">
+              <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#060709]/90 px-4 py-2.5 font-mono-tech text-[10px] tracking-[0.12em]">
                 <div className="flex items-center gap-2">
                   <span className="inline-block h-2 w-2 animate-pulse bg-[#FF2A2A]" />
                   <span className="font-semibold text-white">
@@ -271,17 +271,17 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                   {monitorMode === 'trailer' ? (
                     <>
                       {/* Volume Slider (default 50%) + Mute Toggle */}
-                      <div className="flex items-center gap-1.5 border border-[#1C1D24] bg-[#0D0E12] px-2 py-1">
+                      <div className="flex items-center gap-1.5 border border-white/10 bg-[#0D0E12] px-2 py-1">
                         <button
                           type="button"
                           onClick={handleToggleMute}
                           aria-label={videoMuted ? t.hero.unmute : t.hero.mute}
-                          className="flex cursor-pointer items-center gap-1 text-white hover:text-[#FF2A2A]"
+                          className="flex cursor-pointer items-center gap-1 text-white hover:text-[#38BDF8]"
                         >
                           {videoMuted ? (
                             <VolumeX className="h-3.5 w-3.5 text-[#FF2A2A]" />
                           ) : (
-                            <Volume2 className="h-3.5 w-3.5 text-[#FF2A2A]" />
+                            <Volume2 className="h-3.5 w-3.5 text-[#38BDF8]" />
                           )}
                           <span className="hidden sm:inline">
                             {videoMuted ? t.hero.unmute : t.hero.mute}
@@ -346,7 +346,7 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
               </div>
 
               {/* Strictly Locked 16:9 Viewport */}
-              <div className="crt-surface vhs-lock relative aspect-video max-h-[460px] w-full overflow-hidden bg-[#08080A]">
+              <div className="crt-surface vhs-lock relative aspect-video max-h-[460px] w-full overflow-hidden bg-[#060709]">
                 {monitorMode === 'trailer' ? (
                   <>
                     <video
@@ -360,10 +360,10 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                       playsInline
                       className="h-full w-full object-cover"
                     />
-                    <span className="pointer-events-none absolute top-2.5 left-2.5 h-[10px] w-[10px] border-t border-l border-[#FF2A2A]" />
-                    <span className="pointer-events-none absolute top-2.5 right-2.5 h-[10px] w-[10px] border-t border-r border-[#FF2A2A]" />
-                    <span className="pointer-events-none absolute bottom-2.5 left-2.5 h-[10px] w-[10px] border-b border-l border-[#FF2A2A]" />
-                    <span className="pointer-events-none absolute right-2.5 bottom-2.5 h-[10px] w-[10px] border-r border-b border-[#FF2A2A]" />
+                    <span className="pointer-events-none absolute top-2.5 left-2.5 h-[10px] w-[10px] border-t border-l border-[#38BDF8]" />
+                    <span className="pointer-events-none absolute top-2.5 right-2.5 h-[10px] w-[10px] border-t border-r border-[#38BDF8]" />
+                    <span className="pointer-events-none absolute bottom-2.5 left-2.5 h-[10px] w-[10px] border-b border-l border-[#38BDF8]" />
+                    <span className="pointer-events-none absolute right-2.5 bottom-2.5 h-[10px] w-[10px] border-r border-b border-[#38BDF8]" />
                   </>
                 ) : (
                   <iframe
@@ -375,7 +375,7 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                   />
                 )}
               </div>
-            </ChamferBox>
+            </TacticalPanel>
           </div>
         </div>
 
@@ -383,17 +383,14 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
         <div className="mt-10 space-y-3">
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
             {/* Primary Progression Card (Auto-switches after 2026-12-31 or mode=media_milestone) */}
-            <ChamferBox
-              cut={12}
-              borderColor={
-                activeStatId === activeQuestStat.id ? 'bg-[#FF2A2A]' : 'bg-[#2B2D38]'
-              }
-              hoverBorderColor="hover:bg-[#FF2A2A]"
+            <TacticalPanel
+              accent="amber"
+              active={activeStatId === activeQuestStat.id}
               onClick={() => handleStatClick(activeQuestStat.id)}
               onMouseEnter={playHoverTick}
-              className={`cursor-pointer transition-shadow lg:col-span-5 ${
+              className={`cursor-pointer lg:col-span-5 ${
                 metricPulseId === activeQuestStat.id
-                  ? 'shadow-[0_0_24px_rgba(255,42,42,0.5)]'
+                  ? 'shadow-[0_0_28px_rgba(255,42,42,0.5)]'
                   : ''
               }`}
               innerClassName="p-4 flex flex-col justify-between"
@@ -459,7 +456,7 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                   </div>
                 </>
               )}
-            </ChamferBox>
+            </TacticalPanel>
 
             {/* 3 Minimalist Interactive Metric Cards */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-7">
@@ -471,16 +468,28 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                     : stat.id === 'bro_baza'
                       ? Users
                       : Radio;
+                const cardAccent =
+                  stat.id === 'reach_30d'
+                    ? 'cyan'
+                    : stat.id === 'bro_baza'
+                      ? 'emerald'
+                      : 'red';
+                const iconColor =
+                  stat.id === 'reach_30d'
+                    ? 'text-[#38BDF8]'
+                    : stat.id === 'bro_baza'
+                      ? 'text-[#10B981]'
+                      : 'text-[#FF2A2A]';
+
                 return (
-                  <ChamferBox
+                  <TacticalPanel
                     key={stat.id}
-                    cut={10}
-                    borderColor={isSelected ? 'bg-[#FF2A2A]' : 'bg-[#1C1D24]'}
-                    hoverBorderColor="hover:bg-[#FF2A2A]"
+                    accent={cardAccent}
+                    active={isSelected}
                     onClick={() => handleStatClick(stat.id)}
                     onMouseEnter={playHoverTick}
                     lightSweep
-                    className={`cursor-pointer transition-shadow ${
+                    className={`cursor-pointer ${
                       metricPulseId === stat.id
                         ? 'shadow-[0_0_24px_rgba(255,42,42,0.5)]'
                         : ''
@@ -494,7 +503,7 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                       <span>{lang === 'ru' ? stat.labelRu : stat.labelEn}</span>
                       <Icon
                         className={`h-4 w-4 ${
-                          isSelected ? 'text-[#FF2A2A]' : 'text-[#8E92A4]'
+                          isSelected ? iconColor : 'text-[#8E92A4]'
                         }`}
                       />
                     </div>
@@ -503,36 +512,33 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                       <span>{stat.value}</span>
                     </div>
 
-                    <div className="font-mono-tech text-[10px] tracking-[0.1em] text-[#FF2A2A]">
+                    <div className={`font-mono-tech text-[10px] tracking-[0.1em] ${iconColor}`}>
                       {lang === 'ru' ? stat.subRu : stat.subEn}
                     </div>
-                  </ChamferBox>
+                  </TacticalPanel>
                 );
               })}
             </div>
           </div>
 
           {/* Expandable Platform Breakdown Row */}
-          <ChamferBox
+          <TacticalPanel
             key={selectedStat.id}
-            cut={7}
-            borderColor="bg-[#2B2D38]"
+            accent="cyan"
+            interactive={false}
             className="vhs-lock"
             innerClassName="flex items-center gap-3 px-4 py-2.5 font-mono-tech text-[11px] tracking-[0.1em] text-[#8E92A4]"
           >
-            <ShieldCheck className="h-4 w-4 shrink-0 text-[#FF2A2A]" />
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#10B981]" />
             <span className="font-tektur font-bold text-white">
               {lang === 'ru' ? selectedStat.labelRu : selectedStat.labelEn}:
             </span>
             <span className="truncate text-white/90">
               {lang === 'ru' ? selectedStat.detailRu : selectedStat.detailEn}
             </span>
-          </ChamferBox>
+          </TacticalPanel>
         </div>
       </div>
-
-      {/* Anamorphic Section Divider */}
-      <div className="anamorphic-divider mx-auto mt-10 max-w-[1380px]" />
     </section>
   );
 };

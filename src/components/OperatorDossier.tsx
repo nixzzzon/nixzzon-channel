@@ -14,7 +14,8 @@ import { useSectionReveal } from '../hooks/useSectionReveal';
 import { useLiveMetrics } from '../hooks/useLiveMetrics';
 import { getChallengeStatus } from '../utils/challengeTracker';
 import { TelemetryData } from '../types';
-import { ChamferBox, ChamferButton } from './ChamferBox';
+import { ChamferButton } from './ChamferBox';
+import { TacticalPanel } from './TacticalPanel';
 import { ScrambleText } from './ScrambleText';
 
 const telemetry = telemetryData as TelemetryData;
@@ -177,58 +178,56 @@ export const OperatorDossier: React.FC = () => {
       ref={sectionRef}
       id="dossier"
       data-section="dossier"
-      className="relative bg-[#08080A] py-10 md:py-14"
+      className="relative py-6 md:py-10"
     >
-      <div className="pointer-events-none absolute inset-0 tactical-grid opacity-25" />
-
       <div className="relative z-10 mx-auto max-w-[1380px] px-4 lg:px-8">
         {/* Left-aligned Header */}
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#1C1D24] pb-4">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <div className="mb-1.5 font-mono-tech text-[11px] tracking-[0.16em] text-[#FF2A2A]">
               {t.dossier.tag}
             </div>
-            <h2 className="chromatic-hover font-display text-3xl font-bold tracking-[0.04em] text-white uppercase sm:text-4xl">
+            <h2 className="chromatic-hover text-3xl font-extrabold tracking-[0.04em] text-white uppercase sm:text-4xl">
               <ScrambleText text={t.dossier.title} />
             </h2>
           </div>
-          <ChamferBox
-            cut={6}
-            borderColor="bg-[#2B2D38]"
+          <TacticalPanel
+            accent="cyan"
+            interactive={false}
             innerClassName="px-3 py-1.5 font-tektur text-[11px] tracking-[0.12em] text-[#8E92A4]"
           >
             {t.dossier.portraitFooter}
-          </ChamferBox>
+          </TacticalPanel>
         </div>
 
         {/* 12-Column Bento: Square Portrait (4) + Origin Timeline & Stat Matrix (5) + Live Ops & Diverse Missions (3) */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* LEFT (4 cols): Strictly Square Avatar + Origin Timeline */}
           <div data-reveal className="flex flex-col gap-5 lg:col-span-4">
-            <ChamferBox
-              cut={16}
-              borderColor="bg-[#FF2A2A]"
+            <TacticalPanel
+              accent="red"
               onMouseEnter={playHoverTick}
+              scanBeam
               className="frost-cap group"
               innerClassName="p-3"
             >
               <div
                 key={activeMilestone.year}
-                className="vhs-lock relative aspect-square w-full overflow-hidden bg-[#08080A]"
+                className="vhs-lock relative aspect-square w-full overflow-hidden bg-[#060709]"
               >
                 {/* Dynamic Archive / Live Corner Badge */}
-                <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 border border-[#FF2A2A] bg-[#08080A]/90 px-2.5 py-1 font-tektur text-[10px] font-bold tracking-[0.12em] text-white">
+                <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 border border-[#FF2A2A] bg-[#060709]/90 px-2.5 py-1 font-tektur text-[10px] font-bold tracking-[0.12em] text-white">
                   <span
                     className={`h-1.5 w-1.5 ${
                       activeMilestone.year === '2026'
-                        ? 'animate-pulse bg-[#FF2A2A]'
-                        : 'bg-white'
+                        ? 'animate-pulse bg-[#10B981]'
+                        : 'bg-[#F59E0B]'
                     }`}
                   />
                   <span>{activeMilestone.badge}</span>
                 </div>
 
-                <div className="absolute top-3 right-3 z-20 flex flex-col items-center gap-1.5 border border-[#FF2A2A] bg-[#08080A]/95 px-1.5 py-2 font-tektur text-[9px] font-bold tracking-[0.2em] text-[#FF2A2A]">
+                <div className="absolute top-3 right-3 z-20 flex flex-col items-center gap-1.5 border border-[#FF2A2A] bg-[#060709]/95 px-1.5 py-2 font-tektur text-[9px] font-bold tracking-[0.2em] text-[#FF2A2A]">
                   <span className="h-2 w-2 animate-pulse bg-[#FF2A2A]" />
                   <span style={{ writingMode: 'vertical-rl' }}>
                     {t.dossier.badgeActive}
@@ -243,16 +242,12 @@ export const OperatorDossier: React.FC = () => {
                   className="h-full w-full object-cover object-top contrast-110 transition-transform duration-300 group-hover:scale-[1.03]"
                 />
                 <div className="pointer-events-none absolute inset-0 tactical-grid-dense opacity-20" />
-
-                <span className="pointer-events-none absolute bottom-2 left-2 h-[10px] w-[10px] border-b border-l border-[#FF2A2A]" />
-                <span className="pointer-events-none absolute right-2 bottom-2 h-[10px] w-[10px] border-r border-b border-[#FF2A2A]" />
               </div>
-            </ChamferBox>
+            </TacticalPanel>
 
             {/* Interactive Origin Timeline 2012 -> 2026 */}
-            <ChamferBox
-              cut={12}
-              borderColor="bg-[#1C1D24]"
+            <TacticalPanel
+              accent="neutral"
               className="flex-1"
               innerClassName="p-4 flex flex-col justify-between"
             >
@@ -299,14 +294,13 @@ export const OperatorDossier: React.FC = () => {
                   {activeMilestone.desc}
                 </p>
               </div>
-            </ChamferBox>
+            </TacticalPanel>
           </div>
 
-          {/* CENTER (5 cols): Interactive Attribute Matrix + SVG Radar Chart (No identical bars!) */}
+          {/* CENTER (5 cols): Interactive Attribute Matrix + SVG Radar Chart */}
           <div data-reveal className="lg:col-span-5">
-            <ChamferBox
-              cut={14}
-              borderColor="bg-[#1C1D24]"
+            <TacticalPanel
+              accent="cyan"
               className="h-full"
               innerClassName="flex flex-col justify-between p-5"
             >
@@ -384,24 +378,23 @@ export const OperatorDossier: React.FC = () => {
                   </p>
                 </div>
               </div>
-            </ChamferBox>
+            </TacticalPanel>
           </div>
 
           {/* RIGHT (3 cols): Live Stream Ops + Diverse Mission Status Cards */}
           <div data-reveal className="flex flex-col gap-5 lg:col-span-3">
-            <ChamferBox
-              cut={14}
-              borderColor="bg-[#2B2D38]"
+            <TacticalPanel
+              accent="emerald"
               innerClassName="flex flex-col justify-between p-4"
             >
               <div>
-                <div className="mb-3 flex items-center justify-between border-b border-[#1C1D24] pb-2.5">
+                <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2.5">
                   <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[#8E92A4]">
                     {t.dossier.broadcastHeading}
                   </span>
-                  <span className="flex items-center gap-1.5 font-tektur text-[10px] font-bold text-[#FF2A2A]">
-                    <span className="h-2 w-2 animate-pulse bg-[#FF2A2A]" />
-                    LIVE
+                  <span className="flex items-center gap-1.5 font-tektur text-[10px] font-bold text-[#10B981]">
+                    <span className="h-2 w-2 animate-pulse bg-[#10B981]" />
+                    {liveMetrics.twitch.isLive ? 'LIVE' : 'ONLINE'}
                   </span>
                 </div>
 
@@ -438,12 +431,11 @@ export const OperatorDossier: React.FC = () => {
                 <span>{t.dossier.broadcastCta}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </ChamferButton>
-            </ChamferBox>
+            </TacticalPanel>
 
-            {/* Diverse Mission Cards (Radial Ring / Deployed Badge / Dev Pulse) */}
-            <ChamferBox
-              cut={14}
-              borderColor="bg-[#1C1D24]"
+            {/* Diverse Mission Cards (Radial Ring / Beta / Dev) */}
+            <TacticalPanel
+              accent="amber"
               className="flex-1"
               innerClassName="p-4 flex flex-col justify-between"
             >
@@ -468,42 +460,39 @@ export const OperatorDossier: React.FC = () => {
                 </div>
 
                 {/* 2. NIXZZON RPG OS V1.0: Beta 75% Module */}
-                <div className="flex items-center justify-between gap-3 border border-[#00F0FF]/40 bg-[#08080A] p-3">
+                <div className="flex items-center justify-between gap-3 border border-[#38BDF8]/40 bg-[#060709] p-3">
                   <div>
                     <div className="font-tektur text-xs font-bold text-white">
                       {t.dossier.roadmap[1].title}
                     </div>
-                    <div className="mt-1 font-mono-tech text-[9px] font-bold text-[#00F0FF]">
+                    <div className="mt-1 font-mono-tech text-[9px] font-bold text-[#38BDF8]">
                       {t.dossier.roadmap[1].status}
                     </div>
                   </div>
-                  <div className="flex h-10 w-10 items-center justify-center border border-[#00F0FF]/40 bg-[#00F0FF]/10 text-[#00F0FF]">
+                  <div className="flex h-10 w-10 items-center justify-center border border-[#38BDF8]/40 bg-[#38BDF8]/10 text-[#38BDF8]">
                     <Cpu className="h-5 w-5 animate-pulse" />
                   </div>
                 </div>
 
                 {/* 3. Premiere Project V1.0: In Dev */}
-                <div className="flex items-center justify-between gap-3 border border-[#1C1D24] bg-[#08080A] p-3">
+                <div className="flex items-center justify-between gap-3 border border-[#F59E0B]/30 bg-[#060709] p-3">
                   <div>
                     <div className="font-tektur text-xs font-bold text-white">
                       {t.dossier.roadmap[2].title}
                     </div>
-                    <div className="mt-1 font-mono-tech text-[9px] font-bold text-amber-400">
+                    <div className="mt-1 font-mono-tech text-[9px] font-bold text-[#F59E0B]">
                       {t.dossier.roadmap[2].status}
                     </div>
                   </div>
-                  <div className="flex h-10 w-10 items-center justify-center border border-amber-400/35 bg-amber-400/10 text-amber-400">
+                  <div className="flex h-10 w-10 items-center justify-center border border-[#F59E0B]/35 bg-[#F59E0B]/10 text-[#F59E0B]">
                     <Wrench className="h-4 w-4" />
                   </div>
                 </div>
               </div>
-            </ChamferBox>
+            </TacticalPanel>
           </div>
         </div>
       </div>
-
-      {/* Anamorphic Section Divider */}
-      <div className="anamorphic-divider mx-auto mt-10 max-w-[1380px]" />
     </section>
   );
 };

@@ -7,7 +7,8 @@ import { useSectionReveal } from '../hooks/useSectionReveal';
 import { formatCompactCount, useLiveMetrics } from '../hooks/useLiveMetrics';
 import { getChallengeStatus } from '../utils/challengeTracker';
 import { SocialNode, SocialsPayload } from '../types';
-import { ChamferBox, ChamferButton } from './ChamferBox';
+import { ChamferButton } from './ChamferBox';
+import { TacticalPanel } from './TacticalPanel';
 import { ScrambleText } from './ScrambleText';
 
 const socials = socialsData as SocialsPayload;
@@ -22,14 +23,39 @@ const InteractiveCommandRadarSvg: React.FC<{
     : null;
 
   return (
-    <svg viewBox="0 0 180 180" className="h-40 w-40 shrink-0" fill="none" aria-hidden="true">
-      <circle cx="90" cy="90" r="80" stroke="#1C1D24" strokeWidth="1.2" />
-      <circle cx="90" cy="90" r="56" stroke="#2B2D38" strokeWidth="1" strokeDasharray="4 4" />
+    <svg viewBox="0 0 180 180" className="h-44 w-44 shrink-0" fill="none" aria-hidden="true">
+      {/* Concentric Degree Rings */}
+      <circle cx="90" cy="90" r="80" stroke="#2B2D38" strokeWidth="1.2" />
+      <circle cx="90" cy="90" r="56" stroke="#2B2D38" strokeOpacity="0.8" strokeWidth="1" strokeDasharray="4 4" />
       <circle cx="90" cy="90" r="32" stroke="#1C1D24" strokeWidth="1" />
       <line x1="90" y1="6" x2="90" y2="174" stroke="#1C1D24" strokeWidth="1" />
       <line x1="6" y1="90" x2="174" y2="90" stroke="#1C1D24" strokeWidth="1" />
 
-      {/* Beam: locks smoothly onto hovered node, otherwise spins */}
+      {/* Degree Scale Ticks & Labels */}
+      {Array.from({ length: 12 }).map((_, i) => {
+        const a = (i * 30 * Math.PI) / 180;
+        const x1 = 90 + Math.cos(a) * 76;
+        const y1 = 90 + Math.sin(a) * 76;
+        const x2 = 90 + Math.cos(a) * 80;
+        const y2 = 90 + Math.sin(a) * 80;
+        return (
+          <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#8E92A4" strokeOpacity="0.55" strokeWidth="1" />
+        );
+      })}
+      <text x="90" y="16" textAnchor="middle" fill="#8E92A4" className="font-mono-tech text-[6px]">
+        000°
+      </text>
+      <text x="166" y="92" textAnchor="end" fill="#8E92A4" className="font-mono-tech text-[6px]">
+        090°
+      </text>
+      <text x="90" y="169" textAnchor="middle" fill="#8E92A4" className="font-mono-tech text-[6px]">
+        180°
+      </text>
+      <text x="14" y="92" textAnchor="start" fill="#8E92A4" className="font-mono-tech text-[6px]">
+        270°
+      </text>
+
+      {/* Rotating / Locked Beam with Fading Phosphor Trail */}
       <g
         className={angleDeg === null ? 'radar-beam-spin' : 'transition-transform duration-300'}
         style={
@@ -38,13 +64,24 @@ const InteractiveCommandRadarSvg: React.FC<{
             : undefined
         }
       >
-        <path d="M90 90 L90 10 A80 80 0 0 1 158 48 Z" fill="url(#radarGradDyn)" />
-        <line x1="90" y1="90" x2="90" y2="10" stroke={accent} strokeWidth="1.8" />
+        {/* Fading Phosphor Trail Sectors */}
+        <path d="M90 90 L30 38 A80 80 0 0 1 90 10 Z" fill="url(#radarTrailDeep)" />
+        <path d="M90 90 L52 20 A80 80 0 0 1 90 10 Z" fill="url(#radarGradDyn)" />
+        <line
+          x1="90"
+          y1="90"
+          x2="90"
+          y2="10"
+          stroke={accent}
+          strokeWidth="2"
+          style={{ transition: 'stroke 220ms ease' }}
+        />
       </g>
 
-      {/* All 8 platform blips */}
+      {/* All 8 platform blips + target callout label */}
       {allNodes.map((node) => {
         const isLocked = lockedNode?.id === node.id;
+        const labelOnLeft = node.radarX > 105;
         return (
           <g key={node.id}>
             {isLocked && (
@@ -68,6 +105,15 @@ const InteractiveCommandRadarSvg: React.FC<{
                   <animate attributeName="r" values="8;18;8" dur="1.3s" repeatCount="indefinite" />
                   <animate attributeName="opacity" values="0.9;0;0.9" dur="1.3s" repeatCount="indefinite" />
                 </circle>
+                <text
+                  x={labelOnLeft ? node.radarX - 14 : node.radarX + 14}
+                  y={node.radarY + 3}
+                  textAnchor={labelOnLeft ? 'end' : 'start'}
+                  fill="#FFFFFF"
+                  className="font-mono-tech text-[7px] font-bold"
+                >
+                  {node.handle}
+                </text>
               </>
             )}
             <circle
@@ -80,11 +126,15 @@ const InteractiveCommandRadarSvg: React.FC<{
         );
       })}
 
-      <rect x="87" y="87" width="6" height="6" fill={accent} />
+      <rect x="87" y="87" width="6" height="6" fill={accent} style={{ transition: 'fill 220ms ease' }} />
 
       <defs>
-        <radialGradient id="radarGradDyn" cx="0.2" cy="0.8" r="0.9">
-          <stop offset="0%" stopColor={accent} stopOpacity="0.42" />
+        <radialGradient id="radarGradDyn" cx="0.7" cy="0.8" r="0.95">
+          <stop offset="0%" stopColor={accent} stopOpacity="0.45" />
+          <stop offset="100%" stopColor={accent} stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="radarTrailDeep" cx="0.8" cy="0.8" r="0.95">
+          <stop offset="0%" stopColor={accent} stopOpacity="0.18" />
           <stop offset="100%" stopColor={accent} stopOpacity="0" />
         </radialGradient>
       </defs>
@@ -241,50 +291,49 @@ export const RadarHub: React.FC = () => {
       ref={sectionRef}
       id="bro-baza"
       data-section="bro-baza"
-      className="relative bg-[#08080A] py-10 md:py-14"
+      className="relative py-6 md:py-10"
     >
-      <div className="pointer-events-none absolute inset-0 tactical-grid opacity-25" />
-
       <div className="relative z-10 mx-auto max-w-[1380px] px-4 lg:px-8">
         {/* Left-aligned Header */}
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#1C1D24] pb-4">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
           <div>
-            <div className="mb-1.5 font-mono-tech text-[11px] tracking-[0.16em] text-[#FF2A2A]">
+            <div className="mb-1.5 font-mono-tech text-[11px] tracking-[0.16em] text-[#10B981]">
               {t.radar.tag}
             </div>
-            <h2 className="chromatic-hover font-display text-3xl font-bold tracking-[0.04em] text-white uppercase sm:text-4xl">
+            <h2 className="chromatic-hover text-3xl font-extrabold tracking-[0.04em] text-white uppercase sm:text-4xl">
               <ScrambleText text={t.radar.title} />
             </h2>
           </div>
-          <div className="font-tektur text-xs font-bold tracking-[0.12em] text-[#FF2A2A]">
+          <div className="font-tektur text-xs font-bold tracking-[0.12em] text-[#10B981]">
             {commandStatus}
           </div>
         </div>
 
         {/* Interactive Command Radar HQ Module */}
         <div data-reveal>
-          <ChamferBox
-            cut={20}
-            borderColor="bg-[#2B2D38]"
+          <TacticalPanel
+            accent="emerald"
+            interactive={false}
+            scanBeam
             style={{
-              backgroundColor: lockedNode ? lockedNode.accent : '#FF2A2A',
+              borderColor: lockedNode ? `${lockedNode.accent}99` : undefined,
               boxShadow: lockedNode
-                ? `0 0 36px -10px ${lockedNode.accent}77`
-                : '0 0 36px -10px rgba(255,42,42,0.45)',
+                ? `0 20px 50px -12px rgba(0,0,0,0.9), 0 0 36px -10px ${lockedNode.accent}66`
+                : undefined,
             }}
-            className="mb-8 transition-all duration-200"
+            className="mb-8"
             innerClassName="p-6"
           >
             <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
               <div className="flex flex-col items-center gap-5 sm:flex-row lg:col-span-7">
-                <div className="border border-[#1C1D24] bg-[#08080A] p-3">
+                <div className="border border-white/10 bg-[#060709] p-3">
                   <InteractiveCommandRadarSvg lockedNode={lockedNode} />
                 </div>
 
                 <div className="space-y-2 text-center sm:text-left">
                   <div
-                    className="inline-flex items-center gap-2 font-mono-tech text-[10px] font-bold tracking-[0.16em]"
-                    style={{ color: lockedNode?.accent ?? '#FF2A2A' }}
+                    className="inline-flex items-center gap-2 font-mono-tech text-[10px] font-bold tracking-[0.16em] transition-colors duration-200"
+                    style={{ color: lockedNode?.accent ?? '#10B981' }}
                   >
                     <Radio className="h-3.5 w-3.5 animate-pulse" />
                     <span>
@@ -294,7 +343,7 @@ export const RadarHub: React.FC = () => {
                     </span>
                   </div>
 
-                  <h3 className="font-display text-2xl font-bold text-white uppercase sm:text-3xl">
+                  <h3 className="font-tektur text-2xl font-bold text-white uppercase sm:text-3xl">
                     {lockedNode ? lockedNode.handle : t.radar.hqTitle}
                   </h3>
 
@@ -332,11 +381,11 @@ export const RadarHub: React.FC = () => {
                   innerClassName="px-6 py-3.5 font-tektur text-xs font-bold tracking-[0.12em]"
                 >
                   <span>{t.radar.telegramBtn}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#2AABEE]" />
+                  <ArrowUpRight className="h-4 w-4 text-[#38BDF8]" />
                 </ChamferButton>
               </div>
             </div>
-          </ChamferBox>
+          </TacticalPanel>
         </div>
 
         {/* Dense Skill/Ability Slot Grid (Core Channels + Auxiliary Nodes) */}
@@ -358,22 +407,21 @@ export const RadarHub: React.FC = () => {
                 onClick={playClickLatch}
                 className="group block"
               >
-                <ChamferBox
-                  cut={12}
-                  borderColor="bg-[#2B2D38]"
+                <TacticalPanel
+                  accent="neutral"
                   lightSweep
                   style={{
-                    backgroundColor: isLocked ? node.accent : undefined,
+                    borderColor: isLocked ? node.accent : undefined,
                     boxShadow: isLocked
-                      ? `0 0 24px -6px ${node.accent}88`
+                      ? `0 20px 50px -12px rgba(0,0,0,0.9), 0 0 24px -6px ${node.accent}77`
                       : undefined,
                   }}
-                  className="h-full transition-all duration-150"
+                  className="h-full"
                   innerClassName="flex flex-col justify-between p-4"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div
-                      className="flex h-11 w-11 items-center justify-center border bg-[#08080A]"
+                      className="flex h-11 w-11 items-center justify-center border bg-[#060709]"
                       style={{ borderColor: `${node.accent}66` }}
                     >
                       <PlatformVectorIcon id={node.id} color={node.accent} size="h-6 w-6" />
@@ -393,12 +441,12 @@ export const RadarHub: React.FC = () => {
                     <div className="font-mono-tech text-[9px] tracking-[0.12em] text-[#8E92A4]">
                       {node.platform}
                     </div>
-                    <div className="mt-0.5 font-display text-2xl font-bold text-white uppercase">
+                    <div className="mt-0.5 font-tektur text-xl font-bold text-white uppercase">
                       {node.handle}
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-[#1C1D24] pt-2.5">
+                  <div className="flex items-center justify-between border-t border-white/10 pt-2.5">
                     <span
                       className="font-tektur text-[10px] font-bold tracking-[0.08em]"
                       style={{ color: node.accent }}
@@ -410,7 +458,7 @@ export const RadarHub: React.FC = () => {
                       style={{ color: isLocked ? node.accent : undefined }}
                     />
                   </div>
-                </ChamferBox>
+                </TacticalPanel>
               </a>
             );
           })}
@@ -435,22 +483,20 @@ export const RadarHub: React.FC = () => {
                 onClick={playClickLatch}
                 className="group block"
               >
-                <ChamferBox
-                  cut={9}
-                  borderColor="bg-[#1C1D24]"
+                <TacticalPanel
+                  accent="neutral"
                   lightSweep
                   style={{
-                    backgroundColor: isLocked ? node.accent : undefined,
+                    borderColor: isLocked ? node.accent : undefined,
                     boxShadow: isLocked
-                      ? `0 0 18px -6px ${node.accent}70`
+                      ? `0 20px 50px -12px rgba(0,0,0,0.9), 0 0 18px -6px ${node.accent}70`
                       : undefined,
                   }}
-                  className="transition-all duration-150"
                   innerClassName="flex items-center justify-between gap-3 p-3.5"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div
-                      className="flex h-9 w-9 shrink-0 items-center justify-center border bg-[#08080A]"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center border bg-[#060709]"
                       style={{ borderColor: `${node.accent}55` }}
                     >
                       <PlatformVectorIcon id={node.id} color={node.accent} size="h-4 w-4" />
@@ -471,15 +517,12 @@ export const RadarHub: React.FC = () => {
                     className="h-4 w-4 shrink-0 text-[#8E92A4]"
                     style={{ color: isLocked ? node.accent : undefined }}
                   />
-                </ChamferBox>
+                </TacticalPanel>
               </a>
             );
           })}
         </div>
       </div>
-
-      {/* Anamorphic Section Divider */}
-      <div className="anamorphic-divider mx-auto mt-10 max-w-[1380px]" />
     </section>
   );
 };

@@ -12,6 +12,7 @@ import { useTacticalAudio } from '../hooks/useTacticalAudio';
 import { useSectionReveal } from '../hooks/useSectionReveal';
 import { BuffCardId, RewardBonusId } from '../types';
 import { ChamferBox, ChamferButton } from './ChamferBox';
+import { TacticalPanel } from './TacticalPanel';
 import { ScrambleText } from './ScrambleText';
 
 interface TacticalCardGameProps {
@@ -77,13 +78,23 @@ export const TacticalCardGame: React.FC<TacticalCardGameProps> = ({
   const { playHoverTick, playClickLatch, playCardFlip } = useTacticalAudio();
 
   const [pickedSlot, setPickedSlot] = useState<number | null>(
-    profile.drawnCard ? 1 : null
+    profile.drawnCard ? (profile.drawnSlot ?? 1) : null
   );
-  const [slotCards, setSlotCards] = useState<BuffCardId[]>([
-    profile.drawnCard ?? 'overclocked_timeline',
-    profile.drawnCard ?? 'endurance_core',
-    profile.drawnCard ?? 'alpha_creator',
-  ]);
+  const [slotCards, setSlotCards] = useState<BuffCardId[]>(() => {
+    const initial: BuffCardId[] = [
+      'overclocked_timeline',
+      'endurance_core',
+      'alpha_creator',
+    ];
+    if (profile.drawnCard) {
+      const idx = profile.drawnSlot ?? 1;
+      const others = CARD_IDS.filter((id) => id !== profile.drawnCard);
+      const arranged: BuffCardId[] = [others[0], others[1], others[2]];
+      arranged[idx] = profile.drawnCard;
+      return arranged;
+    }
+    return initial;
+  });
   const [holoGlow, setHoloGlow] = useState<{ slot: number; x: number; y: number } | null>(
     null
   );
@@ -116,7 +127,7 @@ export const TacticalCardGame: React.FC<TacticalCardGameProps> = ({
     window.setTimeout(() => setVictoryBurst(false), 750);
 
     const cardDef = t.cardGame.cards[rolled];
-    claimCardDrop(rolled, cardDef.bonusId as RewardBonusId);
+    claimCardDrop(rolled, cardDef.bonusId as RewardBonusId, slotIdx);
   };
 
   const handleRedraw = () => {
@@ -145,20 +156,18 @@ export const TacticalCardGame: React.FC<TacticalCardGameProps> = ({
       ref={sectionRef}
       id="card-drop"
       data-section="card-drop"
-      className="relative bg-[#0D0E12]/35 py-10 md:py-14"
+      className="relative py-6 md:py-10"
     >
-      <div className="pointer-events-none absolute inset-0 scanlines opacity-45" />
-
       <div className="relative z-10 mx-auto max-w-[1380px] px-4 lg:px-8">
         {/* Centered Header with Symmetrical [ + ] Flank Markers */}
-        <div className="mb-8 border-b border-[#1C1D24] pb-5 text-center">
-          <div className="mb-2 flex items-center justify-center gap-4 font-mono-tech text-[11px] tracking-[0.18em] text-[#FF2A2A]">
+        <div className="mb-8 border-b border-white/10 pb-5 text-center">
+          <div className="mb-2 flex items-center justify-center gap-4 font-mono-tech text-[11px] tracking-[0.18em] text-[#F59E0B]">
             <span className="text-[#8E92A4]">[ + ]</span>
             <span>{t.cardGame.tag}</span>
             <span className="text-[#8E92A4]">[ + ]</span>
           </div>
           <h2
-            className={`chromatic-hover font-display text-3xl font-bold tracking-[0.04em] text-white uppercase sm:text-4xl ${
+            className={`chromatic-hover text-3xl font-extrabold tracking-[0.04em] text-white uppercase sm:text-4xl ${
               victoryBurst ? 'chromatic-victory' : ''
             }`}
           >
@@ -247,29 +256,28 @@ export const TacticalCardGame: React.FC<TacticalCardGameProps> = ({
                 >
                   {/* CARD BACK (Face Down) */}
                   <div className="card-backface-hidden absolute inset-0">
-                    <ChamferBox
-                      cut={16}
-                      borderColor="bg-[#2B2D38]"
-                      hoverBorderColor="hover:bg-white"
+                    <TacticalPanel
+                      accent="amber"
+                      scanBeam
                       className="h-full"
-                      innerClassName="relative flex flex-col items-center justify-between p-5 bg-[#0A0B0F]"
+                      innerClassName="relative flex flex-col items-center justify-between p-5"
                     >
                       {glow && (
                         <div
                           className="pointer-events-none absolute inset-0 transition-opacity duration-150"
                           style={{
-                            background: `radial-gradient(circle at ${glow.x}% ${glow.y}%, rgba(255,255,255,0.18), rgba(0,240,255,0.08) 40%, transparent 72%)`,
+                            background: `radial-gradient(circle at ${glow.x}% ${glow.y}%, rgba(255,255,255,0.18), rgba(56,189,248,0.1) 40%, transparent 72%)`,
                           }}
                         />
                       )}
 
                       <div className="relative z-10 flex w-full items-center justify-between font-mono-tech text-[10px] tracking-[0.14em] text-[#8E92A4]">
-                        <span>DROP_0{slotIdx + 1}</span>
+                        <span className="font-bold text-[#F59E0B]">DROP_0{slotIdx + 1}</span>
                         <span className="text-white">ENCRYPTED</span>
                       </div>
 
                       <div className="relative z-10 flex flex-col items-center gap-3">
-                        <div className="flex h-20 w-20 items-center justify-center border border-[#2B2D38] bg-[#08080A] p-3">
+                        <div className="flex h-20 w-20 items-center justify-center border border-white/15 bg-[#060709] p-3">
                           <img
                             src="/assets/logo.png"
                             alt="NIXZZON Card Back"
@@ -283,21 +291,22 @@ export const TacticalCardGame: React.FC<TacticalCardGameProps> = ({
                         </span>
                       </div>
 
-                      <div className="relative z-10 w-full border-t border-[#1C1D24] pt-3 text-center font-tektur text-[11px] font-bold tracking-[0.12em] text-white">
+                      <div className="relative z-10 w-full border-t border-white/10 pt-3 text-center font-tektur text-[11px] font-bold tracking-[0.12em] text-white">
                         {t.cardGame.cardBackTag}
                       </div>
-                    </ChamferBox>
+                    </TacticalPanel>
                   </div>
 
-                  {/* CARD FRONT (Platinum / White Victory Reveal) */}
+                  {/* CARD FRONT (Platinum / White Victory Reveal — preserves actual DROP_01/02/03 slot) */}
                   <div
                     className="card-backface-hidden absolute inset-0"
                     style={{ transform: 'rotateY(180deg)' }}
                   >
-                    <ChamferBox
-                      cut={16}
-                      borderColor="bg-white"
-                      className={`victory-glow h-full ${
+                    <TacticalPanel
+                      accent="emerald"
+                      interactive={false}
+                      scanBeam
+                      className={`victory-glow h-full border-white/60 ${
                         isFlipped && victoryBurst ? 'victory-flash' : ''
                       }`}
                       innerClassName="crt-surface relative flex flex-col justify-between p-5 bg-gradient-to-b from-[#161922] to-[#0B0D12] overflow-hidden"
@@ -306,10 +315,12 @@ export const TacticalCardGame: React.FC<TacticalCardGameProps> = ({
                       <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-transparent via-white/25 to-transparent victory-scan-line" />
 
                       <div className="relative z-10 flex items-center justify-between font-tektur text-[10px] tracking-[0.14em]">
-                        <span className="bg-white px-2 py-0.5 font-bold text-[#08080A]">
+                        <span className="bg-white px-2 py-0.5 font-bold text-[#060709]">
                           {cardData.rarity}
                         </span>
-                        <span className="text-white/80">{cardData.code}</span>
+                        <span className="font-mono-tech font-bold text-[#38BDF8]">
+                          DROP_0{slotIdx + 1}
+                        </span>
                       </div>
 
                       <div className="relative z-10 flex flex-col items-center text-center">
@@ -322,10 +333,10 @@ export const TacticalCardGame: React.FC<TacticalCardGameProps> = ({
                         </p>
                       </div>
 
-                      <div className="relative z-10 border-t border-white/20 pt-2.5 text-center font-tektur text-[11px] font-bold tracking-[0.12em] text-white">
+                      <div className="relative z-10 border-t border-white/20 pt-2.5 text-center font-tektur text-[11px] font-bold tracking-[0.12em] text-[#F59E0B]">
                         {cardData.rewardCode} · +100 XP
                       </div>
-                    </ChamferBox>
+                    </TacticalPanel>
                   </div>
                 </div>
               </div>
@@ -351,7 +362,7 @@ export const TacticalCardGame: React.FC<TacticalCardGameProps> = ({
                     <Sparkles className="h-3.5 w-3.5 text-white" />
                     <span>{t.cardGame.rewardHeader}</span>
                   </div>
-                  <div className="font-display text-xl font-bold text-white uppercase">
+                  <div className="font-tektur text-xl font-bold text-white uppercase">
                     {revealedCard.rewardLabel}
                   </div>
                   <div className="font-mono-tech text-xs tracking-[0.12em] text-[#8E92A4]">

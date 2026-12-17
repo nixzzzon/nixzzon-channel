@@ -11,6 +11,7 @@ import { useSectionReveal } from '../hooks/useSectionReveal';
 import { formatCompactCount, useLiveMetrics } from '../hooks/useLiveMetrics';
 import { LiveTransmissionVideo, ProjectItem } from '../types';
 import { ChamferBox, ChamferButton } from './ChamferBox';
+import { TacticalPanel } from './TacticalPanel';
 import { ScrambleText } from './ScrambleText';
 
 gsap.registerPlugin(Flip, ScrollTrigger);
@@ -236,18 +237,16 @@ export const TransmissionsArchive: React.FC = () => {
       ref={sectionRef}
       id="transmissions"
       data-section="transmissions"
-      className="relative bg-[#08080A] py-10 md:py-14"
+      className="relative py-6 md:py-10"
     >
-      <div className="pointer-events-none absolute inset-0 tactical-grid opacity-25" />
-
       <div className="relative z-10 mx-auto max-w-[1380px] px-4 lg:px-8">
         {/* Left-aligned Header */}
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-[#1C1D24] pb-4">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <div className="mb-1.5 font-mono-tech text-[11px] tracking-[0.16em] text-[#FF2A2A]">
               {t.transmissions.tag}
             </div>
-            <h2 className="chromatic-hover font-display text-3xl font-bold tracking-[0.04em] text-white uppercase sm:text-4xl">
+            <h2 className="chromatic-hover text-3xl font-extrabold tracking-[0.04em] text-white uppercase sm:text-4xl">
               <ScrambleText text={t.transmissions.title} />
             </h2>
             <p className="mt-1.5 font-mono-tech text-[11px] tracking-[0.1em] text-[#8E92A4]">
@@ -300,11 +299,10 @@ export const TransmissionsArchive: React.FC = () => {
                 style={{ display: visible ? 'flex' : 'none' }}
                 className={`transmission-card flex-col ${colSpanClass}`}
               >
-                <ChamferBox
-                  cut={isFlagship ? 16 : 12}
-                  borderColor={isFlagship ? 'bg-[#2B2D38]' : 'bg-[#1C1D24]'}
-                  hoverBorderColor="hover:bg-[#FF2A2A]"
+                <TacticalPanel
+                  accent={isFlagship ? 'red' : proj.type === 'EDIT_LAB' ? 'cyan' : 'amber'}
                   lightSweep
+                  scanBeam
                   onMouseEnter={playHoverTick}
                   onClick={() => handleOpenVideo(proj)}
                   className="group h-full cursor-pointer"
@@ -316,13 +314,13 @@ export const TransmissionsArchive: React.FC = () => {
                 >
                   {/* Thumbnail Viewfinder */}
                   <div
-                    className={`relative flex flex-col justify-between bg-[#08080A] ${
+                    className={`relative flex flex-col justify-between bg-[#060709] ${
                       isFlagship
                         ? 'w-full'
-                        : 'w-full shrink-0 border-b border-[#1C1D24] sm:w-56 sm:border-r sm:border-b-0 lg:w-52'
+                        : 'w-full shrink-0 border-b border-white/10 sm:w-56 sm:border-r sm:border-b-0 lg:w-52'
                     }`}
                   >
-                    <div className="flex items-center justify-between border-b border-[#1C1D24] bg-[#08080A] px-3 py-1.5 font-mono-tech text-[10px] tracking-[0.14em]">
+                    <div className="flex items-center justify-between border-b border-white/10 bg-[#060709] px-3 py-1.5 font-mono-tech text-[10px] tracking-[0.14em]">
                       <div className="flex items-center gap-1.5">
                         <span className="inline-block h-2 w-2 animate-pulse bg-[#FF2A2A]" />
                         <span className="font-bold text-[#FF2A2A]">
@@ -335,7 +333,7 @@ export const TransmissionsArchive: React.FC = () => {
 
                     <div
                       key={`${proj.id}-${filterFlashKey}`}
-                      className={`crt-surface vhs-lock relative overflow-hidden bg-[#08080A] ${
+                      className={`crt-surface vhs-lock relative overflow-hidden bg-[#060709] ${
                         isFlagship ? 'aspect-video' : 'aspect-video sm:flex-1'
                       }`}
                     >
@@ -346,14 +344,14 @@ export const TransmissionsArchive: React.FC = () => {
                       />
                       <div className="pointer-events-none absolute inset-0 tactical-grid-dense opacity-30" />
 
-                      <div className="absolute inset-0 flex items-center justify-center bg-[#08080A]/25 transition-colors group-hover:bg-[#08080A]/10">
-                        <div className="flex h-11 w-11 items-center justify-center border border-[#FF2A2A] bg-[#08080A]/90 text-white transition-transform duration-150 group-hover:scale-110 group-hover:bg-[#FF2A2A]">
+                      <div className="absolute inset-0 flex items-center justify-center bg-[#060709]/25 transition-colors group-hover:bg-[#060709]/10">
+                        <div className="flex h-11 w-11 items-center justify-center border border-[#FF2A2A] bg-[#060709]/90 text-white transition-transform duration-150 group-hover:scale-110 group-hover:bg-[#FF2A2A]">
                           <Play className="ml-0.5 h-4 w-4 fill-current" />
                         </div>
                       </div>
 
                       {watched && (
-                        <div className="absolute bottom-2 left-2 flex items-center gap-1 border border-emerald-500/60 bg-[#08080A]/90 px-1.5 py-0.5 font-mono-tech text-[9px] text-emerald-400">
+                        <div className="absolute bottom-2 left-2 flex items-center gap-1 border border-[#10B981]/60 bg-[#060709]/90 px-1.5 py-0.5 font-mono-tech text-[9px] text-[#10B981]">
                           <CheckCircle2 className="h-3 w-3" />
                           <span>{t.transmissions.watchedBadge}</span>
                         </div>
@@ -365,15 +363,15 @@ export const TransmissionsArchive: React.FC = () => {
                   <div className="flex flex-1 flex-col justify-between p-4">
                     <div>
                       <div className="mb-1.5 flex items-center justify-between gap-2 font-mono-tech text-[10px] tracking-[0.14em]">
-                        <span className="text-[#FF2A2A]">{proj.channel}</span>
+                        <span className="text-[#38BDF8]">{proj.channel}</span>
                         <span className="flex items-center gap-1 text-[#8E92A4]">
-                          <Eye className="h-3 w-3 text-[#FF2A2A]" />
+                          <Eye className="h-3 w-3 text-[#F59E0B]" />
                           {formatCompactCount(proj.views)}
                         </span>
                       </div>
 
                       <h3
-                        className={`font-display leading-snug font-bold text-white transition-colors group-hover:text-[#FF2A2A] ${
+                        className={`font-tektur leading-snug font-bold text-white transition-colors group-hover:text-[#FF2A2A] ${
                           isFlagship ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg'
                         }`}
                       >
@@ -386,15 +384,15 @@ export const TransmissionsArchive: React.FC = () => {
                         {proj.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="border border-[#1C1D24] bg-[#08080A] px-2 py-0.5 font-mono-tech text-[9px] tracking-[0.12em] text-[#8E92A4]"
+                            className="border border-white/10 bg-[#060709] px-2 py-0.5 font-mono-tech text-[9px] tracking-[0.12em] text-[#8E92A4]"
                           >
                             {tag}
                           </span>
                         ))}
                       </div>
 
-                      <div className="flex items-center justify-between border-t border-[#1C1D24] pt-2.5 font-mono-tech text-[10px] tracking-[0.12em]">
-                        <span className="text-[#8E92A4]">{proj.codec}</span>
+                      <div className="flex items-center justify-between border-t border-white/10 pt-2.5 font-mono-tech text-[10px] tracking-[0.12em]">
+                        <span className="text-[#38BDF8]/90">{proj.codec}</span>
                         <span className="flex items-center gap-1.5 font-bold text-white group-hover:text-[#FF2A2A]">
                           <Play className="h-3 w-3 fill-current" />
                           <span>{t.transmissions.watchCta}</span>
@@ -402,15 +400,12 @@ export const TransmissionsArchive: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                </ChamferBox>
+                </TacticalPanel>
               </div>
             );
           })}
         </div>
       </div>
-
-      {/* Anamorphic Section Divider */}
-      <div className="anamorphic-divider mx-auto mt-10 max-w-[1380px]" />
 
       {/* Tactical Video Modal — YouTube NoCookie (no iframe until clicked) */}
       {selectedProject && (

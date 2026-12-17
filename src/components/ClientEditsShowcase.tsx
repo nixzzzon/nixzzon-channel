@@ -17,6 +17,7 @@ import { formatCompactCount, useLiveMetrics } from '../hooks/useLiveMetrics';
 import { useTiltGlare } from '../utils/tiltGlare';
 import { ClientEditVideo } from '../types';
 import { ChamferBox, ChamferButton } from './ChamferBox';
+import { TacticalPanel } from './TacticalPanel';
 import { ScrambleText } from './ScrambleText';
 
 const LONG_IDS = ['BgwZinUuc_s', 'zHQElUhIGG0'] as const;
@@ -86,15 +87,14 @@ const LongCinemaCard: React.FC<{
       onMouseLeave={tilt.onMouseLeave}
       className="flex-1"
     >
-      <ChamferBox
-        cut={14}
-        borderColor="bg-[#2B2D38]"
-        hoverBorderColor="hover:bg-[#FF2A2A]"
+      <TacticalPanel
+        accent="amber"
         lightSweep
+        scanBeam
         onMouseEnter={onHover}
         onClick={() => onSelect(video)}
         className="group relative h-full cursor-pointer"
-        innerClassName="relative flex h-full flex-col justify-between bg-[#0D0E12]"
+        innerClassName="relative flex h-full flex-col justify-between"
       >
         <div
           className="pointer-events-none absolute inset-0 z-20"
@@ -102,19 +102,19 @@ const LongCinemaCard: React.FC<{
         />
 
         {/* Cinema Header Strip */}
-        <div className="relative z-10 flex items-center justify-between border-b border-[#1C1D24] bg-[#08080A] px-3.5 py-2 font-mono-tech text-[10px] tracking-[0.14em]">
+        <div className="relative z-10 flex items-center justify-between border-b border-white/10 bg-[#060709]/90 px-3.5 py-2 font-mono-tech text-[10px] tracking-[0.14em]">
           <div className="flex items-center gap-2">
-            <Film className="h-3.5 w-3.5 text-[#FF2A2A]" />
+            <Film className="h-3.5 w-3.5 text-[#F59E0B]" />
             <span className="font-bold text-white">CUT_0{index + 1}</span>
-            <span className="text-[#8E92A4]">// {badgeLabel}</span>
+            <span className="text-[#38BDF8]">// {badgeLabel}</span>
           </div>
-          <span className="font-tektur font-bold text-[#FF2A2A]">
+          <span className="font-tektur font-bold text-[#F59E0B]">
             {video.duration}
           </span>
         </div>
 
         {/* 16:9 Cinema Frame */}
-        <div className="crt-surface relative aspect-video w-full overflow-hidden bg-[#08080A]">
+        <div className="crt-surface relative aspect-video w-full overflow-hidden bg-[#060709]">
           <EditThumbnail
             videoId={video.id}
             preferredSrc={video.thumbnail}
@@ -122,20 +122,14 @@ const LongCinemaCard: React.FC<{
           />
           <div className="pointer-events-none absolute inset-0 tactical-grid-dense opacity-30" />
 
-          {/* Corner brackets */}
-          <span className="pointer-events-none absolute top-2.5 left-2.5 h-2.5 w-2.5 border-t border-l border-[#FF2A2A]" />
-          <span className="pointer-events-none absolute top-2.5 right-2.5 h-2.5 w-2.5 border-t border-r border-[#FF2A2A]" />
-          <span className="pointer-events-none absolute bottom-2.5 left-2.5 h-2.5 w-2.5 border-b border-l border-[#FF2A2A]" />
-          <span className="pointer-events-none absolute right-2.5 bottom-2.5 h-2.5 w-2.5 border-r border-b border-[#FF2A2A]" />
-
-          <div className="absolute inset-0 flex items-center justify-center bg-[#08080A]/25 transition-colors group-hover:bg-[#08080A]/10">
-            <div className="flex h-11 w-11 items-center justify-center border border-[#FF2A2A] bg-[#08080A]/90 text-white transition-transform duration-150 group-hover:scale-110 group-hover:bg-[#FF2A2A]">
+          <div className="absolute inset-0 flex items-center justify-center bg-[#060709]/25 transition-colors group-hover:bg-[#060709]/10">
+            <div className="flex h-11 w-11 items-center justify-center border border-[#FF2A2A] bg-[#060709]/90 text-white transition-transform duration-150 group-hover:scale-110 group-hover:bg-[#FF2A2A]">
               <Play className="ml-0.5 h-4 w-4 fill-current" />
             </div>
           </div>
 
           {watched && (
-            <div className="absolute bottom-2.5 left-3 z-10 flex items-center gap-1 border border-emerald-500/60 bg-[#08080A]/90 px-2 py-0.5 font-mono-tech text-[9px] text-emerald-400">
+            <div className="absolute bottom-2.5 left-3 z-10 flex items-center gap-1 border border-[#10B981]/60 bg-[#060709]/90 px-2 py-0.5 font-mono-tech text-[9px] text-[#10B981]">
               <CheckCircle2 className="h-3 w-3" />
               <span>{watchedBadge}</span>
             </div>
@@ -143,23 +137,23 @@ const LongCinemaCard: React.FC<{
         </div>
 
         {/* Bottom Metadata Bar */}
-        <div className="relative z-10 flex items-center justify-between gap-3 border-t border-[#1C1D24] bg-[#08080A]/95 px-4 py-3">
+        <div className="relative z-10 flex items-center justify-between gap-3 border-t border-white/10 bg-[#060709]/90 px-4 py-3">
           <div className="min-w-0 flex-1">
-            <h3 className="truncate font-display text-lg font-bold tracking-[0.02em] text-white uppercase transition-colors group-hover:text-[#FF2A2A]">
+            <h3 className="truncate font-tektur text-base font-bold tracking-[0.02em] text-white uppercase transition-colors group-hover:text-[#F59E0B] sm:text-lg">
               {video.title}
             </h3>
             <div className="mt-0.5 flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.12em] text-[#8E92A4]">
-              <Eye className="h-3 w-3 text-[#FF2A2A]" />
+              <Eye className="h-3 w-3 text-[#38BDF8]" />
               <span>
                 {formatCompactCount(video.views)} {viewsLabel}
               </span>
             </div>
           </div>
-          <span className="shrink-0 border border-[#2B2D38] bg-[#0D0E12] px-2.5 py-1 font-tektur text-[10px] font-bold tracking-[0.1em] text-white transition-colors group-hover:border-[#FF2A2A] group-hover:bg-[#FF2A2A]">
+          <span className="shrink-0 border border-white/15 bg-[#0D0E12] px-2.5 py-1 font-tektur text-[10px] font-bold tracking-[0.1em] text-white transition-colors group-hover:border-[#F59E0B] group-hover:bg-[#F59E0B] group-hover:text-[#060709]">
             {watchCta}
           </span>
         </div>
-      </ChamferBox>
+      </TacticalPanel>
     </div>
   );
 };
@@ -193,15 +187,14 @@ const VerticalScannerCard: React.FC<{
       onMouseLeave={tilt.onMouseLeave}
       className="flex h-full flex-col"
     >
-      <ChamferBox
-        cut={14}
-        borderColor="bg-[#2B2D38]"
-        hoverBorderColor="hover:bg-[#FF2A2A]"
+      <TacticalPanel
+        accent="cyan"
         lightSweep
+        scanBeam
         onMouseEnter={onHover}
         onClick={() => onSelect(video)}
         className="group relative h-full cursor-pointer"
-        innerClassName="relative flex h-full flex-col justify-between bg-[#08080A]"
+        innerClassName="relative flex h-full flex-col justify-between"
       >
         <div
           className="pointer-events-none absolute inset-0 z-20"
@@ -209,12 +202,12 @@ const VerticalScannerCard: React.FC<{
         />
 
         {/* Tactical Smartphone / Scanner Top Bezel */}
-        <div className="relative z-10 flex items-center justify-between border-b border-[#1C1D24] bg-[#0D0E12] px-3 py-2 font-mono-tech text-[9px] tracking-[0.14em]">
+        <div className="relative z-10 flex items-center justify-between border-b border-white/10 bg-[#060709]/90 px-3 py-2 font-mono-tech text-[9px] tracking-[0.14em]">
           <div className="flex items-center gap-1.5">
-            <Smartphone className="h-3 w-3 text-[#FF2A2A]" />
+            <Smartphone className="h-3 w-3 text-[#38BDF8]" />
             <span className="font-bold text-white">VERT_0{index + 1}</span>
           </div>
-          <span className="text-[#8E92A4]">{badgeLabel}</span>
+          <span className="text-[#38BDF8]">{badgeLabel}</span>
         </div>
 
         {/* 9:16 Vertical Viewport */}
@@ -226,20 +219,19 @@ const VerticalScannerCard: React.FC<{
           />
           <div className="pointer-events-none absolute inset-0 tactical-grid-dense opacity-25" />
 
-          {/* Scanner reticle lines */}
-          <div className="pointer-events-none absolute inset-x-3 top-3 flex justify-between font-mono-tech text-[8px] text-[#FF2A2A]/90">
+          <div className="pointer-events-none absolute inset-x-3 top-3 flex justify-between font-mono-tech text-[8px] text-[#38BDF8]/90">
             <span>[SCAN_9:16]</span>
             <span>{video.duration}</span>
           </div>
 
-          <div className="absolute inset-0 flex items-center justify-center bg-[#08080A]/25 transition-colors group-hover:bg-[#08080A]/10">
-            <div className="flex h-11 w-11 items-center justify-center border border-[#FF2A2A] bg-[#08080A]/90 text-white transition-transform duration-150 group-hover:scale-110 group-hover:bg-[#FF2A2A]">
+          <div className="absolute inset-0 flex items-center justify-center bg-[#060709]/25 transition-colors group-hover:bg-[#060709]/10">
+            <div className="flex h-11 w-11 items-center justify-center border border-[#FF2A2A] bg-[#060709]/90 text-white transition-transform duration-150 group-hover:scale-110 group-hover:bg-[#FF2A2A]">
               <Play className="ml-0.5 h-4 w-4 fill-current" />
             </div>
           </div>
 
           {watched && (
-            <div className="absolute bottom-2.5 left-2.5 z-10 flex items-center gap-1 border border-emerald-500/60 bg-[#08080A]/90 px-1.5 py-0.5 font-mono-tech text-[8px] text-emerald-400">
+            <div className="absolute bottom-2.5 left-2.5 z-10 flex items-center gap-1 border border-[#10B981]/60 bg-[#060709]/90 px-1.5 py-0.5 font-mono-tech text-[8px] text-[#10B981]">
               <CheckCircle2 className="h-2.5 w-2.5" />
               <span>{watchedBadge}</span>
             </div>
@@ -247,19 +239,19 @@ const VerticalScannerCard: React.FC<{
         </div>
 
         {/* Scanner Bottom Telemetry */}
-        <div className="relative z-10 border-t border-[#1C1D24] bg-[#0D0E12] px-3 py-2.5">
-          <h3 className="line-clamp-2 font-display text-sm leading-tight font-bold text-white uppercase transition-colors group-hover:text-[#FF2A2A] sm:text-base">
+        <div className="relative z-10 border-t border-white/10 bg-[#060709]/90 px-3 py-2.5">
+          <h3 className="line-clamp-2 font-tektur text-sm leading-tight font-bold text-white uppercase transition-colors group-hover:text-[#38BDF8] sm:text-base">
             {video.title}
           </h3>
           <div className="mt-1.5 flex items-center justify-between font-mono-tech text-[9px] tracking-[0.12em] text-[#8E92A4]">
             <span className="flex items-center gap-1">
-              <Eye className="h-3 w-3 text-[#FF2A2A]" />
+              <Eye className="h-3 w-3 text-[#38BDF8]" />
               {formatCompactCount(video.views)} {viewsLabel}
             </span>
             <span className="font-bold text-[#FF2A2A]">▶</span>
           </div>
         </div>
-      </ChamferBox>
+      </TacticalPanel>
     </div>
   );
 };
@@ -308,18 +300,16 @@ export const ClientEditsShowcase: React.FC = () => {
       ref={sectionRef}
       id="client-production"
       data-section="client-production"
-      className="relative bg-[#0D0E12]/45 py-10 md:py-14"
+      className="relative py-6 md:py-10"
     >
-      <div className="pointer-events-none absolute inset-0 scanlines opacity-40" />
-
       <div className="relative z-10 mx-auto max-w-[1380px] px-4 lg:px-8">
         {/* Section Header */}
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#1C1D24] pb-4">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
           <div>
-            <div className="mb-1.5 font-mono-tech text-[11px] tracking-[0.16em] text-[#FF2A2A]">
+            <div className="mb-1.5 font-mono-tech text-[11px] tracking-[0.16em] text-[#F59E0B]">
               {t.clientEdits.tag}
             </div>
-            <h2 className="chromatic-hover font-display text-3xl font-bold tracking-[0.04em] text-white uppercase sm:text-4xl">
+            <h2 className="chromatic-hover text-3xl font-extrabold tracking-[0.04em] text-white uppercase sm:text-4xl">
               <ScrambleText text={t.clientEdits.title} />
             </h2>
             <p className="mt-1.5 font-mono-tech text-[11px] tracking-[0.1em] text-[#8E92A4]">
@@ -327,10 +317,14 @@ export const ClientEditsShowcase: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-2 border border-[#2B2D38] bg-[#08080A] px-3 py-1.5 font-mono-tech text-[10px] tracking-[0.14em] text-[#8E92A4]">
-            <span className="h-2 w-2 bg-[#FF2A2A]" />
+          <TacticalPanel
+            accent="cyan"
+            interactive={false}
+            innerClassName="flex items-center gap-2 px-3 py-1.5 font-mono-tech text-[10px] tracking-[0.14em] text-[#8E92A4]"
+          >
+            <span className="h-2 w-2 bg-[#38BDF8]" />
             <span>2x 16:9 // 2x 9:16 SHORTS</span>
-          </div>
+          </TacticalPanel>
         </div>
 
         {/* Asymmetric Dynamic Layout: Left 2x 16:9 Stack | Right 2x 9:16 Scanner Displays */}
@@ -371,9 +365,6 @@ export const ClientEditsShowcase: React.FC = () => {
           </div>
         </div>
       </div>
-
-      {/* Anamorphic Section Divider */}
-      <div className="anamorphic-divider mx-auto mt-10 max-w-[1380px]" />
 
       {/* Tactical Video Modal — Adaptive 16:9 or 9:16 */}
       {selectedVideo && (

@@ -18,8 +18,10 @@ import { useOperativeProfile } from '../context/OperativeProfileContext';
 import { useTacticalAudio } from '../hooks/useTacticalAudio';
 import { useSectionReveal } from '../hooks/useSectionReveal';
 import { RpgClassId } from '../types';
-import { ChamferBox, ChamferButton } from './ChamferBox';
+import { ChamferButton } from './ChamferBox';
+import { TacticalPanel } from './TacticalPanel';
 import { ScrambleText } from './ScrambleText';
+import { getChallengeStatus } from '../utils/challengeTracker';
 
 interface GamificationProtocolProps {
   onNavigate: (sectionId: string) => void;
@@ -76,77 +78,107 @@ const CodexTabIcon: React.FC<{ idx: number; active: boolean }> = ({
   );
 };
 
-const CodexBlueprintSvg: React.FC<{ idx: number }> = ({ idx }) => {
+const CodexBlueprintSvg: React.FC<{ idx: number; challengeDay: number }> = ({
+  idx,
+  challengeDay,
+}) => {
   if (idx === 0) {
     return (
-      <svg viewBox="0 0 260 130" className="h-32 w-full" fill="none" aria-hidden="true">
-        <g style={{ transformOrigin: '222px 29px' }} className="radar-beam-spin">
+      <svg viewBox="0 0 280 140" className="h-36 w-full" fill="none" aria-hidden="true">
+        <defs>
+          <filter id="codexGlow0" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2.2" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        {/* Perspective Coordinate Grid */}
+        <path
+          d="M10 132 L58 76 H222 L270 132 M36 104 H244 M24 118 H256 M95 76 L72 132 M140 76 V132 M185 76 L208 132"
+          stroke="#38BDF8"
+          strokeOpacity="0.14"
+          strokeWidth="0.9"
+        />
+
+        <g style={{ transformOrigin: '234px 33px' }} className="radar-beam-spin">
           <circle
-            cx="222"
-            cy="29"
+            cx="234"
+            cy="33"
             r="24"
-            stroke="#FF2A2A"
-            strokeOpacity="0.4"
-            strokeDasharray="6 4"
+            stroke="#F59E0B"
+            strokeOpacity="0.55"
+            strokeDasharray="5 4"
             strokeWidth="1.2"
           />
         </g>
 
-        <rect x="8" y="12" width="64" height="34" stroke="#2B2D38" strokeWidth="1.2" />
-        <text x="40" y="33" textAnchor="middle" fill="#FFFFFF" className="font-mono-tech text-[9px]">
+        <rect x="12" y="15" width="66" height="36" fill="#060709" stroke="#38BDF8" strokeWidth="1.3" />
+        <text x="45" y="37" textAnchor="middle" fill="#38BDF8" className="font-mono-tech text-[9px] font-bold">
           ACTION
         </text>
-        <line x1="72" y1="29" x2="100" y2="29" stroke="#FF2A2A" strokeWidth="1.5" />
+        <line x1="78" y1="33" x2="108" y2="33" stroke="#38BDF8" strokeOpacity="0.55" strokeWidth="1.5" />
 
-        <rect x="100" y="12" width="64" height="34" stroke="#FF2A2A" strokeWidth="1.4" />
-        <text x="132" y="33" textAnchor="middle" fill="#FF2A2A" className="font-mono-tech text-[9px]">
+        <rect x="108" y="15" width="68" height="36" fill="#16090B" stroke="#FF2A2A" strokeWidth="1.5" filter="url(#codexGlow0)" />
+        <text x="142" y="37" textAnchor="middle" fill="#FF2A2A" className="font-mono-tech text-[9px] font-bold">
           +XP GAIN
         </text>
-        <line x1="164" y1="29" x2="192" y2="29" stroke="#FF2A2A" strokeWidth="1.5" />
+        <line x1="176" y1="33" x2="206" y2="33" stroke="#F59E0B" strokeOpacity="0.65" strokeWidth="1.5" />
 
-        <circle cy="29" r="3" fill="#00F0FF">
-          <animate attributeName="cx" values="72;100;164;194" dur="2.2s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="0;1;1;0" dur="2.2s" repeatCount="indefinite" />
+        {/* Pulsing Data Packets */}
+        <circle cy="33" r="3.2" fill="#38BDF8" filter="url(#codexGlow0)">
+          <animate attributeName="cx" values="78;108;176;206" dur="2.1s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0;1;1;0" dur="2.1s" repeatCount="indefinite" />
+        </circle>
+        <circle cy="33" r="2.2" fill="#F59E0B">
+          <animate attributeName="cx" values="78;108;176;206" dur="2.1s" begin="1.05s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0;1;1;0" dur="2.1s" begin="1.05s" repeatCount="indefinite" />
         </circle>
 
-        <polygon points="222,8 250,29 222,50 194,29" stroke="#FFFFFF" strokeWidth="1.3" />
-        <text x="222" y="32" textAnchor="middle" fill="#FFFFFF" className="font-mono-tech text-[8px]">
+        <polygon points="234,11 264,33 234,55 204,33" fill="#0D0E12" stroke="#F59E0B" strokeWidth="1.4" filter="url(#codexGlow0)" />
+        <text x="234" y="36" textAnchor="middle" fill="#FFFFFF" className="font-mono-tech text-[8px] font-bold">
           RANK UP
         </text>
 
-        <path d="M222 50 V94 H40 V46" stroke="#2B2D38" strokeDasharray="4 3" strokeWidth="1.2" />
-        {/* Widened box + concise label so text stays cleanly inside borders */}
-        <rect x="66" y="79" width="136" height="30" fill="#08080A" stroke="#FF2A2A" strokeWidth="1.2" />
-        <circle cx="80" cy="94" r="2.5" fill="#FF2A2A">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.4s" repeatCount="indefinite" />
+        <path d="M234 55 V102 H45 V51" stroke="#38BDF8" strokeOpacity="0.38" strokeDasharray="4 3" strokeWidth="1.2" />
+        <rect x="74" y="87" width="138" height="30" fill="#060709" stroke="#10B981" strokeWidth="1.2" />
+        <circle cx="88" cy="102" r="2.8" fill="#10B981">
+          <animate attributeName="opacity" values="0.35;1;0.35" dur="1.3s" repeatCount="indefinite" />
         </circle>
-        <text x="139" y="97" textAnchor="middle" fill="#FFFFFF" className="font-mono-tech text-[9px]">
-          STREAK x1.5
+        <text x="148" y="105" textAnchor="middle" fill="#FFFFFF" className="font-mono-tech text-[9px]">
+          STREAK x1.5 // ACTIVE
         </text>
       </svg>
     );
   }
   if (idx === 1) {
     return (
-      <svg viewBox="0 0 260 130" className="h-32 w-full" fill="none" aria-hidden="true">
-        <line x1="16" y1="98" x2="244" y2="98" stroke="#2B2D38" strokeWidth="1.2" />
+      <svg viewBox="0 0 280 140" className="h-36 w-full" fill="none" aria-hidden="true">
+        <path
+          d="M12 128 L44 92 H236 L268 128"
+          stroke="#FF2A2A"
+          strokeOpacity="0.16"
+          strokeWidth="1"
+        />
+        <line x1="16" y1="102" x2="264" y2="102" stroke="#2B2D38" strokeWidth="1.2" />
         {Array.from({ length: 14 }).map((_, i) => {
-          const h = 18 + ((i * 11) % 52);
-          const active = i < 9;
+          const h = 18 + ((i * 11) % 56);
+          const active = i < 10;
           return (
             <rect
               key={i}
-              x={18 + i * 16}
-              y={98 - h}
-              width="10"
+              x={22 + i * 17}
+              y={102 - h}
+              width="11"
               height={h}
-              fill={active ? '#FF2A2A' : '#1C1D24'}
+              fill={active ? (i % 3 === 0 ? '#F59E0B' : '#FF2A2A') : '#1C1D24'}
             >
               {active && (
                 <animate
                   attributeName="opacity"
                   values="0.65;1;0.65"
-                  dur={`${1.2 + (i % 3) * 0.3}s`}
+                  dur={`${1.1 + (i % 3) * 0.3}s`}
                   repeatCount="indefinite"
                 />
               )}
@@ -154,50 +186,50 @@ const CodexBlueprintSvg: React.FC<{ idx: number }> = ({ idx }) => {
           );
         })}
         <polyline
-          points="23,78 55,64 87,70 119,44 151,38 183,24 215,18"
-          stroke="#FFFFFF"
-          strokeWidth="1.5"
+          points="27,80 61,66 95,72 129,46 163,38 197,24 231,18"
+          stroke="#38BDF8"
+          strokeWidth="1.6"
         />
-        <line y1="10" y2="104" stroke="#00F0FF" strokeOpacity="0.65" strokeWidth="1.2">
-          <animate attributeName="x1" values="18;240;18" dur="4.2s" repeatCount="indefinite" />
-          <animate attributeName="x2" values="18;240;18" dur="4.2s" repeatCount="indefinite" />
+        <line y1="12" y2="108" stroke="#38BDF8" strokeOpacity="0.7" strokeWidth="1.3">
+          <animate attributeName="x1" values="20;256;20" dur="4s" repeatCount="indefinite" />
+          <animate attributeName="x2" values="20;256;20" dur="4s" repeatCount="indefinite" />
         </line>
-        <text x="18" y="116" fill="#8E92A4" className="font-mono-tech text-[8px]">
+        <text x="20" y="122" fill="#8E92A4" className="font-mono-tech text-[8px]">
           DAY 01
         </text>
-        <text x="135" y="116" fill="#FF2A2A" className="font-mono-tech text-[8px]">
-          DAY 12 // 18KG
+        <text x="140" y="122" textAnchor="middle" fill="#FF2A2A" className="font-mono-tech text-[8px] font-bold">
+          DAY {String(challengeDay).padStart(2, '0')} // 18KG
         </text>
-        <text x="215" y="116" fill="#8E92A4" className="font-mono-tech text-[8px]">
+        <text x="256" y="122" textAnchor="end" fill="#10B981" className="font-mono-tech text-[8px]">
           DAY 34
         </text>
       </svg>
     );
   }
   return (
-    <svg viewBox="0 0 260 130" className="h-32 w-full" fill="none" aria-hidden="true">
-      <rect x="12" y="16" width="236" height="96" stroke="#2B2D38" strokeWidth="1.2" />
-      <rect x="20" y="28" width="90" height="16" fill="#FF2A2A" fillOpacity="0.25" stroke="#FF2A2A" strokeWidth="1.2" />
-      <rect x="116" y="28" width="124" height="16" fill="#1C1D24" stroke="#2B2D38" strokeWidth="1" />
-      <rect x="20" y="52" width="140" height="16" fill="#1C1D24" stroke="#FFFFFF" strokeWidth="1" />
-      <rect x="166" y="52" width="74" height="16" fill="#FF2A2A" fillOpacity="0.35" stroke="#FF2A2A" strokeWidth="1.2" />
+    <svg viewBox="0 0 280 140" className="h-36 w-full" fill="none" aria-hidden="true">
+      <rect x="12" y="14" width="256" height="106" fill="#060709" stroke="#38BDF8" strokeOpacity="0.35" strokeWidth="1.2" />
+      <rect x="22" y="26" width="96" height="17" fill="#FF2A2A" fillOpacity="0.25" stroke="#FF2A2A" strokeWidth="1.2" />
+      <rect x="124" y="26" width="134" height="17" fill="#38BDF8" fillOpacity="0.14" stroke="#38BDF8" strokeWidth="1" />
+      <rect x="22" y="51" width="146" height="17" fill="#F59E0B" fillOpacity="0.16" stroke="#F59E0B" strokeWidth="1" />
+      <rect x="174" y="51" width="84" height="17" fill="#FF2A2A" fillOpacity="0.32" stroke="#FF2A2A" strokeWidth="1.2" />
       <path
-        d="M20 88 H52 L58 78 L64 98 L70 83 L76 92 H120 L126 76 L132 100 L138 88 H240"
-        stroke="#00F0FF"
-        strokeWidth="1.3"
+        d="M22 92 H58 L64 80 L70 104 L76 85 L82 96 H128 L134 78 L140 106 L146 92 H258"
+        stroke="#38BDF8"
+        strokeWidth="1.5"
       >
-        <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite" />
+        <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="1.4s" repeatCount="indefinite" />
       </path>
       <g>
         <animateTransform
           attributeName="transform"
           type="translate"
-          values="0 0; 210 0; 0 0"
-          dur="4.8s"
+          values="0 0; 224 0; 0 0"
+          dur="4.6s"
           repeatCount="indefinite"
         />
-        <line x1="26" y1="12" x2="26" y2="118" stroke="#FF2A2A" strokeWidth="1.6" />
-        <polygon points="21,12 31,12 26,20" fill="#FF2A2A" />
+        <line x1="28" y1="10" x2="28" y2="124" stroke="#FF2A2A" strokeWidth="1.6" />
+        <polygon points="23,10 33,10 28,18" fill="#FF2A2A" />
       </g>
     </svg>
   );
@@ -251,6 +283,7 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
 
   const sectionRef = useRef<HTMLElement | null>(null);
   useSectionReveal(sectionRef);
+  const challenge = getChallengeStatus();
 
   const questions = t.protocol.questions;
   const activeClassId: RpgClassId | null =
@@ -295,19 +328,17 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
       ref={sectionRef}
       id="protocol"
       data-section="protocol"
-      className="relative bg-[#0D0E12]/35 py-10 md:py-14"
+      className="relative py-6 md:py-10"
     >
-      <div className="pointer-events-none absolute inset-0 scanlines opacity-50" />
-
       <div className="relative z-10 mx-auto max-w-[1380px] px-4 lg:px-8">
         {/* Centered Header with Symmetrical [ + ] Flank Markers */}
-        <div className="mb-8 border-b border-[#1C1D24] pb-5 text-center">
-          <div className="mb-2 flex items-center justify-center gap-4 font-mono-tech text-[11px] tracking-[0.18em] text-[#FF2A2A]">
+        <div className="mb-8 border-b border-white/10 pb-5 text-center">
+          <div className="mb-2 flex items-center justify-center gap-4 font-mono-tech text-[11px] tracking-[0.18em] text-[#38BDF8]">
             <span className="text-[#8E92A4]">[ + ]</span>
             <span>{t.protocol.tag}</span>
             <span className="text-[#8E92A4]">[ + ]</span>
           </div>
-          <h2 className="chromatic-hover font-display text-3xl font-bold tracking-[0.04em] text-white uppercase sm:text-4xl">
+          <h2 className="chromatic-hover text-3xl font-extrabold tracking-[0.04em] text-white uppercase sm:text-4xl">
             <ScrambleText text={t.protocol.title} />
           </h2>
           <p className="mx-auto mt-2 max-w-2xl font-tektur text-xs tracking-[0.08em] text-[#8E92A4]">
@@ -330,17 +361,17 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
             {t.protocol.principles.map((item, idx) => {
               const active = idx === activeLawIdx;
               return (
-                <ChamferBox
+                <TacticalPanel
                   key={item.code}
-                  cut={10}
-                  borderColor={active ? 'bg-[#FF2A2A]' : 'bg-[#1C1D24]'}
-                  hoverBorderColor="hover:bg-[#FF2A2A]"
-                  surfaceClassName={active ? 'bg-[#FF2A2A]' : 'bg-[#0D0E12]'}
+                  accent={active ? 'red' : 'cyan'}
+                  active={active}
                   lightSweep
                   onClick={() => handleSelectLaw(idx)}
                   onMouseEnter={playHoverTick}
                   className="cursor-pointer"
-                  innerClassName="flex items-center justify-between gap-3 p-4"
+                  innerClassName={`flex items-center justify-between gap-3 p-4 ${
+                    active ? 'bg-[#FF2A2A]/15' : ''
+                  }`}
                 >
                   <div className="flex items-center gap-3.5">
                     <CodexTabIcon idx={idx} active={active} />
@@ -348,8 +379,8 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                       <span
                         className={`inline-block font-mono-tech text-[10px] tracking-[0.14em] ${
                           active
-                            ? 'bg-[#08080A]/85 px-2 py-0.5 text-white'
-                            : 'text-[#FF2A2A]'
+                            ? 'bg-[#FF2A2A] px-2 py-0.5 text-white'
+                            : 'text-[#38BDF8]'
                         }`}
                       >
                         {item.code}
@@ -359,15 +390,15 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                       </div>
                     </div>
                   </div>
-                </ChamferBox>
+                </TacticalPanel>
               );
             })}
           </div>
 
           <div data-reveal className="lg:col-span-8">
-            <ChamferBox
-              cut={16}
-              borderColor="bg-[#2B2D38]"
+            <TacticalPanel
+              accent="cyan"
+              scanBeam
               className="frost-cap h-full"
               innerClassName="crt-surface relative flex flex-col justify-between p-6"
             >
@@ -375,9 +406,9 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                 key={codexFlashKey}
                 className="vhs-lock relative z-10 flex h-full flex-col justify-between gap-5"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1C1D24] pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                   <div>
-                    <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#FF2A2A]">
+                    <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#38BDF8]">
                       {activeLaw.code} // {activeLaw.shortTag}
                     </span>
                     <h3 className="mt-1 font-tektur text-2xl font-bold text-white">
@@ -387,17 +418,17 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                 </div>
 
                 <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12">
-                  <div className="border border-[#1C1D24] bg-[#08080A] p-4 md:col-span-6">
-                    <CodexBlueprintSvg idx={activeLawIdx} />
+                  <div className="border border-white/10 bg-[#060709]/90 p-4 md:col-span-6">
+                    <CodexBlueprintSvg idx={activeLawIdx} challengeDay={challenge.day} />
                   </div>
 
                   <ul className="space-y-3 md:col-span-6">
                     {activeLaw.bullets.map((bullet, bIdx) => (
                       <li
                         key={bIdx}
-                        className="flex items-start gap-2.5 border-l-2 border-[#FF2A2A] bg-[#08080A]/70 px-3 py-2 text-xs leading-snug text-white"
+                        className="flex items-start gap-2.5 border-l-2 border-[#FF2A2A] bg-[#060709]/80 px-3 py-2 text-xs leading-snug text-white"
                       >
-                        <span className="font-tektur font-bold text-[#FF2A2A]">
+                        <span className="font-tektur font-bold text-[#F59E0B]">
                           0{bIdx + 1}
                         </span>
                         <span className="text-[#8E92A4]">{bullet}</span>
@@ -406,24 +437,20 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                   </ul>
                 </div>
               </div>
-            </ChamferBox>
+            </TacticalPanel>
           </div>
         </div>
 
         {/* PICK YOUR BUILD — 3-Step Visual RPG Build Selector */}
         <div data-reveal>
-          <ChamferBox
-            cut={16}
-            borderColor="bg-[#2B2D38]"
-            surfaceClassName="bg-[#08080A]"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C1D24] bg-[#0D0E12] px-5 py-3.5">
+          <TacticalPanel accent="amber" interactive={false}>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#060709]/85 px-5 py-3.5">
               <div className="flex items-center gap-2.5 font-tektur text-sm font-bold tracking-[0.1em] text-white">
-                <Sparkles className="h-4 w-4 text-[#FF2A2A]" />
+                <Sparkles className="h-4 w-4 text-[#F59E0B]" />
                 <span>{t.protocol.quizHeader}</span>
               </div>
               <div className="flex items-center gap-3 font-tektur text-xs tracking-[0.12em]">
-                <span className="border border-[#FF2A2A]/60 bg-[#FF2A2A]/15 px-2.5 py-0.5 font-bold text-[#FF2A2A]">
+                <span className="border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-2.5 py-0.5 font-bold text-[#F59E0B]">
                   {t.protocol.quizRewardTag}
                 </span>
                 {!activeClassId && (
@@ -444,11 +471,11 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                       <div className="flex items-center gap-5 lg:col-span-7">
                         <RpgClassEmblemSvg classId={activeClassId} />
                         <div className="space-y-1.5">
-                          <div className="flex items-center gap-2 font-mono-tech text-[10px] font-bold tracking-[0.15em] text-[#FF2A2A]">
+                          <div className="flex items-center gap-2 font-mono-tech text-[10px] font-bold tracking-[0.15em] text-[#38BDF8]">
                             <span>{t.protocol.resultTag}</span>
                             <span className="text-[#8E92A4]">// {cls.code}</span>
                           </div>
-                          <h3 className="font-display text-3xl font-bold tracking-[0.04em] text-white uppercase">
+                          <h3 className="font-tektur text-3xl font-bold tracking-[0.04em] text-white uppercase">
                             <ScrambleText text={cls.title} durationMs={440} />
                           </h3>
                           <p className="max-w-xl text-xs leading-relaxed text-[#8E92A4]">
@@ -457,7 +484,7 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                         </div>
                       </div>
 
-                      <div className="flex flex-col gap-3 border border-[#1C1D24] bg-[#0D0E12] p-4 lg:col-span-5">
+                      <div className="flex flex-col gap-3 border border-white/10 bg-[#060709]/85 p-4 lg:col-span-5">
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[#8E92A4]">
                             {t.protocol.recommendedLabel}
@@ -513,13 +540,13 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                       className={`h-1.5 transition-colors ${
                         qIdx <= stepIndex
                           ? 'bg-[#FF2A2A] anamorphic-bar'
-                          : 'bg-[#1C1D24]'
+                          : 'bg-white/10'
                       }`}
                     />
                   ))}
                 </div>
 
-                <div className="mb-5 font-display text-2xl font-bold tracking-[0.03em] text-white uppercase">
+                <div className="mb-5 font-tektur text-2xl font-bold tracking-[0.03em] text-white uppercase">
                   {currentQuestion.prompt}
                 </div>
 
@@ -527,11 +554,9 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                   {currentQuestion.options.map((opt, idx) => {
                     const Icon = OPTION_ICONS[stepIndex]?.[idx] ?? Sparkles;
                     return (
-                      <ChamferBox
+                      <TacticalPanel
                         key={opt.id}
-                        cut={12}
-                        borderColor="bg-[#1C1D24]"
-                        hoverBorderColor="hover:bg-[#FF2A2A]"
+                        accent="neutral"
                         lightSweep
                         onClick={() => handleSelectOption(opt.classId as RpgClassId)}
                         onMouseEnter={playHoverTick}
@@ -539,10 +564,10 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                         innerClassName="flex flex-col justify-between gap-3 p-4"
                       >
                         <div className="flex items-center justify-between">
-                          <div className="flex h-10 w-10 items-center justify-center border border-[#2B2D38] bg-[#08080A] text-[#FF2A2A] group-hover:border-[#FF2A2A]">
+                          <div className="flex h-10 w-10 items-center justify-center border border-white/15 bg-[#060709] text-[#FF2A2A] group-hover:border-[#FF2A2A]">
                             <Icon className="h-5 w-5" />
                           </div>
-                          <span className="font-mono-tech text-[10px] text-[#8E92A4]">
+                          <span className="font-mono-tech text-[10px] text-[#38BDF8]">
                             0{idx + 1}
                           </span>
                         </div>
@@ -552,18 +577,15 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                           </div>
                           <div className="mt-1 text-xs text-[#8E92A4]">{opt.sub}</div>
                         </div>
-                      </ChamferBox>
+                      </TacticalPanel>
                     );
                   })}
                 </div>
               </div>
             )}
-          </ChamferBox>
+          </TacticalPanel>
         </div>
       </div>
-
-      {/* Anamorphic Section Divider */}
-      <div className="anamorphic-divider mx-auto mt-10 max-w-[1380px]" />
     </section>
   );
 };

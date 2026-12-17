@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --bg-void: #08080A;
-  --bg-surface: #0D0E12;
+  --bg-void: #060709;
+  --bg-surface: rgba(13, 15, 20, 0.82);
   --accent-red: #FF2A2A;
   --accent-red-dark: #E60000;
-  --accent-cyan: #00F0FF;
+  --accent-cyan: #38BDF8;
+  --accent-amber: #F59E0B;
+  --accent-emerald: #10B981;
   --text-primary: #FFFFFF;
   --border-carbon: #1C1D24;
   --border-active: #2B2D38;
@@ -16,7 +18,7 @@
   html {
     background-color: var(--bg-void);
     color: var(--text-primary);
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
     scroll-behavior: auto;
   }
 
@@ -29,54 +31,68 @@
   * {
     border-color: var(--border-carbon);
   }
+
+  /* Italic condensed typography strictly for Hero H1 & main section H2 */
+  h1,
+  h2 {
+    font-family: 'Sofia Sans Condensed', 'Tektur', 'Space Grotesk', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+  }
 }
 
+/* Straight upright tactical font for card headings, titles & values */
 .font-display {
-  font-family: 'Sofia Sans Condensed', 'Oswald', 'Tektur', 'Inter', sans-serif;
-  font-style: italic;
-}
-
-h1,
-h2 {
-  font-family: 'Sofia Sans Condensed', 'Oswald', 'Tektur', 'Inter', sans-serif;
-  font-style: italic;
-  font-weight: 800;
+  font-family: 'Tektur', 'Space Grotesk', 'Inter', sans-serif;
+  font-style: normal;
 }
 
 .font-tektur {
-  font-family: 'Tektur', 'JetBrains Mono', 'Inter', sans-serif;
+  font-family: 'Tektur', 'JetBrains Mono', 'Space Grotesk', sans-serif;
+  font-style: normal;
 }
 
 .font-mono-tech {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-style: normal;
 }
 
 .font-body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-style: normal;
 }
 
-/* Exposed 1px Engineering Grid */
+/* Fixed Seamless Micro-Grid */
 .tactical-grid {
   background-image:
-    linear-gradient(to right, rgba(28, 29, 36, 0.72) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(28, 29, 36, 0.72) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .tactical-grid-dense {
   background-image:
-    linear-gradient(to right, rgba(28, 29, 36, 0.48) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(28, 29, 36, 0.48) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
-/* Ultrafine Micro-Grain Film Texture */
+/* Film Grain Texture Overlay (opacity: 0.032) */
 .global-film-noise {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  opacity: 0.018;
+  opacity: 0.032;
 }
 
-/* Tactical Anti-Glare Glass Surface */
+/* Layered Metallic / Glass Panel Depth */
+.tactical-depth-panel {
+  background-color: rgba(13, 15, 20, 0.82);
+  backdrop-filter: blur(4px);
+  box-shadow:
+    0 20px 50px -12px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Tactical Anti-Glare Glass Surface + Subtle CRT Scan Beam */
 .crt-surface::after {
   content: '';
   position: absolute;
@@ -98,47 +114,63 @@ h2 {
       transparent 1px,
       transparent 4px
     );
-  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.42);
+}
+
+@keyframes crtBeamSweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(450%);
+  }
+}
+
+.crt-scan-beam::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22%;
+  pointer-events: none;
+  z-index: 12;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(56, 189, 248, 0.045) 48%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 100%
+  );
+  animation: crtBeamSweep 6.5s linear infinite;
 }
 
 .scanlines {
   background: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.012) 0px,
-    rgba(255, 255, 255, 0.012) 1px,
+    rgba(255, 255, 255, 0.01) 0px,
+    rgba(255, 255, 255, 0.01) 1px,
     transparent 1px,
     transparent 4px
   );
 }
 
-/* Anamorphic Horizontal Glow */
-.anamorphic-divider {
-  position: relative;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 42, 42, 0.25) 15%,
-    rgba(255, 42, 42, 0.9) 50%,
-    rgba(255, 42, 42, 0.25) 85%,
-    transparent 100%
-  );
-  box-shadow: 0 0 12px rgba(255, 42, 42, 0.45);
-}
-
 .anamorphic-bar {
   box-shadow:
-    0 0 10px rgba(255, 42, 42, 0.65),
+    0 0 12px rgba(255, 42, 42, 0.7),
     0 0 2px rgba(255, 255, 255, 0.65);
 }
 
 .anamorphic-legendary {
-  box-shadow: 0 0 36px -10px rgba(255, 42, 42, 0.45);
+  box-shadow:
+    0 20px 50px -12px rgba(0, 0, 0, 0.85),
+    0 0 38px -10px rgba(255, 42, 42, 0.42);
 }
 
 /* Platinum / White Victory Glow & Scanner */
 .victory-glow {
   box-shadow:
+    0 20px 50px -12px rgba(0, 0, 0, 0.85),
     0 0 42px -6px rgba(255, 255, 255, 0.42),
     0 0 18px -4px rgba(210, 235, 255, 0.35);
 }
@@ -191,7 +223,7 @@ h2 {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0.12) 50%,
     transparent 100%
   );
   transform: translateX(-160%) skewX(-25deg);
@@ -203,24 +235,28 @@ h2 {
   transform: translateX(280%) skewX(-25deg);
 }
 
-/* Chromatic Aberration Burst */
+/* Subtle Neon Glow + Chromatic Burst on Headings */
 @keyframes chromaticBurst {
   0% {
     text-shadow: 0 0 0 transparent;
   }
   25% {
-    text-shadow: -2.5px 0 rgba(255, 42, 42, 0.9), 2.5px 0 rgba(0, 240, 255, 0.85);
+    text-shadow: -2px 0 rgba(255, 42, 42, 0.85), 2px 0 rgba(56, 189, 248, 0.85);
   }
   65% {
-    text-shadow: 1.5px 0 rgba(255, 42, 42, 0.55), -1.5px 0 rgba(0, 240, 255, 0.5);
+    text-shadow: 1.5px 0 rgba(255, 42, 42, 0.55), -1.5px 0 rgba(56, 189, 248, 0.5);
   }
   100% {
-    text-shadow: 0 0 0 transparent;
+    text-shadow: 0 0 18px rgba(255, 42, 42, 0.35);
   }
 }
 
+.chromatic-hover {
+  transition: text-shadow 200ms ease-out;
+}
+
 .chromatic-hover:hover {
-  animation: chromaticBurst 260ms steps(2, end);
+  animation: chromaticBurst 280ms steps(2, end) forwards;
 }
 
 .chromatic-victory {
@@ -269,15 +305,6 @@ h2 {
   transition: all 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes radarSweep {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(420%);
-  }
-}
-
 @keyframes radarSpin {
   from {
     transform: rotate(0deg);
@@ -299,7 +326,7 @@ h2 {
 }
 
 ::-webkit-scrollbar-track {
-  background: #08080A;
+  background: #060709;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -348,4 +375,3 @@ h2 {
 [data-winter='true'] .frost-btn:hover {
   box-shadow: 0 0 18px -4px rgba(190, 235, 255, 0.55);
 }
-

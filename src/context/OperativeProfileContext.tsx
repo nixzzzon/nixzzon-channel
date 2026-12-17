@@ -150,6 +150,7 @@ function createDefaultProfile(): OperativeProfile {
     avatarId: randomAvatar,
     rpgClass: null,
     drawnCard: null,
+    drawnSlot: null,
     callingCardIndex: 0,
     testedBeacons: [],
     xp: 20,
@@ -203,6 +204,12 @@ const localProfileStorage: ProfileStorageAdapter = {
           typeof parsed.avatarId === 'number' ? parsed.avatarId : base.avatarId,
         rpgClass: parsed.rpgClass ?? null,
         drawnCard: parsed.drawnCard ?? null,
+        drawnSlot:
+          typeof parsed.drawnSlot === 'number' && parsed.drawnSlot >= 0 && parsed.drawnSlot <= 2
+            ? parsed.drawnSlot
+            : parsed.drawnCard
+              ? 1
+              : null,
         callingCardIndex:
           typeof parsed.callingCardIndex === 'number' ? parsed.callingCardIndex : 0,
         testedBeacons: Array.isArray(parsed.testedBeacons) ? parsed.testedBeacons : [],
@@ -274,7 +281,7 @@ interface OperativeProfileContextValue {
   saveRpgClass: (classId: RpgClassId) => void;
   recordTransmissionWatch: (projectId: string) => void;
   recordClientEditWatch: (videoId: string) => void;
-  claimCardDrop: (cardId: BuffCardId, bonusId: RewardBonusId) => void;
+  claimCardDrop: (cardId: BuffCardId, bonusId: RewardBonusId, slotIdx?: number) => void;
   cycleCallingCard: () => void;
   markBeaconTested: (beacon: BeaconId) => void;
   completeQuest: (questId: QuestId, xpReward: number, achievementId?: string) => boolean;
@@ -582,7 +589,7 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
   );
 
   const claimCardDrop = useCallback(
-    (cardId: BuffCardId, bonusId: RewardBonusId) => {
+    (cardId: BuffCardId, bonusId: RewardBonusId, slotIdx = 1) => {
       playVictoryChord();
 
       setProfile((prev) => {
@@ -618,6 +625,7 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
         return {
           ...prev,
           drawnCard: cardId,
+          drawnSlot: slotIdx,
           xp: nextXp,
           level: nextLevel,
           promoUnlocked: unlockedPromo,

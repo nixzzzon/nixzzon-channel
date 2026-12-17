@@ -57,6 +57,7 @@ export interface OperativeProfile {
   avatarId: number;
   rpgClass: RpgClassId | null;
   drawnCard: BuffCardId | null;
+  drawnSlot: number | null;
   callingCardIndex: number;
   testedBeacons: BeaconId[];
   xp: number;

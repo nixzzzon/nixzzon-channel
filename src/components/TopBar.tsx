@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, Radio, Shield, Snowflake, Volume2, VolumeX, X } from 'lucide-react';
+import { Menu, Radio, Snowflake, Volume2, VolumeX, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useOperativeProfile } from '../context/OperativeProfileContext';
 import { useTacticalAudio } from '../hooks/useTacticalAudio';
 import { ChamferBox, ChamferButton } from './ChamferBox';
+import { OperativeAvatar } from './OperativeAvatars';
 
 interface TopBarProps {
   onNavigate: (sectionId: string) => void;
@@ -72,20 +73,20 @@ export const TopBar: React.FC<TopBarProps> = ({
   };
 
   const navItems = [
-    { id: 'dossier', label: t.topbar.nav01 },
-    { id: 'protocol', label: t.topbar.nav02 },
-    { id: 'transmissions', label: t.topbar.nav03 },
-    { id: 'client-production', label: t.topbar.nav04 },
-    { id: 'arsenal', label: t.topbar.nav05 },
-    { id: 'bro-baza', label: t.topbar.nav06 },
-    { id: 'card-drop', label: t.topbar.nav07 },
+    { id: 'dossier', label: t.topbar.nav01, shortLabel: t.topbar.navShort01 },
+    { id: 'protocol', label: t.topbar.nav02, shortLabel: t.topbar.navShort02 },
+    { id: 'transmissions', label: t.topbar.nav03, shortLabel: t.topbar.navShort03 },
+    { id: 'client-production', label: t.topbar.nav04, shortLabel: t.topbar.navShort04 },
+    { id: 'arsenal', label: t.topbar.nav05, shortLabel: t.topbar.navShort05 },
+    { id: 'bro-baza', label: t.topbar.nav06, shortLabel: t.topbar.navShort06 },
+    { id: 'card-drop', label: t.topbar.nav07, shortLabel: t.topbar.navShort07 },
   ];
 
   const showProfileBeacon = !profile.testedBeacons.includes('profile');
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-[#1C1D24] bg-[#08080A]/95 transition-tactical">
-      <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-2 px-4 lg:px-6">
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-[#1C1D24] bg-[#060709]/92 backdrop-blur-sm transition-tactical">
+      <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-2 px-3 lg:px-5">
         {/* Left: Status Pulse & Brand */}
         <button
           type="button"
@@ -105,19 +106,19 @@ export const TopBar: React.FC<TopBarProps> = ({
               className="h-5 w-5 object-contain"
             />
           </ChamferBox>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <span className="relative flex h-2 w-2 shrink-0 items-center justify-center">
-              <span className="absolute inline-flex h-full w-full animate-ping bg-[#FF2A2A] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 bg-[#FF2A2A]" />
+              <span className="absolute inline-flex h-full w-full animate-ping bg-[#10B981] opacity-75" />
+              <span className="relative inline-flex h-2 w-2 bg-[#10B981]" />
             </span>
             <span className="font-tektur text-[11px] font-bold tracking-[0.1em] text-white">
-              <span className="sm:hidden">NIXZZON</span>
-              <span className="hidden sm:inline">{t.topbar.sysOnline}</span>
+              <span className="min-[1440px]:hidden">NIXZZON</span>
+              <span className="hidden min-[1440px]:inline">{t.topbar.sysOnline}</span>
             </span>
           </div>
         </button>
 
-        {/* Center: Nav Anchors */}
+        {/* Center: Nav Anchors (compact on <1440px so right controls never clip) */}
         <nav
           className="hidden items-center gap-0.5 xl:flex"
           aria-label="Primary HUD Navigation"
@@ -128,15 +129,16 @@ export const TopBar: React.FC<TopBarProps> = ({
               type="button"
               onClick={() => handleNavClick(item.id)}
               onMouseEnter={playHoverTick}
-              className="cursor-pointer px-2 py-1.5 font-tektur text-[10px] font-semibold tracking-[0.06em] whitespace-nowrap text-[#8E92A4] transition-tactical hover:bg-[#0D0E12] hover:text-white 2xl:px-2.5"
+              className="cursor-pointer px-1.5 py-1.5 font-tektur text-[10px] font-semibold tracking-[0.06em] whitespace-nowrap text-[#8E92A4] transition-tactical hover:bg-[#0D0E12] hover:text-white min-[1440px]:px-2"
             >
-              {item.label}
+              <span className="min-[1440px]:hidden">{item.shortLabel}</span>
+              <span className="hidden min-[1440px]:inline">{item.label}</span>
             </button>
           ))}
         </nav>
 
-        {/* Right: Highlighted Operative Capsule, EN/RU, AMB, SFX, UTC */}
-        <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
+        {/* Right: Highlighted Operative Capsule, EN/RU, Winter, AMB, SFX, UTC */}
+        <div className="flex shrink-0 items-center gap-1 whitespace-nowrap lg:gap-1.5">
           <button
             type="button"
             onClick={() => {
@@ -152,14 +154,18 @@ export const TopBar: React.FC<TopBarProps> = ({
               borderColor="bg-[#FF2A2A]"
               surfaceClassName="bg-[#150A0C] group-hover:bg-[#240C10]"
               lightSweep
-              innerClassName="flex items-center gap-2 px-2.5 py-1.5"
+              innerClassName="flex items-center gap-1.5 px-2 py-1"
             >
-              <Shield className="h-3.5 w-3.5 shrink-0 text-[#FF2A2A]" />
+              <OperativeAvatar
+                avatarId={profile.avatarId}
+                callsign={profile.callsign}
+                className="h-5 w-5 shrink-0 border border-[#2B2D38]"
+              />
               <div className="flex items-center gap-1.5 font-tektur text-[10px] tracking-[0.06em]">
                 <span className="hidden font-bold text-white sm:inline">
                   {profile.callsign}
                 </span>
-                <span className="font-bold text-[#FF2A2A]">
+                <span className="font-bold text-[#F59E0B]">
                   {t.topbar.lvl} {profile.level}
                 </span>
               </div>
