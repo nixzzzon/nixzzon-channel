@@ -80,10 +80,19 @@ export const ACHIEVEMENTS_CATALOG: Achievement[] = [
     questId: 'watch_transmission',
   },
   {
+    id: 'CUT_INSPECTOR',
+    titleEn: 'CUT INSPECTOR',
+    titleRu: 'АНАЛИТИК КЕЙСОВ',
+    descEn: 'Inspected a client production edit in Sector 04.',
+    descRu: 'Изучен клиентский кейс в Секторе 04.',
+    xp: 50,
+    questId: 'watch_client_edit',
+  },
+  {
     id: 'LOADOUT_SCOUT',
     titleEn: 'ARSENAL SCOUT',
     titleRu: 'РАЗВЕДКА АРСЕНАЛА',
-    descEn: 'Inspected checkout in Sector 04 Arsenal.',
+    descEn: 'Inspected checkout in Sector 05 Arsenal.',
     descRu: 'Открыто оформление товара в Арсенале.',
     xp: 75,
     questId: 'arsenal_inspect',
@@ -92,8 +101,8 @@ export const ACHIEVEMENTS_CATALOG: Achievement[] = [
     id: 'CARD_PROTOCOL',
     titleEn: 'TACTICAL DROP',
     titleRu: 'ТАКТИЧЕСКИЙ ДРОП',
-    descEn: 'Drew a Tactical Card in Sector 06.',
-    descRu: 'Открыта карта-награда в Секторе 06.',
+    descEn: 'Drew a Tactical Card in Sector 07.',
+    descRu: 'Открыта карта-награда в Секторе 07.',
     xp: 100,
     questId: 'card_drop',
   },
@@ -180,6 +189,7 @@ const localProfileStorage: ProfileStorageAdapter = {
         'hero_recon',
         'class_calibration',
         'watch_transmission',
+        'watch_client_edit',
         'arsenal_inspect',
         'card_drop',
       ];
@@ -256,16 +266,25 @@ interface OperativeProfileContextValue {
   xpToNextLevel: number;
   maxCallingCardTier: number;
   cloudSyncReady: boolean;
+  maxExplorationBonus: boolean;
+  setMaxExplorationBonus: (unlocked: boolean) => void;
   updateCallsign: (next: string) => void;
   updateRole: (role: OperativeRole) => void;
   cycleAvatar: () => void;
   saveRpgClass: (classId: RpgClassId) => void;
   recordTransmissionWatch: (projectId: string) => void;
+  recordClientEditWatch: (videoId: string) => void;
   claimCardDrop: (cardId: BuffCardId, bonusId: RewardBonusId) => void;
   cycleCallingCard: () => void;
   markBeaconTested: (beacon: BeaconId) => void;
   completeQuest: (questId: QuestId, xpReward: number, achievementId?: string) => boolean;
   registerSectionVisit: (sectionId: string) => void;
+  reportSectorCheckpoint: (
+    sectorId: string,
+    sectorCode: string,
+    levelPct: number,
+    notify?: boolean
+  ) => boolean;
 }
 
 const OperativeProfileContext =
@@ -281,6 +300,7 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
   const [notification, setNotification] = useState<OperativeNotification | null>(
     null
   );
+  const [maxExplorationBonus, setMaxExplorationBonus] = useState(false);
   const { playLevelUpChord, playVictoryChord, playClickLatch } = useTacticalAudio();
 
   useEffect(() => {
@@ -453,6 +473,110 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
               : prev.activityLog,
         };
       });
+    },
+    [playLevelUpChord, pushNotice]
+  );
+
+  const recordClientEditWatch = useCallback(
+    (videoId: string) => {
+      const watchKey = `client:${videoId}`;
+      setProfile((prev) => {
+        const alreadyWatched = prev.watchedProjects.includes(watchKey);
+        const reward = alreadyWatched ? 0 : 50;
+        const nextWatched = alreadyWatched
+          ? prev.watchedProjects
+          : [...prev.watchedProjects, watchKey];
+        const nextXp = prev.xp + reward;
+        const nextLevel = computeLevel(nextXp);
+        const nextQuests = prev.completedQuests.includes('watch_client_edit')
+          ? prev.completedQuests
+          : [...prev.completedQuests, 'watch_client_edit' as QuestId];
+        const nextAchievements = prev.unlockedAchievements.includes('CUT_INSPECTOR')
+          ? prev.unlockedAchievements
+          : [...prev.unlockedAchievements, 'CUT_INSPECTOR'];
+
+        if (reward > 0) {
+          if (nextLevel > prev.level) {
+            playLevelUpChord();
+            pushNotice(`CLIENT CUT LOGGED // LVL ${nextLevel} (+50 XP)`);
+          } else {
+            pushNotice(`CLIENT CUT LOGGED // +50 XP`);
+          }
+        }
+
+        return {
+          ...prev,
+          xp: nextXp,
+          level: nextLevel,
+          watchedProjects: nextWatched,
+          completedQuests: nextQuests,
+          unlockedAchievements: nextAchievements,
+          activityLog:
+            reward > 0
+              ? [
+                  makeLog(
+                    `Inspected client edit: ${videoId}`,
+                    `Изучен клиентский кейс: ${videoId}`,
+                    reward
+                  ),
+                  ...prev.activityLog,
+                ].slice(0, 25)
+              : prev.activityLog,
+        };
+      });
+    },
+    [playLevelUpChord, pushNotice]
+  );
+
+  const reportSectorCheckpoint = useCallback(
+    (sectorId: string, sectorCode: string, levelPct: number, notify = true): boolean => {
+      let unlockedNow = false;
+      setProfile((prev) => {
+        if (prev.visitedSections.includes(sectorId)) {
+          return prev;
+        }
+        unlockedNow = true;
+        const nextVisited = [...prev.visitedSections, sectorId];
+        const sectorReward = 15;
+        const shouldCompleteExplore =
+          nextVisited.length >= 3 && !prev.completedQuests.includes('explore_sections');
+        const exploreBonus = shouldCompleteExplore ? 60 : 0;
+        const totalReward = sectorReward + exploreBonus;
+        const nextXp = prev.xp + totalReward;
+        const nextLevel = computeLevel(nextXp);
+        const nextAchievements =
+          shouldCompleteExplore && !prev.unlockedAchievements.includes('SECTOR_SCOUT')
+            ? [...prev.unlockedAchievements, 'SECTOR_SCOUT']
+            : prev.unlockedAchievements;
+        const nextQuests = shouldCompleteExplore
+          ? [...prev.completedQuests, 'explore_sections' as QuestId]
+          : prev.completedQuests;
+
+        if (notify) {
+          if (nextLevel > prev.level) {
+            playLevelUpChord();
+          }
+          pushNotice(`SECTOR ${sectorCode} CLEARED // ${levelPct}% LEVEL (+${totalReward} XP)`);
+        }
+
+        return {
+          ...prev,
+          xp: nextXp,
+          level: nextLevel,
+          visitedSections: nextVisited,
+          completedQuests: nextQuests,
+          unlockedAchievements: nextAchievements,
+          activityLog: [
+            makeLog(
+              `Checkpoint Sector ${sectorCode} cleared`,
+              `Чекпоинт Сектор ${sectorCode} пройден`,
+              totalReward
+            ),
+            ...prev.activityLog,
+          ].slice(0, 25),
+        };
+      });
+      return unlockedNow;
     },
     [playLevelUpChord, pushNotice]
   );
@@ -630,16 +754,20 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
         xpToNextLevel,
         maxCallingCardTier,
         cloudSyncReady: localProfileStorage.cloudSyncReady,
+        maxExplorationBonus,
+        setMaxExplorationBonus,
         updateCallsign,
         updateRole,
         cycleAvatar,
         saveRpgClass,
         recordTransmissionWatch,
+        recordClientEditWatch,
         claimCardDrop,
         cycleCallingCard,
         markBeaconTested,
         completeQuest,
         registerSectionVisit,
+        reportSectorCheckpoint,
       }}
     >
       {children}

@@ -299,7 +299,7 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
     >
       <div className="pointer-events-none absolute inset-0 scanlines opacity-50" />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-[1380px] px-4 lg:px-8">
         {/* Centered Header with Symmetrical [ + ] Flank Markers */}
         <div className="mb-8 border-b border-[#1C1D24] pb-5 text-center">
           <div className="mb-2 flex items-center justify-center gap-4 font-mono-tech text-[11px] tracking-[0.18em] text-[#FF2A2A]">
@@ -563,7 +563,7 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
       </div>
 
       {/* Anamorphic Section Divider */}
-      <div className="anamorphic-divider mx-auto mt-10 max-w-[1440px]" />
+      <div className="anamorphic-divider mx-auto mt-10 max-w-[1380px]" />
     </section>
   );
 };

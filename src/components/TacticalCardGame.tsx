@@ -73,7 +73,7 @@ export const TacticalCardGame: React.FC<TacticalCardGameProps> = ({
   onNavigate,
 }) => {
   const { t } = useLanguage();
-  const { profile, claimCardDrop } = useOperativeProfile();
+  const { profile, claimCardDrop, maxExplorationBonus } = useOperativeProfile();
   const { playHoverTick, playClickLatch, playCardFlip } = useTacticalAudio();
 
   const [pickedSlot, setPickedSlot] = useState<number | null>(
@@ -95,7 +95,7 @@ export const TacticalCardGame: React.FC<TacticalCardGameProps> = ({
 
   const showBeacon = !profile.testedBeacons.includes('card_drop');
   const oddsText =
-    profile.visitedSections.length >= 5 || profile.xp >= 300
+    maxExplorationBonus || profile.visitedSections.length >= 6 || profile.xp >= 300
       ? t.cardGame.oddsApex
       : profile.visitedSections.length >= 3 || profile.xp >= 120
         ? t.cardGame.oddsElevated
@@ -149,7 +149,7 @@ export const TacticalCardGame: React.FC<TacticalCardGameProps> = ({
     >
       <div className="pointer-events-none absolute inset-0 scanlines opacity-45" />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-[1380px] px-4 lg:px-8">
         {/* Centered Header with Symmetrical [ + ] Flank Markers */}
         <div className="mb-8 border-b border-[#1C1D24] pb-5 text-center">
           <div className="mb-2 flex items-center justify-center gap-4 font-mono-tech text-[11px] tracking-[0.18em] text-[#FF2A2A]">
@@ -168,15 +168,36 @@ export const TacticalCardGame: React.FC<TacticalCardGameProps> = ({
             {t.cardGame.subtitle}
           </p>
 
-          <div className="mt-4 inline-flex items-center gap-2 border border-[#2B2D38] bg-[#08080A] px-3.5 py-1.5 font-tektur text-[11px] tracking-[0.12em]">
-            {showBeacon && (
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping bg-[#FF2A2A] opacity-80" />
-                <span className="relative inline-flex h-2 w-2 bg-[#FF2A2A]" />
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+            <div className="inline-flex items-center gap-2 border border-[#2B2D38] bg-[#08080A] px-3.5 py-1.5 font-tektur text-[11px] tracking-[0.12em]">
+              {showBeacon && (
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping bg-[#FF2A2A] opacity-80" />
+                  <span className="relative inline-flex h-2 w-2 bg-[#FF2A2A]" />
+                </span>
+              )}
+              <span className="text-[#8E92A4]">{t.cardGame.oddsLabel}:</span>
+              <span className="font-bold text-white">{oddsText}</span>
+            </div>
+
+            <div
+              className={`inline-flex items-center gap-2 border px-3.5 py-1.5 font-mono-tech text-[10px] tracking-[0.12em] transition-all duration-300 ${
+                maxExplorationBonus
+                  ? 'border-[#FF2A2A] bg-[#1D090C] font-bold text-white shadow-[0_0_20px_rgba(255,42,42,0.45)]'
+                  : 'border-[#1C1D24] bg-[#08080A] text-[#8E92A4]'
+              }`}
+            >
+              <span
+                className={`h-2 w-2 ${
+                  maxExplorationBonus ? 'animate-pulse bg-[#FF2A2A]' : 'bg-[#2B2D38]'
+                }`}
+              />
+              <span>
+                {maxExplorationBonus
+                  ? t.cardGame.maxExploreBadge
+                  : t.cardGame.maxExploreHint}
               </span>
-            )}
-            <span className="text-[#8E92A4]">{t.cardGame.oddsLabel}:</span>
-            <span className="font-bold text-white">{oddsText}</span>
+            </div>
           </div>
         </div>
 
@@ -252,6 +273,8 @@ export const TacticalCardGame: React.FC<TacticalCardGameProps> = ({
                           <img
                             src="/assets/logo.png"
                             alt="NIXZZON Card Back"
+                            loading="lazy"
+                            decoding="async"
                             className="h-12 w-12 object-contain"
                           />
                         </div>

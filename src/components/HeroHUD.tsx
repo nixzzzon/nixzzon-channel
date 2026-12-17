@@ -16,6 +16,8 @@ import { useLanguage } from '../context/LanguageContext';
 import { useOperativeProfile } from '../context/OperativeProfileContext';
 import { useTacticalAudio } from '../hooks/useTacticalAudio';
 import { useSectionReveal } from '../hooks/useSectionReveal';
+import { formatCompactCount, useLiveMetrics } from '../hooks/useLiveMetrics';
+import { getChallengeStatus } from '../utils/challengeTracker';
 import { TelemetryData, TelemetryMetric } from '../types';
 import { ChamferBox, ChamferButton } from './ChamferBox';
 import { ScrambleText } from './ScrambleText';
@@ -46,6 +48,7 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const liveMetrics = useLiveMetrics();
 
   useSectionReveal(sectionRef);
 
@@ -60,12 +63,13 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
     return () => setVideoAudioActive(false);
   }, [videoMuted, videoVolume, monitorMode, setVideoAudioActive]);
 
-  // Auto-switch between Challenge 34 and Media Milestone after deadline
-  const isMediaMilestone = useMemo(() => {
-    if (telemetry.progression.mode === 'media_milestone') return true;
-    const deadline = new Date(`${telemetry.progression.challengeDeadline}T23:59:59Z`);
-    return Date.now() > deadline.getTime();
-  }, []);
+  // Auto-switch between Challenge 34 and Media Milestone after deadline (Europe/Moscow UTC+3)
+  const challenge = useMemo(
+    () => getChallengeStatus(liveMetrics.youtube.main.subscribers),
+    [liveMetrics.youtube.main.subscribers]
+  );
+  const isMediaMilestone =
+    telemetry.progression.mode === 'media_milestone' || challenge.isMediaMilestone;
 
   const handleToggleMute = () => {
     playClickLatch();
@@ -108,20 +112,68 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
     completeQuest('hero_recon', 45, 'VIEWFINDER_ACE');
   };
 
-  const activeQuestStat = telemetry.heroStats[0];
-  const secondaryStats = telemetry.heroStats.slice(1);
-  const selectedStat =
-    telemetry.heroStats.find((s) => s.id === activeStatId) ?? activeQuestStat;
-  const showVideoBeacon = !profile.testedBeacons.includes('hero_video');
+  const activeQuestStat = useMemo<TelemetryMetric>(() => {
+    const base = telemetry.heroStats[0];
+    return {
+      ...base,
+      value: `${challenge.day}/${challenge.total}`,
+      detailEn: isMediaMilestone
+        ? `MEDIA MILESTONE // ${challenge.ytSubsCurrent} / ${challenge.ytSubsTarget} YT SUBS (${challenge.milestonePct}%)`
+        : `CHALLENGE 34 [DAY ${challenge.day}/${challenge.total}] // ${challenge.pct}% COMPLETE — DAILY SPORT & CREATIVE STREAK`,
+      detailRu: isMediaMilestone
+        ? `МЕДИА-РУБЕЖ // ${challenge.ytSubsCurrent} / ${challenge.ytSubsTarget} ПОДПИСЧИКОВ YT (${challenge.milestonePct}%)`
+        : `CHALLENGE 34 [ДЕНЬ ${challenge.day}/${challenge.total}] // ${challenge.pct}% — ЕЖЕДНЕВНЫЙ СТРИК СПОРТА И ПРОДАКШЕНА`,
+    };
+  }, [challenge, isMediaMilestone]);
 
-  const subsPct = Math.min(
-    100,
-    Math.round(
-      (telemetry.progression.mediaMilestone.ytSubsCurrent /
-        telemetry.progression.mediaMilestone.ytSubsTarget) *
-        100
-    )
+  const secondaryStats = useMemo<TelemetryMetric[]>(() => {
+    const totalYtViews = liveMetrics.youtube.main.views + liveMetrics.youtube.edit.views;
+    const reachDisplay =
+      totalYtViews > 15400 ? `${formatCompactCount(totalYtViews + 6900)}+` : '22.3K+';
+    return telemetry.heroStats.slice(1).map((stat) => {
+      if (stat.id === 'reach_30d') {
+        return {
+          ...stat,
+          value: reachDisplay,
+          detailEn: `YOUTUBE ${formatCompactCount(totalYtViews)} VIEWS (${formatCompactCount(liveMetrics.youtube.main.subscribers)} SUBS) + INSTAGRAM REACH`,
+          detailRu: `YOUTUBE ${formatCompactCount(totalYtViews)} ПРОСМОТРОВ (${formatCompactCount(liveMetrics.youtube.main.subscribers)} ПОДП.) + ОХВАТ INSTAGRAM`,
+        };
+      }
+      if (stat.id === 'bro_baza') {
+        return {
+          ...stat,
+          value: String(liveMetrics.discord.members),
+          subEn: `${liveMetrics.discord.online} ONLINE // 321H VOICE`,
+          subRu: `${liveMetrics.discord.online} ОНЛАЙН // 321Ч ГОЛОС`,
+          detailEn: `${liveMetrics.discord.members} DISCORD OPERATIVES (${liveMetrics.discord.online} ONLINE) // ${liveMetrics.telegram.members} TG BAZA`,
+          detailRu: `${liveMetrics.discord.members} ОПЕРАТИВНИКОВ В DISCORD (${liveMetrics.discord.online} В СЕТИ) // ${liveMetrics.telegram.members} В TG BAZA`,
+        };
+      }
+      if (stat.id === 'live_ops') {
+        return {
+          ...stat,
+          value: liveMetrics.twitch.vodHoursLabel,
+          subEn: liveMetrics.twitch.isLive
+            ? `LIVE NOW // ${liveMetrics.twitch.viewerCount} VIEWERS`
+            : '4K 120 STREAMS',
+          subRu: liveMetrics.twitch.isLive
+            ? `В ЭФИРЕ // ${liveMetrics.twitch.viewerCount} ЗРИТ.`
+            : 'ЭФИРЫ 4K 120',
+          detailEn: `${liveMetrics.twitch.vodHoursLabel} STREAM ARCHIVE // TWITCH ${liveMetrics.twitch.followers} FOLLOWERS + YOUTUBE`,
+          detailRu: `${liveMetrics.twitch.vodHoursLabel} ЭФИРОВ // TWITCH ${liveMetrics.twitch.followers} ФОЛЛОВЕРОВ + YOUTUBE`,
+        };
+      }
+      return stat;
+    });
+  }, [liveMetrics]);
+
+  const allStats = useMemo(
+    () => [activeQuestStat, ...secondaryStats],
+    [activeQuestStat, secondaryStats]
   );
+  const selectedStat =
+    allStats.find((s) => s.id === activeStatId) ?? activeQuestStat;
+  const showVideoBeacon = !profile.testedBeacons.includes('hero_video');
 
   return (
     <section
@@ -132,7 +184,7 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
     >
       <div className="pointer-events-none absolute inset-0 tactical-grid opacity-55" />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-[1380px] px-4 lg:px-8">
         {/* Main 2-Column Hero Grid */}
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           {/* Left Column */}
@@ -300,7 +352,8 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                     <video
                       ref={videoRef}
                       src="/assets/channel-trailer-2026.mp4"
-                      poster="/assets/banner-2026.png"
+                      poster="/assets/banner-2026.webp"
+                      preload="metadata"
                       autoPlay
                       loop
                       muted={videoMuted}
@@ -354,19 +407,18 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                       </div>
                       <div className="mt-1 flex items-baseline gap-3">
                         <span className="font-tektur text-3xl font-bold text-white">
-                          {telemetry.progression.mediaMilestone.ytSubsCurrent} /{' '}
-                          {telemetry.progression.mediaMilestone.ytSubsTarget}
+                          {challenge.ytSubsCurrent} / {challenge.ytSubsTarget}
                         </span>
                       </div>
                     </div>
                     <span className="font-tektur text-xs font-bold text-[#FF2A2A]">
-                      {subsPct}%
+                      {challenge.milestonePct}%
                     </span>
                   </div>
                   <div className="mt-4">
                     <TacticalBar
-                      value={telemetry.progression.mediaMilestone.ytSubsCurrent}
-                      max={telemetry.progression.mediaMilestone.ytSubsTarget}
+                      value={challenge.ytSubsCurrent}
+                      max={challenge.ytSubsTarget}
                       segments={25}
                       heightClass="h-3"
                       gapClass="gap-[2px]"
@@ -383,10 +435,7 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                       </div>
                       <div className="mt-1 flex items-baseline gap-3">
                         <span className="font-tektur text-3xl font-bold text-white">
-                          <span data-count-to={telemetry.progression.challenge34.day}>
-                            {telemetry.progression.challenge34.day}
-                          </span>
-                          /{telemetry.progression.challenge34.total}
+                          <span>{challenge.day}</span>/{challenge.total}
                         </span>
                         <span className="font-mono-tech text-[10px] tracking-[0.12em] text-[#FF2A2A]">
                           {lang === 'ru' ? activeQuestStat.subRu : activeQuestStat.subEn}
@@ -394,19 +443,14 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                       </div>
                     </div>
                     <span className="font-tektur text-xs font-bold text-[#FF2A2A]">
-                      <span
-                        data-count-to={telemetry.progression.challenge34.pct}
-                        data-count-suffix="%"
-                      >
-                        {telemetry.progression.challenge34.pct}%
-                      </span>
+                      <span>{challenge.pct}%</span>
                     </span>
                   </div>
 
                   <div className="mt-4">
                     <TacticalBar
-                      value={telemetry.progression.challenge34.day}
-                      max={telemetry.progression.challenge34.total}
+                      value={challenge.day}
+                      max={challenge.total}
                       segments={34}
                       heightClass="h-3"
                       gapClass="gap-[2px]"
@@ -456,27 +500,7 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                     </div>
 
                     <div className="my-2 font-tektur text-3xl font-bold text-white">
-                      {stat.id === 'reach_30d' && (
-                        <span
-                          data-count-to="22.3"
-                          data-count-decimals="1"
-                          data-count-suffix="K+"
-                        >
-                          {stat.value}
-                        </span>
-                      )}
-                      {stat.id === 'bro_baza' && (
-                        <span data-count-to="237">{stat.value}</span>
-                      )}
-                      {stat.id === 'live_ops' && (
-                        <span
-                          data-count-to="84.8"
-                          data-count-decimals="1"
-                          data-count-suffix="H"
-                        >
-                          {stat.value}
-                        </span>
-                      )}
+                      <span>{stat.value}</span>
                     </div>
 
                     <div className="font-mono-tech text-[10px] tracking-[0.1em] text-[#FF2A2A]">
@@ -508,7 +532,7 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
       </div>
 
       {/* Anamorphic Section Divider */}
-      <div className="anamorphic-divider mx-auto mt-10 max-w-[1440px]" />
+      <div className="anamorphic-divider mx-auto mt-10 max-w-[1380px]" />
     </section>
   );
 };

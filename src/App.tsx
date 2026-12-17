@@ -17,10 +17,12 @@ import { HeroHUD } from './components/HeroHUD';
 import { OperatorDossier } from './components/OperatorDossier';
 import { GamificationProtocol } from './components/GamificationProtocol';
 import { TransmissionsArchive } from './components/TransmissionsArchive';
+import { ClientEditsShowcase } from './components/ClientEditsShowcase';
 import { ArsenalStore } from './components/ArsenalStore';
 import { RadarHub } from './components/RadarHub';
 import { TacticalCardGame } from './components/TacticalCardGame';
 import { OperativeDrawer } from './components/OperativeDrawer';
+import { LevelProgressRail } from './components/LevelProgressRail';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -133,11 +135,14 @@ const TacticalShell: React.FC = () => {
         onToggleWinter={() => setWinterEnabled((v) => !v)}
       />
 
+      <LevelProgressRail bootComplete={bootComplete} onNavigate={handleNavigate} />
+
       <main>
         <HeroHUD onNavigate={handleNavigate} />
         <OperatorDossier />
         <GamificationProtocol onNavigate={handleNavigate} />
         <TransmissionsArchive />
+        <ClientEditsShowcase />
         <ArsenalStore />
         <RadarHub />
         <TacticalCardGame onNavigate={handleNavigate} />
@@ -145,7 +150,7 @@ const TacticalShell: React.FC = () => {
 
       {/* Clean Minimal Tactical Footer */}
       <footer className="border-t border-[#1C1D24] bg-[#08080A] py-6">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 font-mono-tech text-[10px] tracking-[0.14em] text-[#8E92A4] lg:px-8">
+        <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-3 px-4 font-mono-tech text-[10px] tracking-[0.14em] text-[#8E92A4] lg:px-8">
           <span>{t.footer.tagline}</span>
           <span>{t.footer.rights}</span>
         </div>

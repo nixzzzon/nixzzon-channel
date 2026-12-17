@@ -75,16 +75,17 @@ export const TopBar: React.FC<TopBarProps> = ({
     { id: 'dossier', label: t.topbar.nav01 },
     { id: 'protocol', label: t.topbar.nav02 },
     { id: 'transmissions', label: t.topbar.nav03 },
-    { id: 'arsenal', label: t.topbar.nav04 },
-    { id: 'bro-baza', label: t.topbar.nav05 },
-    { id: 'card-drop', label: t.topbar.nav06 },
+    { id: 'client-production', label: t.topbar.nav04 },
+    { id: 'arsenal', label: t.topbar.nav05 },
+    { id: 'bro-baza', label: t.topbar.nav06 },
+    { id: 'card-drop', label: t.topbar.nav07 },
   ];
 
   const showProfileBeacon = !profile.testedBeacons.includes('profile');
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-[#1C1D24] bg-[#08080A]/95 transition-tactical">
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-4 lg:px-6">
+      <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-2 px-4 lg:px-6">
         {/* Left: Status Pulse & Brand */}
         <button
           type="button"

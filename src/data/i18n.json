@@ -11,10 +11,11 @@
       "sysOnline": "NIXZZON // ONLINE",
       "nav01": "01 // DOSSIER",
       "nav02": "02 // CODEX",
-      "nav03": "03 // ARCHIVE",
-      "nav04": "04 // ARSENAL",
-      "nav05": "05 // BRO BAZA",
-      "nav06": "06 // DROP",
+      "nav03": "03 // TRANSMISSIONS",
+      "nav04": "04 // CLIENT EDITS",
+      "nav05": "05 // ARSENAL",
+      "nav06": "06 // BRO BAZA",
+      "nav07": "07 // DROP",
       "lvl": "LVL",
       "sfxOn": "SFX",
       "sfxOff": "MUTE",
@@ -87,46 +88,46 @@
         {
           "code": "STR",
           "label": "PHYSICAL INTEGRITY",
-          "value": 92,
+          "value": 81,
           "desc": "18 kg IRL challenges & zero-excuse daily conditioning."
         },
         {
           "code": "DEX",
           "label": "TIMELINE APM",
-          "value": 97,
+          "value": 90,
           "desc": "Frame-accurate Premiere assembly & rapid sound stems."
         },
         {
           "code": "INT",
           "label": "SYSTEM DESIGN",
-          "value": 95,
+          "value": 92,
           "desc": "Habits & production pipelines engineered into RPG loops."
         },
         {
           "code": "PER",
           "label": "DIRECTING",
-          "value": 94,
+          "value": 82,
           "desc": "Retention engineering & diegetic HUD storytelling."
         }
       ],
       "roadmap": [
         {
           "code": "QST-34",
-          "title": "CHALLENGE 34 [12/34]",
+          "title": "CHALLENGE 34 [DAY 20/34]",
           "status": "IN PROGRESS",
           "tone": "active",
-          "progress": 35
+          "progress": 59
         },
         {
           "code": "SYS-01",
-          "title": "PREMIERE PROJECT V1.0",
-          "status": "DEPLOYED",
-          "tone": "deployed",
-          "progress": 100
+          "title": "NIXZZON RPG OS V1.0",
+          "status": "BETA // 75%",
+          "tone": "beta",
+          "progress": 75
         },
         {
           "code": "SYS-02",
-          "title": "RPG LIFE PLANNER V1.0",
+          "title": "PREMIERE PROJECT V1.0",
           "status": "IN DEV",
           "tone": "dev",
           "progress": 68
@@ -234,13 +235,13 @@
     },
     "transmissions": {
       "tag": "03 // TRANSMISSIONS ARCHIVE",
-      "title": "TRANSMISSIONS // VIEWFINDER",
-      "subtitle": "LAUNCH ANY VIDEO FOR PLAYER & +50 XP.",
+      "title": "TRANSMISSIONS // LIVE FEED",
+      "subtitle": "AUTO-SYNCED LATEST DROPS FROM @NIXZZZON & @NIXZZONEDIT (+50 XP).",
       "filters": {
         "ALL": "ALL",
-        "IRL QUEST": "IRL QUEST",
-        "CINEMATIC EDIT": "CINEMATIC EDIT",
-        "SURVIVAL": "SURVIVAL"
+        "MAIN_VIDEO": "MAIN VIDEO",
+        "EDIT_LAB": "EDIT LAB",
+        "STREAM_VOD": "STREAM VOD"
       },
       "rec": "REC",
       "watchCta": "WATCH",
@@ -249,8 +250,21 @@
       "modalOpenYoutube": "WATCH DIRECTLY ON YOUTUBE",
       "modalTelemetry": "SIGNAL LOCKED // +50 XP ADDED TO PROFILE"
     },
+    "clientEdits": {
+      "tag": "04 // CLIENT PRODUCTION — EDITING SHOWCASE",
+      "title": "CLIENT PRODUCTION // SELECTED EDITS",
+      "subtitle": "COMMERCIAL & CREATOR TIMELINES DIRECTED FOR RETENTION (+50 XP).",
+      "longBadge": "16:9 FEATURE",
+      "shortBadge": "9:16 SHORT",
+      "viewsLabel": "VIEWS",
+      "watchCta": "INSPECT CUT",
+      "watchedBadge": "+50 XP LOGGED",
+      "modalClose": "CLOSE",
+      "modalOpenYoutube": "WATCH ON YOUTUBE",
+      "modalTelemetry": "PRODUCTION REEL LOGGED // +50 XP"
+    },
     "arsenal": {
-      "tag": "04 // ARSENAL — LOOT DROP",
+      "tag": "05 // ARSENAL — LOOT DROP",
       "title": "ARSENAL // DIGITAL LOADOUT",
       "subtitle": "EDITING TEMPLATES, RPG SYSTEMS & 48KHZ AUDIO (+75 XP ON INSPECT).",
       "acquireBtn": "ACQUIRE LOOT",
@@ -277,7 +291,7 @@
       "xpBadge": "+75 XP LOGGED"
     },
     "radar": {
-      "tag": "05 // BRO BAZA & RADAR HUB",
+      "tag": "06 // BRO BAZA & RADAR HUB",
       "title": "BRO BAZA // COMMAND HQ",
       "hqBadge": "LIVE RADAR // HOVER NODE TO LOCK",
       "hqTitle": "SQUAD COMMS & ABILITY NODES",
@@ -290,13 +304,15 @@
       "connect": "OPEN"
     },
     "cardGame": {
-      "tag": "06 // TACTICAL DROP — CARD PROTOCOL",
+      "tag": "07 // TACTICAL DROP — CARD PROTOCOL",
       "title": "TACTICAL CARD DROP // SUPPLY CACHE",
       "subtitle": "FLIP 1 OF 3 ENCRYPTED CARDS TO WIN A BONUS REWARD, +100 XP & SAVE IT TO YOUR INVENTORY.",
       "oddsLabel": "DROP LUCK",
       "oddsStandard": "STANDARD",
       "oddsElevated": "BOOSTED // EPIC+",
       "oddsApex": "MAXED // LEGENDARY",
+      "maxExploreBadge": "MAX EXPLORATION BONUS // 100% LEVEL",
+      "maxExploreHint": "SCROLL 100% TO UNLOCK BONUS LUCK",
       "cardBackTag": "TAP TO DECRYPT",
       "rewardHeader": "VICTORY DROP // SAVED TO INVENTORY",
       "copyCode": "COPY REWARD",
@@ -364,20 +380,20 @@
       "medalsTitle": "ACHIEVEMENTS & PROGRESS",
       "inventoryCards": "COLLECTED BUFF CARDS",
       "inventoryBonuses": "UNLOCKED BONUSES & PASSES",
-      "inventoryEmpty": "NO ITEMS YET — DRAW A CARD IN SECTOR 06",
+      "inventoryEmpty": "NO ITEMS YET — DRAW A CARD IN SECTOR 07",
       "promoTitle": "ARSENAL PROMO (-10%)",
       "promoUnlocked": "ACTIVE IN ARSENAL CHECKOUT",
-      "promoLocked": "DRAW IN SECTOR 06 TO UNLOCK",
+      "promoLocked": "DRAW IN SECTOR 07 TO UNLOCK",
       "copyCode": "COPY",
       "copied": "COPIED!",
       "logTitle": "OPERATIVE ACTIVITY TIMELINE",
       "cloudSyncTitle": "CLOUD SYNC (DISCORD / GOOGLE)",
-      "cloudSyncSub": "COMING IN SPRINT 6 // LOCAL ADAPTER READY",
+      "cloudSyncSub": "LOCAL ADAPTER ACTIVE // SYNC READY",
       "bonuses": {
         "NIX_DROP_10": { "title": "ARSENAL -10% CODE", "code": "NIX-DROP-10", "url": "#arsenal" },
         "SECRET_SFX_DROP": { "title": "SECRET SFX / LUT PACK", "code": "SFX-VAULT-BONUS", "url": "https://t.me/nixzzonbaza" },
         "BRO_BAZA_PASS": { "title": "BRO BAZA PASS (DISCORD)", "code": "SHADOW-OP", "url": "https://discord.gg/rA4r4srRSS" },
-        "NIXZZON_WALLPAPERS": { "title": "NIXZZON OS 4K WALLPAPERS", "code": "NIX-4K-PACK", "url": "/assets/banner-2026.png" }
+        "NIXZZON_WALLPAPERS": { "title": "NIXZZON OS 4K WALLPAPERS", "code": "NIX-4K-PACK", "url": "/assets/banner-2026.webp" }
       }
     },
     "footer": {
@@ -397,10 +413,11 @@
       "sysOnline": "NIXZZON // ОНЛАЙН",
       "nav01": "01 // ДОСЬЕ",
       "nav02": "02 // КОДЕКС",
-      "nav03": "03 // АРХИВ",
-      "nav04": "04 // АРСЕНАЛ",
-      "nav05": "05 // БРО БАЗА",
-      "nav06": "06 // ДРОП",
+      "nav03": "03 // ТРАНСМИССИИ",
+      "nav04": "04 // КЕЙСЫ",
+      "nav05": "05 // АРСЕНАЛ",
+      "nav06": "06 // БРО БАЗА",
+      "nav07": "07 // ДРОП",
       "lvl": "УР.",
       "sfxOn": "ЗВУК",
       "sfxOff": "ТИХО",
@@ -473,47 +490,47 @@
         {
           "code": "STR",
           "label": "ФИЗИЧЕСКАЯ СИЛА",
-          "value": 92,
+          "value": 81,
           "desc": "IRL-челленджи 18 кг и ежедневная силовая дисциплина."
         },
         {
           "code": "DEX",
           "label": "СКОРОСТЬ МОНТАЖА",
-          "value": 97,
+          "value": 90,
           "desc": "Покадровая сборка в Premiere и быстрый саунд-дизайн."
         },
         {
           "code": "INT",
           "label": "СИСТЕМНЫЙ ДИЗАЙН",
-          "value": 95,
+          "value": 92,
           "desc": "Привычки и пайплайны в виде измеримых RPG-петель."
         },
         {
           "code": "PER",
           "label": "РЕЖИССУРА",
-          "value": 94,
+          "value": 82,
           "desc": "Инженерия удержания и диегетический HUD-сторителлинг."
         }
       ],
       "roadmap": [
         {
           "code": "QST-34",
-          "title": "CHALLENGE 34 [12/34]",
+          "title": "CHALLENGE 34 [ДЕНЬ 20/34]",
           "status": "IN PROGRESS",
           "tone": "active",
-          "progress": 35
+          "progress": 59
         },
         {
           "code": "SYS-01",
-          "title": "PREMIERE PROJECT V1.0",
-          "status": "DEPLOYED",
-          "tone": "deployed",
-          "progress": 100
+          "title": "NIXZZON RPG OS V1.0",
+          "status": "BETA // 75%",
+          "tone": "beta",
+          "progress": 75
         },
         {
           "code": "SYS-02",
-          "title": "RPG LIFE PLANNER V1.0",
-          "status": "IN DEV",
+          "title": "PREMIERE PROJECT V1.0",
+          "status": "В РАЗРАБОТКЕ",
           "tone": "dev",
           "progress": 68
         }
@@ -620,13 +637,13 @@
     },
     "transmissions": {
       "tag": "03 // АРХИВ ТРАНСМИССИЙ",
-      "title": "ТРАНСМИССИИ // ВИДОИСКАТЕЛЬ",
-      "subtitle": "ЗАПУСТИ ВИДЕО ДЛЯ ПРОСМОТРА И +50 XP.",
+      "title": "ТРАНСМИССИИ // ЖИВОЙ ЭФИР",
+      "subtitle": "АВТООБНОВЛЯЕМЫЕ ВЫПУСКИ С @NIXZZZON И @NIXZZONEDIT (+50 XP).",
       "filters": {
         "ALL": "ВСЕ",
-        "IRL QUEST": "IRL QUEST",
-        "CINEMATIC EDIT": "CINEMATIC EDIT",
-        "SURVIVAL": "SURVIVAL"
+        "MAIN_VIDEO": "ОСНОВНОЙ КАНАЛ",
+        "EDIT_LAB": "EDIT LAB",
+        "STREAM_VOD": "ЗАПИСЬ СТРИМА"
       },
       "rec": "ЗАПИСЬ",
       "watchCta": "СМОТРЕТЬ",
@@ -635,8 +652,21 @@
       "modalOpenYoutube": "СМОТРЕТЬ НА YOUTUBE",
       "modalTelemetry": "СИГНАЛ ЗАХВАЧЕН // +50 XP В ПРОФИЛЬ"
     },
+    "clientEdits": {
+      "tag": "04 // КЛИЕНТСКИЙ МОНТАЖ — ПОРТФОЛИО",
+      "title": "CLIENT PRODUCTION // SELECTED EDITS",
+      "subtitle": "КОММЕРЧЕСКИЙ МОНТАЖ И SHORTS С ФОКУСОМ НА УДЕРЖАНИЕ (+50 XP).",
+      "longBadge": "16:9 ВЫПУСК",
+      "shortBadge": "9:16 SHORTS",
+      "viewsLabel": "ПРОСМ.",
+      "watchCta": "СМОТРЕТЬ КЕЙС",
+      "watchedBadge": "+50 XP ПОЛУЧЕНО",
+      "modalClose": "ЗАКРЫТЬ",
+      "modalOpenYoutube": "СМОТРЕТЬ НА YOUTUBE",
+      "modalTelemetry": "КЕЙС ИЗУЧЕН // +50 XP В ПРОФИЛЬ"
+    },
     "arsenal": {
-      "tag": "04 // ARSENAL — ЛУТ И СНАРЯЖЕНИЕ",
+      "tag": "05 // ARSENAL — ЛУТ И СНАРЯЖЕНИЕ",
       "title": "АРСЕНАЛ // ЦИФРОВОЙ ЛУТ",
       "subtitle": "ШАБЛОНЫ МОНТАЖА, RPG-СИСТЕМЫ И 48KHZ АУДИО (+75 XP ЗА ОСМОТР).",
       "acquireBtn": "ПОЛУЧИТЬ ЛУТ",
@@ -663,7 +693,7 @@
       "xpBadge": "+75 XP НАЧИСЛЕНО"
     },
     "radar": {
-      "tag": "05 // BRO BAZA И РАДАР-ЦЕНТР",
+      "tag": "06 // BRO BAZA И РАДАР-ЦЕНТР",
       "title": "BRO BAZA // КОМАНДНЫЙ ШТАБ",
       "hqBadge": "ЖИВОЙ РАДАР // НАВЕДИ НА УЗЕЛ",
       "hqTitle": "СВЯЗЬ ОТРЯДА И СЛОТЫ КАНАЛОВ",
@@ -676,13 +706,15 @@
       "connect": "ОТКРЫТЬ"
     },
     "cardGame": {
-      "tag": "06 // TACTICAL DROP — КАРТОЧНЫЙ ПРОТОКОЛ",
+      "tag": "07 // TACTICAL DROP — КАРТОЧНЫЙ ПРОТОКОЛ",
       "title": "TACTICAL CARD DROP // ТАКТИЧЕСКИЙ ДРОП",
       "subtitle": "ВЫБЕРИ 1 ИЗ 3 КАРТ: ВЫИГРАЙ БОНУС-НАГРАДУ, +100 XP И СОХРАНИ ЕЁ В ИНВЕНТАРЬ ПРОФИЛЯ.",
       "oddsLabel": "УДАЧА ДРОПА",
       "oddsStandard": "СТАНДАРТ",
       "oddsElevated": "ПОВЫШЕНА // EPIC+",
       "oddsApex": "МАКСИМУМ // LEGENDARY",
+      "maxExploreBadge": "MAX EXPLORATION BONUS // УРОВЕНЬ 100%",
+      "maxExploreHint": "ПРОЛИСТАЙ ДО 100% ДЛЯ БОНУС-УДАЧИ",
       "cardBackTag": "НАЖМИ ДЛЯ ВСКРЫТИЯ",
       "rewardHeader": "ПОБЕДНЫЙ ДРОП // ДОБАВЛЕН В ИНВЕНТАРЬ",
       "copyCode": "КОПИРОВАТЬ КОД",
@@ -750,20 +782,20 @@
       "medalsTitle": "ДОСТИЖЕНИЯ И ПРОГРЕСС",
       "inventoryCards": "СОБРАННЫЕ КАРТЫ-БАФФЫ",
       "inventoryBonuses": "ОТКРЫТЫЕ НАГРАДЫ И ПРОПУСКИ",
-      "inventoryEmpty": "ПУСТО — ОТКРОЙ КАРТУ В СЕКТОРЕ 06",
+      "inventoryEmpty": "ПУСТО — ОТКРОЙ КАРТУ В СЕКТОРЕ 07",
       "promoTitle": "ПРОМОКОД ARSENAL (-10%)",
       "promoUnlocked": "АКТИВЕН В ЧЕКАУТЕ ARSENAL",
-      "promoLocked": "ОТКРЫВАЕТСЯ В СЕКТОРЕ 06",
+      "promoLocked": "ОТКРЫВАЕТСЯ В СЕКТОРЕ 07",
       "copyCode": "КОПИР.",
       "copied": "ГОТОВО!",
       "logTitle": "ХРОНОЛОГИЯ СОБЫТИЙ НА САЙТЕ",
       "cloudSyncTitle": "CLOUD SYNC (DISCORD / GOOGLE)",
-      "cloudSyncSub": "СКОРО В СПРИНТЕ 6 // АДАПТЕР ХРАНЕНИЯ ГОТОВ",
+      "cloudSyncSub": "ЛОКАЛЬНЫЙ АДАПТЕР АКТИВЕН // СИНХР. ГОТОВА",
       "bonuses": {
         "NIX_DROP_10": { "title": "ПРОМОКОД ARSENAL -10%", "code": "NIX-DROP-10", "url": "#arsenal" },
         "SECRET_SFX_DROP": { "title": "ПАК SECRET SFX / LUT", "code": "SFX-VAULT-BONUS", "url": "https://t.me/nixzzonbaza" },
         "BRO_BAZA_PASS": { "title": "ПРОПУСК BRO BAZA (DISCORD)", "code": "SHADOW-OP", "url": "https://discord.gg/rA4r4srRSS" },
-        "NIXZZON_WALLPAPERS": { "title": "4K-ОБОИ NIXZZON OS", "code": "NIX-4K-PACK", "url": "/assets/banner-2026.png" }
+        "NIXZZON_WALLPAPERS": { "title": "4K-ОБОИ NIXZZON OS", "code": "NIX-4K-PACK", "url": "/assets/banner-2026.webp" }
       }
     },
     "footer": {

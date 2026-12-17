@@ -1,9 +1,11 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Radio } from 'lucide-react';
 import socialsData from '../data/socials.json';
 import { useLanguage } from '../context/LanguageContext';
 import { useTacticalAudio } from '../hooks/useTacticalAudio';
 import { useSectionReveal } from '../hooks/useSectionReveal';
+import { formatCompactCount, useLiveMetrics } from '../hooks/useLiveMetrics';
+import { getChallengeStatus } from '../utils/challengeTracker';
 import { SocialNode, SocialsPayload } from '../types';
 import { ChamferBox, ChamferButton } from './ChamferBox';
 import { ScrambleText } from './ScrambleText';
@@ -158,8 +160,74 @@ export const RadarHub: React.FC = () => {
   const { playRadarPing, playClickLatch } = useTacticalAudio();
   const [lockedNode, setLockedNode] = useState<SocialNode | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
+  const liveMetrics = useLiveMetrics();
 
   useSectionReveal(sectionRef);
+
+  const challenge = useMemo(
+    () => getChallengeStatus(liveMetrics.youtube.main.subscribers),
+    [liveMetrics.youtube.main.subscribers]
+  );
+
+  const { tier1Nodes, tier2Nodes, commandStatus } = useMemo(() => {
+    const enrich = (node: SocialNode): SocialNode => {
+      if (node.id === 'youtube') {
+        return {
+          ...node,
+          metric: `${formatCompactCount(liveMetrics.youtube.main.subscribers)} SUBS // ${formatCompactCount(liveMetrics.youtube.main.views)} VIEWS`,
+        };
+      }
+      if (node.id === 'discord') {
+        return {
+          ...node,
+          metric: `${liveMetrics.discord.members} OPERATIVES // ${liveMetrics.discord.online} ONLINE`,
+        };
+      }
+      if (node.id === 'telegram') {
+        return {
+          ...node,
+          metric: `${liveMetrics.telegram.members} MEMBERS // DIRECT DROPS`,
+        };
+      }
+      if (node.id === 'instagram') {
+        return {
+          ...node,
+          metric: challenge.isMediaMilestone
+            ? `6.9K REACH // MILESTONE ${challenge.milestonePct}%`
+            : `6.9K REACH // DAY ${challenge.day}/${challenge.total}`,
+        };
+      }
+      if (node.id === 'threads') {
+        return {
+          ...node,
+          metric: challenge.isMediaMilestone
+            ? `DAILY LOGS // LIVE`
+            : `DAILY LOGS ${challenge.day}/${challenge.total}`,
+        };
+      }
+      if (node.id === 'twitch') {
+        return {
+          ...node,
+          metric: liveMetrics.twitch.isLive
+            ? `LIVE NOW // ${liveMetrics.twitch.viewerCount} VIEWERS`
+            : `${liveMetrics.twitch.vodHoursLabel} LIVE/MO // ${liveMetrics.twitch.followers} FLW`,
+        };
+      }
+      if (node.id === 'yt-edit') {
+        return {
+          ...node,
+          metric: `${formatCompactCount(liveMetrics.youtube.edit.subscribers)} SUBS // VFX & CUTS`,
+        };
+      }
+      return node;
+    };
+
+    return {
+      tier1Nodes: socials.tier1.map(enrich),
+      tier2Nodes: socials.tier2.map(enrich),
+      commandStatus: `${liveMetrics.discord.members} OPERATIVES // ${liveMetrics.discord.online} ONLINE`,
+    };
+  }, [liveMetrics, challenge]);
 
   const handleLockNode = (node: SocialNode) => {
     if (lockedNode?.id !== node.id) {
@@ -177,7 +245,7 @@ export const RadarHub: React.FC = () => {
     >
       <div className="pointer-events-none absolute inset-0 tactical-grid opacity-25" />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-[1380px] px-4 lg:px-8">
         {/* Left-aligned Header */}
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#1C1D24] pb-4">
           <div>
@@ -189,7 +257,7 @@ export const RadarHub: React.FC = () => {
             </h2>
           </div>
           <div className="font-tektur text-xs font-bold tracking-[0.12em] text-[#FF2A2A]">
-            {socials.commandHq.status}
+            {commandStatus}
           </div>
         </div>
 
@@ -244,7 +312,7 @@ export const RadarHub: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={playClickLatch}
-                  onMouseEnter={() => handleLockNode(socials.tier1[1])}
+                  onMouseEnter={() => handleLockNode(tier1Nodes[1])}
                   className="flex-1 sm:flex-initial"
                   innerClassName="px-6 py-3.5 font-tektur text-xs font-bold tracking-[0.12em]"
                 >
@@ -259,7 +327,7 @@ export const RadarHub: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={playClickLatch}
-                  onMouseEnter={() => handleLockNode(socials.tier1[2])}
+                  onMouseEnter={() => handleLockNode(tier1Nodes[2])}
                   className="flex-1 sm:flex-initial"
                   innerClassName="px-6 py-3.5 font-tektur text-xs font-bold tracking-[0.12em]"
                 >
@@ -276,7 +344,7 @@ export const RadarHub: React.FC = () => {
           {t.radar.tier1Title}
         </div>
         <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {socials.tier1.map((node) => {
+          {tier1Nodes.map((node) => {
             const isLocked = lockedNode?.id === node.id;
             return (
               <a
@@ -353,7 +421,7 @@ export const RadarHub: React.FC = () => {
           {t.radar.tier2Title}
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {socials.tier2.map((node) => {
+          {tier2Nodes.map((node) => {
             const isLocked = lockedNode?.id === node.id;
             return (
               <a
@@ -411,7 +479,7 @@ export const RadarHub: React.FC = () => {
       </div>
 
       {/* Anamorphic Section Divider */}
-      <div className="anamorphic-divider mx-auto mt-10 max-w-[1440px]" />
+      <div className="anamorphic-divider mx-auto mt-10 max-w-[1380px]" />
     </section>
   );
 };

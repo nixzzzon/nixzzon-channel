@@ -18,6 +18,7 @@ import {
 } from '../context/OperativeProfileContext';
 import { useTacticalAudio } from '../hooks/useTacticalAudio';
 import { useSectionReveal } from '../hooks/useSectionReveal';
+import { useTiltGlare } from '../utils/tiltGlare';
 import { ProductItem, ProductsPayload } from '../types';
 import { ChamferBox, ChamferButton } from './ChamferBox';
 import { ScrambleText } from './ScrambleText';
@@ -27,29 +28,28 @@ const products = payload.items;
 const paymentConfig = payload.paymentConfig;
 
 const PremiereTimelineSvg: React.FC = () => (
-  <svg viewBox="0 0 420 120" className="h-28 w-full" fill="none" aria-hidden="true">
-    <line x1="12" y1="16" x2="408" y2="16" stroke="#2B2D38" strokeWidth="1" />
-    <text x="12" y="38" fill="#FF2A2A" className="font-mono-tech text-[8px]">
+  <svg viewBox="0 0 420 96" className="h-20 w-full" fill="none" aria-hidden="true">
+    <line x1="12" y1="14" x2="408" y2="14" stroke="#2B2D38" strokeWidth="1" />
+    <text x="12" y="34" fill="#FF2A2A" className="font-mono-tech text-[8px]">
       FX
     </text>
-    <rect x="34" y="27" width="86" height="15" fill="#FF2A2A" fillOpacity="0.24" stroke="#FF2A2A" strokeWidth="1.2" />
-    <rect x="130" y="27" width="112" height="15" fill="#1C1D24" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="1" />
-    <rect x="252" y="27" width="148" height="15" fill="#FF2A2A" fillOpacity="0.32" stroke="#FF2A2A" strokeWidth="1.2" />
+    <rect x="34" y="23" width="86" height="14" fill="#FF2A2A" fillOpacity="0.24" stroke="#FF2A2A" strokeWidth="1.2" />
+    <rect x="130" y="23" width="112" height="14" fill="#1C1D24" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="1" />
+    <rect x="252" y="23" width="148" height="14" fill="#FF2A2A" fillOpacity="0.32" stroke="#FF2A2A" strokeWidth="1.2" />
 
-    <text x="12" y="63" fill="#FFFFFF" className="font-mono-tech text-[8px]">
+    <text x="12" y="57" fill="#FFFFFF" className="font-mono-tech text-[8px]">
       V1
     </text>
-    <rect x="34" y="50" width="142" height="19" fill="#14161D" stroke="#2B2D38" strokeWidth="1.2" />
-    <rect x="182" y="50" width="98" height="19" fill="#14161D" stroke="#2B2D38" strokeWidth="1.2" />
-    <rect x="286" y="50" width="114" height="19" fill="#14161D" stroke="#FF2A2A" strokeWidth="1.2" />
-    <path d="M40 66 Q95 65 122 54 T170 64" stroke="#FF2A2A" strokeWidth="1.4" />
+    <rect x="34" y="45" width="142" height="17" fill="#14161D" stroke="#2B2D38" strokeWidth="1.2" />
+    <rect x="182" y="45" width="98" height="17" fill="#14161D" stroke="#2B2D38" strokeWidth="1.2" />
+    <rect x="286" y="45" width="114" height="17" fill="#14161D" stroke="#FF2A2A" strokeWidth="1.2" />
 
-    <text x="12" y="94" fill="#00F0FF" className="font-mono-tech text-[8px]">
+    <text x="12" y="84" fill="#00F0FF" className="font-mono-tech text-[8px]">
       A1
     </text>
-    <rect x="34" y="79" width="366" height="22" fill="#08080A" stroke="#1C1D24" strokeWidth="1" />
+    <rect x="34" y="70" width="366" height="18" fill="#08080A" stroke="#1C1D24" strokeWidth="1" />
     <path
-      d="M40 90 H74 L80 82 L86 98 L92 86 L98 94 L104 90 H156 L162 81 L168 99 L174 84 L180 96 L186 90 H254 L260 81 L266 99 L272 90 H394"
+      d="M40 79 H74 L80 72 L86 86 L92 75 L98 83 L104 79 H156 L162 71 L168 87 L174 74 L180 85 L186 79 H254 L260 72 L266 86 L272 79 H394"
       stroke="#00F0FF"
       strokeOpacity="0.8"
       strokeWidth="1.3"
@@ -63,33 +63,50 @@ const PremiereTimelineSvg: React.FC = () => (
         dur="6s"
         repeatCount="indefinite"
       />
-      <line x1="60" y1="14" x2="60" y2="108" stroke="#FF2A2A" strokeWidth="1.8" />
-      <polygon points="54,14 66,14 60,22" fill="#FF2A2A" />
+      <line x1="60" y1="12" x2="60" y2="90" stroke="#FF2A2A" strokeWidth="1.8" />
+      <polygon points="54,12 66,12 60,20" fill="#FF2A2A" />
     </g>
   </svg>
 );
 
 const RpgMatrixSvg: React.FC = () => (
-  <svg viewBox="0 0 180 72" className="h-16 w-full" fill="none" aria-hidden="true">
-    {Array.from({ length: 6 }).map((_, col) =>
+  <svg viewBox="0 0 420 120" className="h-28 w-full" fill="none" aria-hidden="true">
+    <text x="14" y="20" fill="#FF2A2A" className="font-mono-tech text-[9px]">
+      XP_CORE // HABIT &amp; QUEST MATRIX
+    </text>
+    {Array.from({ length: 10 }).map((_, col) =>
       Array.from({ length: 3 }).map((__, row) => {
-        const active = (col + row) % 2 === 0 || (col === 4 && row === 1);
+        const active = (col + row) % 2 === 0 || (col >= 6 && row === 1);
         return (
           <rect
             key={`${col}-${row}`}
-            x={10 + col * 26}
-            y={8 + row * 20}
-            width="20"
-            height="14"
+            x={14 + col * 24}
+            y={32 + row * 22}
+            width="18"
+            height="15"
             fill={active ? '#FF2A2A' : '#14161D'}
-            fillOpacity={active ? 0.25 : 1}
+            fillOpacity={active ? 0.28 : 1}
             stroke={active ? '#FF2A2A' : '#2B2D38'}
             strokeWidth="1"
           />
         );
       })
     )}
-    <polyline points="20,15 46,35 72,15 98,35 124,15 150,35" stroke="#FFFFFF" strokeWidth="1.2" />
+    <polyline
+      points="23,40 47,62 71,40 95,62 119,40 143,62 167,40 191,62 215,40 239,62"
+      stroke="#FFFFFF"
+      strokeOpacity="0.85"
+      strokeWidth="1.3"
+    />
+    <rect x="268" y="32" width="138" height="59" fill="#08080A" stroke="#2B2D38" strokeWidth="1" />
+    <text x="278" y="49" fill="#8E92A4" className="font-mono-tech text-[8px]">
+      STR 81% // DEX 90%
+    </text>
+    <text x="278" y="65" fill="#00F0FF" className="font-mono-tech text-[8px]">
+      DAILY XP: +420
+    </text>
+    <rect x="278" y="74" width="116" height="6" fill="#1C1D24" />
+    <rect x="278" y="74" width="88" height="6" fill="#FF2A2A" />
   </svg>
 );
 
@@ -128,6 +145,98 @@ const AudioWaveformSvg: React.FC = () => (
 
 type CheckoutTab = 'telegram' | 'crypto' | 'instant';
 
+const SecondaryArsenalCard: React.FC<{
+  prod: ProductItem;
+  lang: 'en' | 'ru';
+  acquireLabel: string;
+  freeLabel: string;
+  onInspect: (prod: ProductItem) => void;
+  onHover: () => void;
+}> = ({ prod, lang, acquireLabel, freeLabel, onInspect, onHover }) => {
+  const isFree = prod.priceUsd === 0;
+  const tilt = useTiltGlare(4.5);
+
+  return (
+    <div
+      style={tilt.style}
+      onMouseMove={tilt.onMouseMove}
+      onMouseLeave={tilt.onMouseLeave}
+      className="flex-1"
+    >
+      <ChamferBox
+        cut={14}
+        borderColor="bg-[#2B2D38]"
+        hoverBorderColor="hover:bg-[#FF2A2A]"
+        lightSweep
+        onMouseEnter={onHover}
+        onClick={() => onInspect(prod)}
+        className="group relative h-full cursor-pointer"
+        innerClassName="relative flex flex-col justify-between p-5"
+      >
+        <div
+          className="pointer-events-none absolute inset-0 z-10"
+          style={tilt.glareStyle}
+        />
+        <div className="relative z-20">
+          <div className="mb-2.5 flex items-center justify-between">
+            <span className="border border-[#2B2D38] bg-[#08080A] px-2 py-0.5 font-tektur text-[10px] font-bold text-[#FF2A2A]">
+              {prod.badge}
+            </span>
+            <span className="font-tektur text-2xl font-bold text-white">
+              {lang === 'ru' ? prod.priceLabelRu : prod.priceLabel}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-12">
+            <div className="sm:col-span-7">
+              <h3 className="font-display text-xl font-bold text-white uppercase group-hover:text-[#FF2A2A]">
+                {lang === 'ru' ? prod.nameRu : prod.name}
+              </h3>
+              <p className="mt-1 text-xs text-[#8E92A4]">
+                {lang === 'ru' ? prod.descriptionRu : prod.descriptionEn}
+              </p>
+            </div>
+
+            <div className="border border-[#1C1D24] bg-[#08080A] p-2 sm:col-span-5">
+              {prod.id === 'premiere-premium-v1' ? (
+                <PremiereTimelineSvg />
+              ) : (
+                <AudioWaveformSvg />
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="relative z-20 mt-4 flex items-center justify-between gap-2 border-t border-[#1C1D24] pt-3">
+          <div className="flex flex-wrap gap-1.5">
+            {prod.highlights.slice(0, 2).map((chip) => (
+              <span
+                key={chip}
+                className="border border-[#1C1D24] bg-[#08080A] px-2 py-0.5 font-tektur text-[9px] text-[#8E92A4]"
+              >
+                {chip}
+              </span>
+            ))}
+          </div>
+
+          <ChamferButton
+            tone={isFree ? 'secondary' : 'primary'}
+            cut={7}
+            onClick={(e) => {
+              e.stopPropagation();
+              onInspect(prod);
+            }}
+            innerClassName="px-3.5 py-2 font-tektur text-[10px] font-bold tracking-[0.1em]"
+          >
+            <span>{isFree ? freeLabel : acquireLabel}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </ChamferButton>
+        </div>
+      </ChamferBox>
+    </div>
+  );
+};
+
 export const ArsenalStore: React.FC = () => {
   const { lang, t } = useLanguage();
   const { profile, completeQuest } = useOperativeProfile();
@@ -140,6 +249,7 @@ export const ArsenalStore: React.FC = () => {
   const [promoError, setPromoError] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
+  const flagshipTilt = useTiltGlare(4);
 
   useSectionReveal(sectionRef);
 
@@ -221,7 +331,7 @@ export const ArsenalStore: React.FC = () => {
     >
       <div className="pointer-events-none absolute inset-0 scanlines opacity-45" />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-[1380px] px-4 lg:px-8">
         {/* Centered Header with Symmetrical [ + ] Flank Markers */}
         <div className="mb-8 border-b border-[#1C1D24] pb-5 text-center">
           <div className="mb-2 flex items-center justify-center gap-4 font-mono-tech text-[11px] tracking-[0.18em] text-[#FF2A2A]">
@@ -239,18 +349,28 @@ export const ArsenalStore: React.FC = () => {
 
         {/* Dense Visual Loot Cards (7 + 5) */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Flagship LEGENDARY Loot Card */}
-          <div data-reveal className="lg:col-span-7">
+          {/* Flagship LEGENDARY Loot Card (NIXZZON RPG OS) */}
+          <div
+            data-reveal
+            className="lg:col-span-7"
+            style={flagshipTilt.style}
+            onMouseMove={flagshipTilt.onMouseMove}
+            onMouseLeave={flagshipTilt.onMouseLeave}
+          >
             <ChamferBox
               cut={20}
               borderColor="bg-[#FF2A2A]"
               lightSweep
               onMouseEnter={playHoverTick}
               onClick={() => openCheckout(flagship)}
-              className="frost-cap group anamorphic-legendary h-full cursor-pointer"
-              innerClassName="flex flex-col justify-between p-6"
+              className="frost-cap group anamorphic-legendary relative h-full cursor-pointer"
+              innerClassName="relative flex flex-col justify-between p-6"
             >
-              <div>
+              <div
+                className="pointer-events-none absolute inset-0 z-10"
+                style={flagshipTilt.glareStyle}
+              />
+              <div className="relative z-20">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <span className="bg-[#FF2A2A] px-2.5 py-0.5 font-tektur text-[10px] font-bold tracking-[0.12em] text-white">
                     {flagship.badge}
@@ -269,11 +389,11 @@ export const ArsenalStore: React.FC = () => {
                 </p>
 
                 <div className="crt-surface relative mt-4 border border-[#2B2D38] bg-[#08080A] p-3">
-                  <PremiereTimelineSvg />
+                  <RpgMatrixSvg />
                 </div>
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#1C1D24] pt-4">
+              <div className="relative z-20 mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#1C1D24] pt-4">
                 <div className="flex flex-wrap gap-2">
                   {flagship.highlights.map((chip) => (
                     <span
@@ -303,84 +423,23 @@ export const ArsenalStore: React.FC = () => {
 
           {/* 2 Compact Right Loot Cards */}
           <div data-reveal className="flex flex-col gap-5 lg:col-span-5">
-            {secondaryProducts.map((prod) => {
-              const isFree = prod.priceUsd === 0;
-              return (
-                <ChamferBox
-                  key={prod.id}
-                  cut={14}
-                  borderColor="bg-[#2B2D38]"
-                  hoverBorderColor="hover:bg-[#FF2A2A]"
-                  lightSweep
-                  onMouseEnter={playHoverTick}
-                  onClick={() => openCheckout(prod)}
-                  className="group flex-1 cursor-pointer"
-                  innerClassName="flex flex-col justify-between p-5"
-                >
-                  <div>
-                    <div className="mb-2.5 flex items-center justify-between">
-                      <span className="border border-[#2B2D38] bg-[#08080A] px-2 py-0.5 font-tektur text-[10px] font-bold text-[#FF2A2A]">
-                        {prod.badge}
-                      </span>
-                      <span className="font-tektur text-2xl font-bold text-white">
-                        {lang === 'ru' ? prod.priceLabelRu : prod.priceLabel}
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-12">
-                      <div className="sm:col-span-7">
-                        <h3 className="font-display text-xl font-bold text-white uppercase group-hover:text-[#FF2A2A]">
-                          {lang === 'ru' ? prod.nameRu : prod.name}
-                        </h3>
-                        <p className="mt-1 text-xs text-[#8E92A4]">
-                          {lang === 'ru' ? prod.descriptionRu : prod.descriptionEn}
-                        </p>
-                      </div>
-
-                      <div className="border border-[#1C1D24] bg-[#08080A] p-2 sm:col-span-5">
-                        {prod.id === 'rpg-planner' ? (
-                          <RpgMatrixSvg />
-                        ) : (
-                          <AudioWaveformSvg />
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#1C1D24] pt-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {prod.highlights.slice(0, 2).map((chip) => (
-                        <span
-                          key={chip}
-                          className="border border-[#1C1D24] bg-[#08080A] px-2 py-0.5 font-tektur text-[9px] text-[#8E92A4]"
-                        >
-                          {chip}
-                        </span>
-                      ))}
-                    </div>
-
-                    <ChamferButton
-                      tone={isFree ? 'secondary' : 'primary'}
-                      cut={7}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        openCheckout(prod);
-                      }}
-                      innerClassName="px-3.5 py-2 font-tektur text-[10px] font-bold tracking-[0.1em]"
-                    >
-                      <span>{isFree ? t.arsenal.freeBtn : t.arsenal.acquireBtn}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </ChamferButton>
-                  </div>
-                </ChamferBox>
-              );
-            })}
+            {secondaryProducts.map((prod) => (
+              <SecondaryArsenalCard
+                key={prod.id}
+                prod={prod}
+                lang={lang}
+                acquireLabel={t.arsenal.acquireBtn}
+                freeLabel={t.arsenal.freeBtn}
+                onInspect={openCheckout}
+                onHover={playHoverTick}
+              />
+            ))}
           </div>
         </div>
       </div>
 
       {/* Anamorphic Section Divider */}
-      <div className="anamorphic-divider mx-auto mt-10 max-w-[1440px]" />
+      <div className="anamorphic-divider mx-auto mt-10 max-w-[1380px]" />
 
       {/* UNIFIED TACTICAL CHECKOUT MODAL (-10% NIX-DROP-10) */}
       {selectedProduct && (

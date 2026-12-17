@@ -24,6 +24,7 @@ export type QuestId =
   | 'hero_recon'
   | 'class_calibration'
   | 'watch_transmission'
+  | 'watch_client_edit'
   | 'arsenal_inspect'
   | 'card_drop';
 
@@ -178,4 +179,70 @@ export interface SocialsPayload {
   };
   tier1: SocialNode[];
   tier2: SocialNode[];
+}
+
+export interface LiveChannelStats {
+  handle: string;
+  subscribers: number;
+  views: number;
+  videoCount: number;
+}
+
+export interface LiveTransmissionVideo {
+  id: string;
+  code: string;
+  type: 'MAIN_VIDEO' | 'EDIT_LAB' | 'STREAM_VOD';
+  channel: string;
+  title: string;
+  titleRu?: string;
+  duration: string;
+  durationSec: number;
+  views: number;
+  publishedAt?: string;
+  thumbnail: string;
+  youtubeUrl: string;
+}
+
+export interface ClientEditVideo {
+  id: string;
+  format: '16:9' | '9:16';
+  title: string;
+  duration: string;
+  durationSec: number;
+  views: number;
+  thumbnail: string;
+  youtubeUrl: string;
+}
+
+export interface LiveMetricsData {
+  updatedAt: string;
+  youtube: {
+    main: LiveChannelStats;
+    edit: LiveChannelStats;
+    transmissions: {
+      mainVideo: LiveTransmissionVideo;
+      editLab: LiveTransmissionVideo;
+      streamVod: LiveTransmissionVideo;
+    };
+    clientEdits: Record<string, ClientEditVideo>;
+  };
+  discord: {
+    inviteCode: string;
+    members: number;
+    online: number;
+  };
+  twitch: {
+    login: string;
+    isLive: boolean;
+    viewerCount: number;
+    title: string;
+    followers: number;
+    vodHours30d: number;
+    vodHoursLabel: string;
+    usedFallbackHours: boolean;
+  };
+  telegram: {
+    channel: string;
+    members: number;
+  };
 }

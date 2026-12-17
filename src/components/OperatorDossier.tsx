@@ -1,16 +1,18 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   ArrowUpRight,
-  CheckCircle2,
   Cpu,
   Radio,
   Shield,
   Users,
+  Wrench,
 } from 'lucide-react';
 import telemetryData from '../data/telemetry.json';
 import { useLanguage } from '../context/LanguageContext';
 import { useTacticalAudio } from '../hooks/useTacticalAudio';
 import { useSectionReveal } from '../hooks/useSectionReveal';
+import { useLiveMetrics } from '../hooks/useLiveMetrics';
+import { getChallengeStatus } from '../utils/challengeTracker';
 import { TelemetryData } from '../types';
 import { ChamferBox, ChamferButton } from './ChamferBox';
 import { ScrambleText } from './ScrambleText';
@@ -26,10 +28,10 @@ const InteractiveRadarChart: React.FC<{
   const cy = 80;
   const maxR = 54;
 
-  const str = (values.find((v) => v.code === 'STR')?.value ?? 90) / 100;
-  const dex = (values.find((v) => v.code === 'DEX')?.value ?? 95) / 100;
-  const int = (values.find((v) => v.code === 'INT')?.value ?? 95) / 100;
-  const per = (values.find((v) => v.code === 'PER')?.value ?? 92) / 100;
+  const str = (values.find((v) => v.code === 'STR')?.value ?? 81) / 100;
+  const dex = (values.find((v) => v.code === 'DEX')?.value ?? 90) / 100;
+  const int = (values.find((v) => v.code === 'INT')?.value ?? 92) / 100;
+  const per = (values.find((v) => v.code === 'PER')?.value ?? 82) / 100;
 
   const vertices = [
     { code: 'STR', x: cx, y: cy - maxR * str, lx: cx, ly: 13 },
@@ -132,30 +134,43 @@ const RadialGaugeSvg: React.FC<{ pct: number }> = ({ pct }) => {
 };
 
 const TIMELINE_PHOTOS: Record<string, string> = {
-  '2012': '/assets/2012.png',
-  '2013': '/assets/2013.png',
-  '2014': '/assets/2014.png',
-  '2020': '/assets/2020.png',
-  '2026': '/assets/operator-avatar.jpg',
+  '2012': '/assets/2012.webp',
+  '2013': '/assets/2013.webp',
+  '2014': '/assets/2014.webp',
+  '2020': '/assets/2020.webp',
+  '2026': '/assets/operator-avatar.webp',
 };
 
 export const OperatorDossier: React.FC = () => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const { playHoverTick, playClickLatch, playMetricBass } = useTacticalAudio();
   const [activeStatCode, setActiveStatCode] = useState<string>('STR');
-  const [activeYearIdx, setActiveYearIdx] = useState<number>(
-    t.dossier.timeline.length - 1
-  );
+  const [activeYearIdx, setActiveYearIdx] = useState<number>(0);
   const sectionRef = useRef<HTMLElement | null>(null);
+  const liveMetrics = useLiveMetrics();
 
   useSectionReveal(sectionRef);
+
+  const challenge = useMemo(
+    () => getChallengeStatus(liveMetrics.youtube.main.subscribers),
+    [liveMetrics.youtube.main.subscribers]
+  );
 
   const selectedStat =
     t.dossier.stats.find((s) => s.code === activeStatCode) ?? t.dossier.stats[0];
   const activeMilestone =
     t.dossier.timeline[activeYearIdx] ?? t.dossier.timeline[0];
   const activePhotoSrc =
-    TIMELINE_PHOTOS[activeMilestone.year] ?? '/assets/operator-avatar.jpg';
+    TIMELINE_PHOTOS[activeMilestone.year] ?? '/assets/operator-avatar.webp';
+
+  const challengeTitle = challenge.isMediaMilestone
+    ? lang === 'ru'
+      ? `МЕДИА-РУБЕЖ [${challenge.ytSubsCurrent}/${challenge.ytSubsTarget}]`
+      : `MEDIA MILESTONE [${challenge.ytSubsCurrent}/${challenge.ytSubsTarget}]`
+    : lang === 'ru'
+      ? `CHALLENGE 34 [ДЕНЬ ${challenge.day}/${challenge.total}]`
+      : `CHALLENGE 34 [DAY ${challenge.day}/${challenge.total}]`;
+  const challengePct = challenge.isMediaMilestone ? challenge.milestonePct : challenge.pct;
 
   return (
     <section
@@ -166,7 +181,7 @@ export const OperatorDossier: React.FC = () => {
     >
       <div className="pointer-events-none absolute inset-0 tactical-grid opacity-25" />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-[1380px] px-4 lg:px-8">
         {/* Left-aligned Header */}
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#1C1D24] pb-4">
           <div>
@@ -223,6 +238,8 @@ export const OperatorDossier: React.FC = () => {
                 <img
                   src={activePhotoSrc}
                   alt={`NIXZZON ${activeMilestone.year}`}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-top contrast-110 transition-transform duration-300 group-hover:scale-[1.03]"
                 />
                 <div className="pointer-events-none absolute inset-0 tactical-grid-dense opacity-20" />
@@ -400,7 +417,10 @@ export const OperatorDossier: React.FC = () => {
 
                 <div className="mt-2.5 flex items-center gap-2 border border-[#1C1D24] bg-[#08080A] px-3 py-2 font-mono-tech text-[10px] tracking-[0.08em] text-[#8E92A4]">
                   <Users className="h-3.5 w-3.5 shrink-0 text-[#FF2A2A]" />
-                  <span>{t.dossier.broBazaStatus}</span>
+                  <span>
+                    {liveMetrics.discord.members}{' '}
+                    {lang === 'ru' ? 'ОПЕРАТИВНИКОВ // 321Ч ГОЛОСА' : 'OPERATIVES // 321H VOICE'}
+                  </span>
                 </div>
               </div>
 
@@ -433,47 +453,47 @@ export const OperatorDossier: React.FC = () => {
               </div>
 
               <div className="space-y-2.5">
-                {/* 1. Challenge 34: Radial Ring Card */}
+                {/* 1. Challenge 34: Dynamic Europe/Moscow Tracker */}
                 <div className="flex items-center justify-between gap-3 border border-[#FF2A2A]/50 bg-[#08080A] p-3">
                   <div>
                     <div className="font-tektur text-xs font-bold text-white">
-                      {t.dossier.roadmap[0].title}
+                      {challengeTitle}
                     </div>
                     <div className="mt-1 inline-flex items-center gap-1.5 font-mono-tech text-[9px] font-bold text-[#FF2A2A]">
                       <span className="h-1.5 w-1.5 animate-pulse bg-[#FF2A2A]" />
                       {t.dossier.roadmap[0].status}
                     </div>
                   </div>
-                  <RadialGaugeSvg pct={t.dossier.roadmap[0].progress} />
+                  <RadialGaugeSvg pct={challengePct} />
                 </div>
 
-                {/* 2. Premiere Project V1.0: Deployed Shield Card */}
-                <div className="flex items-center justify-between gap-3 border border-emerald-500/35 bg-[#08080A] p-3">
+                {/* 2. NIXZZON RPG OS V1.0: Beta 75% Module */}
+                <div className="flex items-center justify-between gap-3 border border-[#00F0FF]/40 bg-[#08080A] p-3">
                   <div>
                     <div className="font-tektur text-xs font-bold text-white">
                       {t.dossier.roadmap[1].title}
                     </div>
-                    <div className="mt-1 font-mono-tech text-[9px] font-bold text-emerald-400">
+                    <div className="mt-1 font-mono-tech text-[9px] font-bold text-[#00F0FF]">
                       {t.dossier.roadmap[1].status}
                     </div>
                   </div>
-                  <div className="flex h-10 w-10 items-center justify-center border border-emerald-500/40 bg-emerald-500/10 text-emerald-400">
-                    <CheckCircle2 className="h-5 w-5" />
+                  <div className="flex h-10 w-10 items-center justify-center border border-[#00F0FF]/40 bg-[#00F0FF]/10 text-[#00F0FF]">
+                    <Cpu className="h-5 w-5 animate-pulse" />
                   </div>
                 </div>
 
-                {/* 3. RPG Life Planner V1.0: Dev Pulse Module */}
+                {/* 3. Premiere Project V1.0: In Dev */}
                 <div className="flex items-center justify-between gap-3 border border-[#1C1D24] bg-[#08080A] p-3">
                   <div>
                     <div className="font-tektur text-xs font-bold text-white">
                       {t.dossier.roadmap[2].title}
                     </div>
-                    <div className="mt-1 font-mono-tech text-[9px] text-[#8E92A4]">
-                      {t.dossier.roadmap[2].status} // {t.dossier.roadmap[2].progress}%
+                    <div className="mt-1 font-mono-tech text-[9px] font-bold text-amber-400">
+                      {t.dossier.roadmap[2].status}
                     </div>
                   </div>
-                  <div className="flex h-10 w-10 items-center justify-center border border-[#2B2D38] bg-[#0D0E12] text-[#00F0FF]">
-                    <Cpu className="h-5 w-5 animate-pulse" />
+                  <div className="flex h-10 w-10 items-center justify-center border border-amber-400/35 bg-amber-400/10 text-amber-400">
+                    <Wrench className="h-4 w-4" />
                   </div>
                 </div>
               </div>
@@ -483,7 +503,7 @@ export const OperatorDossier: React.FC = () => {
       </div>
 
       {/* Anamorphic Section Divider */}
-      <div className="anamorphic-divider mx-auto mt-10 max-w-[1440px]" />
+      <div className="anamorphic-divider mx-auto mt-10 max-w-[1380px]" />
     </section>
   );
 };
