@@ -168,11 +168,11 @@ const LongCinemaCard: React.FC<{
         />
 
         {/* Cinema Header Strip */}
-        <div className="relative z-10 flex items-center justify-between border-b border-[#26282E] bg-[#060708]/92 px-3.5 py-2 font-mono-tech text-[10px] tracking-[0.14em]">
+        <div className="relative z-10 flex items-center justify-between border-b border-[#26282E] bg-[#060708]/92 px-3.5 py-2 font-mono-tech text-[11px] tracking-[0.14em]">
           <div className="flex items-center gap-2">
             <Film className="h-3.5 w-3.5 text-[#FF2A2A]" />
             <span className="font-bold text-[#F5F5F7]">CUT_0{index + 1}</span>
-            <span className="text-[#7C808A]">// {badgeLabel}</span>
+            <span className="text-[#9499A4]">// {badgeLabel}</span>
           </div>
           <span className="font-tektur font-bold text-[#F5F5F7]">{video.duration}</span>
         </div>
@@ -193,7 +193,7 @@ const LongCinemaCard: React.FC<{
           </div>
 
           {watched && (
-            <div className="pointer-events-none absolute bottom-2.5 left-3 z-20 flex items-center gap-1 border border-[#F5F5F7]/50 bg-[#060708]/92 px-2 py-0.5 font-mono-tech text-[9px] text-[#F5F5F7]">
+            <div className="pointer-events-none absolute bottom-2.5 left-3 z-20 flex items-center gap-1 border border-[#F5F5F7]/50 bg-[#060708]/92 px-2 py-0.5 font-mono-tech text-[11px] text-[#F5F5F7]">
               <CheckCircle2 className="h-3 w-3 text-[#FF2A2A]" />
               <span>{watchedBadge}</span>
             </div>
@@ -206,14 +206,14 @@ const LongCinemaCard: React.FC<{
             <h3 className="truncate font-tektur text-base font-bold tracking-[0.02em] text-[#F5F5F7] uppercase transition-colors group-hover:text-[#FF2A2A] sm:text-lg">
               {video.title}
             </h3>
-            <div className="mt-0.5 flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.12em] text-[#7C808A]">
+            <div className="mt-0.5 flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.12em] text-[#9499A4]">
               <Eye className="h-3 w-3 text-[#F5F5F7]" />
               <span>
                 {formatCompactCount(video.views)} {viewsLabel}
               </span>
             </div>
           </div>
-          <span className="shrink-0 border border-[#26282E] bg-[#111215] px-2.5 py-1 font-tektur text-[10px] font-bold tracking-[0.1em] text-[#F5F5F7] transition-colors group-hover:border-[#FF2A2A] group-hover:bg-[#FF2A2A]">
+          <span className="shrink-0 border border-[#26282E] bg-[#111215] px-2.5 py-1 font-tektur text-[11px] font-bold tracking-[0.1em] text-[#F5F5F7] transition-colors group-hover:border-[#FF2A2A] group-hover:bg-[#FF2A2A]">
             {watchCta}
           </span>
         </div>
@@ -265,12 +265,12 @@ const VerticalScannerCard: React.FC<{
         />
 
         {/* Top Bezel */}
-        <div className="relative z-10 flex items-center justify-between border-b border-[#26282E] bg-[#060708]/92 px-3 py-2 font-mono-tech text-[9px] tracking-[0.14em]">
+        <div className="relative z-10 flex items-center justify-between border-b border-[#26282E] bg-[#060708]/92 px-3 py-2 font-mono-tech text-[11px] tracking-[0.14em]">
           <div className="flex items-center gap-1.5">
             <Smartphone className="h-3 w-3 text-[#FF2A2A]" />
             <span className="font-bold text-[#F5F5F7]">VERT_0{index + 1}</span>
           </div>
-          <span className="text-[#7C808A]">{badgeLabel}</span>
+          <span className="text-[#9499A4]">{badgeLabel}</span>
         </div>
 
         {/* 9:16 Viewport + Timeline Scrub */}
@@ -289,7 +289,7 @@ const VerticalScannerCard: React.FC<{
           </div>
 
           {watched && (
-            <div className="pointer-events-none absolute bottom-2.5 left-2.5 z-20 flex items-center gap-1 border border-[#F5F5F7]/50 bg-[#060708]/92 px-1.5 py-0.5 font-mono-tech text-[8px] text-[#F5F5F7]">
+            <div className="pointer-events-none absolute bottom-2.5 left-2.5 z-20 flex items-center gap-1 border border-[#F5F5F7]/50 bg-[#060708]/92 px-1.5 py-0.5 font-mono-tech text-[11px] text-[#F5F5F7]">
               <CheckCircle2 className="h-2.5 w-2.5 text-[#FF2A2A]" />
               <span>{watchedBadge}</span>
             </div>
@@ -301,7 +301,7 @@ const VerticalScannerCard: React.FC<{
           <h3 className="line-clamp-2 font-tektur text-sm leading-tight font-bold text-[#F5F5F7] uppercase transition-colors group-hover:text-[#FF2A2A] sm:text-base">
             {video.title}
           </h3>
-          <div className="mt-1.5 flex items-center justify-between font-mono-tech text-[9px] tracking-[0.12em] text-[#7C808A]">
+          <div className="mt-1.5 flex items-center justify-between font-mono-tech text-[11px] tracking-[0.12em] text-[#9499A4]">
             <span className="flex items-center gap-1">
               <Eye className="h-3 w-3 text-[#F5F5F7]" />
               {formatCompactCount(video.views)} {viewsLabel}
@@ -518,11 +518,11 @@ export const MediaHub: React.FC = () => {
                           : 'w-full shrink-0 border-b border-[#26282E] sm:w-56 sm:border-r sm:border-b-0 lg:w-52'
                       }`}
                     >
-                      <div className="flex items-center justify-between border-b border-[#26282E] bg-[#060708] px-3 py-1.5 font-mono-tech text-[10px] tracking-[0.14em]">
+                      <div className="flex items-center justify-between border-b border-[#26282E] bg-[#060708] px-3 py-1.5 font-mono-tech text-[11px] tracking-[0.14em]">
                         <div className="flex items-center gap-1.5">
                           <span className="inline-block h-2 w-2 animate-pulse bg-[#FF2A2A]" />
                           <span className="font-bold text-[#FF2A2A]">REC</span>
-                          <span className="text-[#7C808A]">// {proj.code}</span>
+                          <span className="text-[#9499A4]">// {proj.code}</span>
                         </div>
                         <span className="text-[#F5F5F7] tabular-nums">
                           {proj.duration}
@@ -551,7 +551,7 @@ export const MediaHub: React.FC = () => {
                         </div>
 
                         {watched && (
-                          <div className="pointer-events-none absolute bottom-2 left-2 z-20 flex items-center gap-1 border border-[#F5F5F7]/50 bg-[#060708]/92 px-1.5 py-0.5 font-mono-tech text-[9px] text-[#F5F5F7]">
+                          <div className="pointer-events-none absolute bottom-2 left-2 z-20 flex items-center gap-1 border border-[#F5F5F7]/50 bg-[#060708]/92 px-1.5 py-0.5 font-mono-tech text-[11px] text-[#F5F5F7]">
                             <CheckCircle2 className="h-3 w-3 text-[#FF2A2A]" />
                             <span>{t.mediaHub.watchedBadge}</span>
                           </div>
@@ -562,8 +562,8 @@ export const MediaHub: React.FC = () => {
                     {/* Clean Metadata Body */}
                     <div className="flex flex-1 flex-col justify-between p-4">
                       <div>
-                        <div className="mb-1.5 flex items-center justify-between gap-2 font-mono-tech text-[10px] tracking-[0.14em]">
-                          <span className="text-[#7C808A]">{proj.channel}</span>
+                        <div className="mb-1.5 flex items-center justify-between gap-2 font-mono-tech text-[11px] tracking-[0.14em]">
+                          <span className="text-[#9499A4]">{proj.channel}</span>
                           <span className="flex items-center gap-1 text-[#F5F5F7]">
                             <Eye className="h-3 w-3 text-[#FF2A2A]" />
                             {formatCompactCount(proj.views)}
@@ -584,15 +584,15 @@ export const MediaHub: React.FC = () => {
                           {proj.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="border border-[#26282E] bg-[#060708] px-2 py-0.5 font-mono-tech text-[9px] tracking-[0.12em] text-[#7C808A]"
+                              className="border border-[#26282E] bg-[#060708] px-2 py-0.5 font-mono-tech text-[11px] tracking-[0.12em] text-[#9499A4]"
                             >
                               {tag}
                             </span>
                           ))}
                         </div>
 
-                        <div className="flex items-center justify-between border-t border-[#26282E] pt-2.5 font-mono-tech text-[10px] tracking-[0.12em]">
-                          <span className="text-[#7C808A]">{proj.codec}</span>
+                        <div className="flex items-center justify-between border-t border-[#26282E] pt-2.5 font-mono-tech text-[11px] tracking-[0.12em]">
+                          <span className="text-[#9499A4]">{proj.codec}</span>
                           <span className="flex items-center gap-1.5 font-bold text-[#F5F5F7] group-hover:text-[#FF2A2A]">
                             <Play className="h-3 w-3 fill-current" />
                             <span>{t.mediaHub.watchCta}</span>
@@ -689,7 +689,7 @@ export const MediaHub: React.FC = () => {
                   setActiveModal(null);
                 }}
                 onMouseEnter={playHoverTick}
-                innerClassName="px-3 py-1 font-mono-tech text-[10px] tracking-[0.12em]"
+                innerClassName="px-3 py-1 font-mono-tech text-[11px] tracking-[0.12em]"
               >
                 <X className="h-3.5 w-3.5" />
                 <span>{t.mediaHub.modalClose}</span>
@@ -714,12 +714,12 @@ export const MediaHub: React.FC = () => {
 
             <div className="border-t border-[#26282E] bg-[#060708] px-4 py-3.5">
               {activeModal.summary && (
-                <p className="mb-3 text-xs leading-relaxed text-[#7C808A]">
+                <p className="mb-3 text-xs leading-relaxed text-[#9499A4]">
                   {activeModal.summary}
                 </p>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[10px] tracking-[0.12em]">
+              <div className="flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[11px] tracking-[0.12em]">
                 <div className="flex items-center gap-2 text-[#F5F5F7]">
                   <CheckCircle2 className="h-3.5 w-3.5 text-[#FF2A2A]" />
                   <span>{activeModal.telemetryText}</span>

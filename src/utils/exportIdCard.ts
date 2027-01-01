@@ -244,7 +244,7 @@ export async function exportOperativeIdCardPng(
   );
 
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#7C808A';
+  ctx.fillStyle = '#9499A4';
   ctx.font = '600 16px "JetBrains Mono", monospace';
   ctx.fillText(`LVL ${profile.level}  //  ${profile.xp} XP`, WIDTH - 86, 98);
   ctx.textAlign = 'left';
@@ -302,7 +302,7 @@ export async function exportOperativeIdCardPng(
   // 7. Right Main Identity Block
   const infoX = 348;
 
-  ctx.fillStyle = '#7C808A';
+  ctx.fillStyle = '#9499A4';
   ctx.font = '600 15px "JetBrains Mono", monospace';
   ctx.fillText(lang === 'ru' ? 'ПОЗЫВНОЙ ОПЕРАТИВНИКА' : 'OPERATIVE CALLSIGN', infoX, 182);
 
@@ -315,7 +315,7 @@ export async function exportOperativeIdCardPng(
   ctx.fillText(`// ${buildLabel.toUpperCase()}`, infoX, 298);
 
   // 8. 3-Step Contract Progress Blocks
-  ctx.fillStyle = '#7C808A';
+  ctx.fillStyle = '#9499A4';
   ctx.font = '600 14px "JetBrains Mono", monospace';
   ctx.fillText(
     `${lang === 'ru' ? 'ОПЕРАТИВНЫЙ КОНТРАКТ' : 'OPERATIONAL CONTRACT'}  [${contractCompleted}/3]`,
@@ -344,7 +344,7 @@ export async function exportOperativeIdCardPng(
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  ctx.fillStyle = '#7C808A';
+  ctx.fillStyle = '#9499A4';
   ctx.font = '600 13px "JetBrains Mono", monospace';
   ctx.fillText(
     lang === 'ru' ? 'ВЫБИТЫЙ АРТЕФАКТ И КОД РОЛИ / ПРОМО' : 'UNLOCKED ARTIFACT & DISCORD / PROMO CODE',
@@ -374,7 +374,7 @@ export async function exportOperativeIdCardPng(
   ctx.fillText('NIXZZON.CHANNEL // BRO BAZA', logoImg ? 132 : 86, HEIGHT - 79);
 
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#7C808A';
+  ctx.fillStyle = '#9499A4';
   ctx.font = '500 14px "JetBrains Mono", monospace';
   const dateStr = new Date().toISOString().slice(0, 10);
   ctx.fillText(`VERIFIED LOCAL ID  ·  ${dateStr}`, WIDTH - 86, HEIGHT - 79);

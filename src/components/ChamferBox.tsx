@@ -126,7 +126,7 @@ export const ChamferButton: React.FC<ChamferButtonProps> = ({
     tone === 'primary' || active
       ? 'bg-[#FF2A2A] text-[#F5F5F7] hover:bg-[#D91E1E]'
       : tone === 'ghost'
-        ? 'bg-[#060708] text-[#7C808A] hover:bg-[#111215] hover:text-[#F5F5F7]'
+        ? 'bg-[#060708] text-[#9499A4] hover:bg-[#111215] hover:text-[#F5F5F7]'
         : 'bg-[#111215] text-[#F5F5F7] hover:bg-[#17191E]';
 
   const innerContent = (

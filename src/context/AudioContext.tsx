@@ -12,7 +12,7 @@ const VOLUME_STORAGE_KEY = 'nixzzon_sfx_volume';
 const AMBIENT_TARGET_VOLUME = 0.22;
 const FADE_DURATION_MS = 600;
 const MASTER_SFX_CAP = 0.35;
-const HOVER_THROTTLE_MS = 55;
+const HOVER_THROTTLE_MS = 150;
 
 type SfxKey = 'hover' | 'click' | 'switch' | 'radar' | 'checkpoint' | 'victory';
 
@@ -48,6 +48,7 @@ interface TacticalAudioContextValue {
   toggleAmbient: () => void;
   setVideoAudioActive: (active: boolean) => void;
   playHoverTick: () => void;
+  playSoftHover: (options?: { gain?: number; throttleMs?: number }) => void;
   playClickLatch: () => void;
   playSwitch: () => void;
   playMetricBass: () => void;
@@ -343,7 +344,12 @@ export const TacticalAudioProvider: React.FC<{ children: React.ReactNode }> = ({
 
   // Play decoded AudioBuffer with fallback
   const playSample = useCallback(
-    (key: SfxKey, rate = 1, fallback?: () => void): boolean => {
+    (
+      key: SfxKey,
+      rate = 1,
+      fallback?: () => void,
+      gainOverride?: number
+    ): boolean => {
       if (muted || sfxVolume <= 0) return false;
       const ctx = getContext();
       const master = masterGainRef.current;
@@ -361,6 +367,8 @@ export const TacticalAudioProvider: React.FC<{ children: React.ReactNode }> = ({
 
       try {
         const cfg = SFX_CONFIG[key];
+        const effectiveGain =
+          typeof gainOverride === 'number' ? gainOverride : cfg.gain;
         const source = ctx.createBufferSource();
         const gain = ctx.createGain();
         source.buffer = buffer;
@@ -372,9 +380,9 @@ export const TacticalAudioProvider: React.FC<{ children: React.ReactNode }> = ({
           : buffer.duration / Math.max(0.25, rate);
         const fadeOut = Math.min(cfg.fadeOutSec ?? 0.08, effectiveDur * 0.45);
 
-        gain.gain.setValueAtTime(cfg.gain, now);
+        gain.gain.setValueAtTime(effectiveGain, now);
         if (cfg.maxDurSec && effectiveDur >= cfg.maxDurSec) {
-          gain.gain.setValueAtTime(cfg.gain, Math.max(now, now + effectiveDur - fadeOut));
+          gain.gain.setValueAtTime(effectiveGain, Math.max(now, now + effectiveDur - fadeOut));
           gain.gain.exponentialRampToValueAtTime(0.0001, now + effectiveDur);
         }
 
@@ -393,15 +401,31 @@ export const TacticalAudioProvider: React.FC<{ children: React.ReactNode }> = ({
     [muted, sfxVolume, getContext, preloadSamples]
   );
 
+  const playSoftHover = useCallback(
+    (options?: { gain?: number; throttleMs?: number }) => {
+      const now = performance.now();
+      const throttleMs = options?.throttleMs ?? HOVER_THROTTLE_MS;
+      if (now - lastHoverRef.current < throttleMs) return;
+      lastHoverRef.current = now;
+      const rate = 0.94 + Math.random() * 0.12;
+      const gainOverride = options?.gain;
+      const fallbackVol =
+        typeof gainOverride === 'number' ? Math.max(0.04, gainOverride * 0.45) : 0.16;
+      playSample(
+        'hover',
+        rate,
+        () => {
+          playSynthTone(240, 160, 0.03, 'triangle', fallbackVol, 480);
+        },
+        gainOverride
+      );
+    },
+    [playSample, playSynthTone]
+  );
+
   const playHoverTick = useCallback(() => {
-    const now = performance.now();
-    if (now - lastHoverRef.current < HOVER_THROTTLE_MS) return;
-    lastHoverRef.current = now;
-    const rate = 0.94 + Math.random() * 0.12;
-    playSample('hover', rate, () => {
-      playSynthTone(240, 160, 0.03, 'triangle', 0.18, 480);
-    });
-  }, [playSample, playSynthTone]);
+    playSoftHover();
+  }, [playSoftHover]);
 
   const playClickLatch = useCallback(() => {
     playSample('click', 1, () => {
@@ -487,6 +511,7 @@ export const TacticalAudioProvider: React.FC<{ children: React.ReactNode }> = ({
         toggleAmbient,
         setVideoAudioActive,
         playHoverTick,
+        playSoftHover,
         playClickLatch,
         playSwitch,
         playMetricBass,

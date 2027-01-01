@@ -204,7 +204,7 @@ const TacticalShell: React.FC = () => {
 
       {/* Clean Minimal Tactical Footer */}
       <footer className="relative z-10 border-t border-[#26282E] bg-[#060708]/95 py-6">
-        <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-3 px-4 font-mono-tech text-[10px] tracking-[0.14em] text-[#7C808A] lg:px-8 xl:pl-14">
+        <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-3 px-4 font-mono-tech text-[11px] tracking-[0.14em] text-[#9499A4] lg:px-8 xl:pl-14">
           <span>{t.footer.tagline}</span>
           <span>{t.footer.rights}</span>
         </div>

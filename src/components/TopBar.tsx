@@ -155,7 +155,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               type="button"
               onClick={() => handleNavClick(item.id)}
               onMouseEnter={playHoverTick}
-              className="cursor-pointer border border-transparent px-3 py-1.5 font-tektur text-[11px] font-semibold tracking-[0.1em] whitespace-nowrap text-[#7C808A] transition-tactical hover:border-[#26282E] hover:bg-[#111215] hover:text-[#F5F5F7]"
+              className="cursor-pointer border border-transparent px-3 py-1.5 font-tektur text-[11px] font-semibold tracking-[0.1em] whitespace-nowrap text-[#9499A4] transition-tactical hover:border-[#26282E] hover:bg-[#111215] hover:text-[#F5F5F7]"
             >
               {item.label}
             </button>
@@ -186,11 +186,11 @@ export const TopBar: React.FC<TopBarProps> = ({
                 callsign={profile.callsign}
                 className="h-5 w-5 shrink-0 border border-[#26282E]"
               />
-              <div className="flex items-center gap-1.5 font-tektur text-[10px] tracking-[0.08em]">
+              <div className="flex items-center gap-1.5 font-tektur text-[11px] tracking-[0.08em]">
                 <span className="hidden font-bold text-[#F5F5F7] sm:inline">
                   {profile.callsign}
                 </span>
-                <span className="text-[#7C808A] hidden sm:inline">//</span>
+                <span className="text-[#9499A4] hidden sm:inline">//</span>
                 <span className="font-bold text-[#F5F5F7]">
                   {t.topbar.lvl} {profile.level}
                 </span>
@@ -233,13 +233,13 @@ export const TopBar: React.FC<TopBarProps> = ({
             onClick={handleToggleLang}
             onMouseEnter={playHoverTick}
             ariaLabel="Toggle Language"
-            innerClassName="px-2 py-1.5 font-tektur text-[10px] tracking-[0.06em]"
+            innerClassName="px-2 py-1.5 font-tektur text-[11px] tracking-[0.06em]"
           >
-            <span className={lang === 'en' ? 'font-bold text-[#FF2A2A]' : 'text-[#7C808A]'}>
+            <span className={lang === 'en' ? 'font-bold text-[#FF2A2A]' : 'text-[#9499A4]'}>
               EN
             </span>
             <span className="mx-0.5 text-[#26282E]">|</span>
-            <span className={lang === 'ru' ? 'font-bold text-[#FF2A2A]' : 'text-[#7C808A]'}>
+            <span className={lang === 'ru' ? 'font-bold text-[#FF2A2A]' : 'text-[#9499A4]'}>
               RU
             </span>
           </ChamferButton>
@@ -256,14 +256,14 @@ export const TopBar: React.FC<TopBarProps> = ({
               }}
               onMouseEnter={playHoverTick}
               ariaLabel="Open System Audio & FX Mixer"
-              innerClassName="px-2 py-1.5 font-tektur text-[10px] font-bold tracking-[0.08em] sm:px-2.5"
+              innerClassName="px-2 py-1.5 font-tektur text-[11px] font-bold tracking-[0.08em] sm:px-2.5"
             >
               <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" />
               <span className="hidden sm:inline">{t.topbar.sysBtn}</span>
               {(ambientEnabled || muted) && (
                 <span
                   className={`h-1.5 w-1.5 shrink-0 ${
-                    muted ? 'bg-[#7C808A]' : 'bg-[#FF2A2A]'
+                    muted ? 'bg-[#9499A4]' : 'bg-[#FF2A2A]'
                   }`}
                 />
               )}
@@ -278,7 +278,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                   className="shadow-[0_20px_50px_-10px_rgba(0,0,0,0.95)]"
                   innerClassName="p-3.5 space-y-3"
                 >
-                  <div className="flex items-center justify-between border-b border-[#26282E] pb-2 font-mono-tech text-[10px] tracking-[0.14em] text-[#7C808A]">
+                  <div className="flex items-center justify-between border-b border-[#26282E] pb-2 font-mono-tech text-[11px] tracking-[0.14em] text-[#9499A4]">
                     <span>{t.topbar.sysTitle}</span>
                     <span className="text-[#FF2A2A]">
                       {muted ? 'MUTED' : 'LIVE'}
@@ -293,14 +293,14 @@ export const TopBar: React.FC<TopBarProps> = ({
                     className={`flex w-full cursor-pointer items-center justify-between border px-3 py-2 font-tektur text-[11px] font-bold tracking-[0.08em] transition-tactical ${
                       ambientEnabled
                         ? 'border-[#FF2A2A] bg-[#FF2A2A]/15 text-[#F5F5F7]'
-                        : 'border-[#26282E] bg-[#060708] text-[#7C808A] hover:text-[#F5F5F7]'
+                        : 'border-[#26282E] bg-[#060708] text-[#9499A4] hover:text-[#F5F5F7]'
                     }`}
                   >
                     <span className="flex items-center gap-2">
                       <Radio className={`h-3.5 w-3.5 ${ambientEnabled ? 'text-[#FF2A2A]' : ''}`} />
                       {t.topbar.ambLabel}
                     </span>
-                    <span className={ambientEnabled ? 'text-[#FF2A2A]' : 'text-[#7C808A]'}>
+                    <span className={ambientEnabled ? 'text-[#FF2A2A]' : 'text-[#9499A4]'}>
                       {ambientEnabled ? 'ON' : 'OFF'}
                     </span>
                   </button>
@@ -314,13 +314,13 @@ export const TopBar: React.FC<TopBarProps> = ({
                         className="flex cursor-pointer items-center gap-2 font-tektur text-[11px] font-bold tracking-[0.08em] text-[#F5F5F7] hover:text-[#FF2A2A]"
                       >
                         {muted ? (
-                          <VolumeX className="h-3.5 w-3.5 text-[#7C808A]" />
+                          <VolumeX className="h-3.5 w-3.5 text-[#9499A4]" />
                         ) : (
                           <Volume2 className="h-3.5 w-3.5 text-[#FF2A2A]" />
                         )}
                         <span>{t.topbar.sfxLabel}</span>
                       </button>
-                      <span className="font-mono-tech text-[10px] text-[#7C808A] tabular-nums">
+                      <span className="font-mono-tech text-[11px] text-[#9499A4] tabular-nums">
                         {muted ? 'MUTE' : `${sfxVolume}%`}
                       </span>
                     </div>
@@ -346,7 +346,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                     className={`flex w-full cursor-pointer items-center justify-between border px-3 py-2 font-tektur text-[11px] font-bold tracking-[0.08em] transition-tactical ${
                       winterEnabled
                         ? 'border-[#F5F5F7]/50 bg-[#17191E] text-[#F5F5F7]'
-                        : 'border-[#26282E] bg-[#060708] text-[#7C808A] hover:text-[#F5F5F7]'
+                        : 'border-[#26282E] bg-[#060708] text-[#9499A4] hover:text-[#F5F5F7]'
                     }`}
                   >
                     <span className="flex items-center gap-2">
@@ -366,7 +366,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             borderColor="bg-[#26282E]"
             surfaceClassName="bg-[#111215]"
             className="hidden md:block"
-            innerClassName="flex items-center gap-1.5 px-2.5 py-1.5 font-mono-tech text-[10px] tracking-[0.08em] text-[#7C808A]"
+            innerClassName="flex items-center gap-1.5 px-2.5 py-1.5 font-mono-tech text-[11px] tracking-[0.08em] text-[#9499A4]"
           >
             <span className="text-[#FF2A2A]">{t.topbar.utc}</span>
             <span className="text-[#F5F5F7] tabular-nums">{utcNow}</span>

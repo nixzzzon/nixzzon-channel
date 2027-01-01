@@ -168,7 +168,7 @@ export const ContinuousLevelAxis: React.FC<ContinuousLevelAxisProps> = ({
                     ? 'h-2.5 w-2.5 bg-[#FF2A2A] shadow-[0_0_12px_rgba(255,42,42,0.95)] ring-2 ring-[#F5F5F7]/70'
                     : isPassed
                       ? 'h-2 w-2 bg-[#F5F5F7] group-hover:bg-[#FF2A2A]'
-                      : 'h-1.5 w-1.5 bg-[#26282E] ring-1 ring-[#7C808A]/60 group-hover:bg-[#F5F5F7]'
+                      : 'h-1.5 w-1.5 bg-[#26282E] ring-1 ring-[#9499A4]/60 group-hover:bg-[#F5F5F7]'
                 }`}
               />
 
@@ -177,7 +177,7 @@ export const ContinuousLevelAxis: React.FC<ContinuousLevelAxisProps> = ({
                 className={`pointer-events-none absolute left-full ml-2 border px-2 py-0.5 font-mono-tech text-[9px] font-semibold tracking-[0.14em] whitespace-nowrap transition-all duration-150 ${
                   isActive
                     ? 'border-[#FF2A2A]/70 bg-[#060708]/95 text-[#F5F5F7] opacity-100'
-                    : 'border-[#26282E] bg-[#060708]/95 text-[#7C808A] opacity-0 group-hover:opacity-100'
+                    : 'border-[#26282E] bg-[#060708]/95 text-[#9499A4] opacity-0 group-hover:opacity-100'
                 }`}
               >
                 <span className="text-[#FF2A2A]">{sector.code}</span> {label}

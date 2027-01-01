@@ -43,7 +43,7 @@ const ACCENT_MAP: Record<
       'hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.92),0_0_24px_-8px_rgba(255,42,42,0.34)]',
   },
   neutral: {
-    bracket: '#7C808A',
+    bracket: '#9499A4',
     border: 'border-[#26282E]',
     hoverBorder: 'hover:border-[#FF2A2A]/80',
     hoverGlow:
@@ -51,7 +51,7 @@ const ACCENT_MAP: Record<
   },
   // Legacy aliases strictly mapped to monochrome/red palette
   cyan: {
-    bracket: '#7C808A',
+    bracket: '#9499A4',
     border: 'border-[#26282E]',
     hoverBorder: 'hover:border-[#F5F5F7]/65',
     hoverGlow:
@@ -65,7 +65,7 @@ const ACCENT_MAP: Record<
       'hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.92),0_0_24px_-8px_rgba(255,42,42,0.35)]',
   },
   emerald: {
-    bracket: '#7C808A',
+    bracket: '#9499A4',
     border: 'border-[#26282E]',
     hoverBorder: 'hover:border-[#FF2A2A]/80',
     hoverGlow:

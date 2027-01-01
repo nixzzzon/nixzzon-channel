@@ -191,7 +191,7 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                 <ScrambleText text={t.hero.headline} triggerOnView durationMs={520} />
               </h1>
 
-              <p className="max-w-xl border-l-2 border-[#FF2A2A] pl-4 font-tektur text-xs leading-relaxed tracking-[0.1em] text-[#7C808A] sm:text-sm">
+              <p className="max-w-xl border-l-2 border-[#FF2A2A] pl-4 font-tektur text-xs leading-relaxed tracking-[0.1em] text-[#9499A4] sm:text-sm">
                 {t.hero.subtitle}
               </p>
             </div>
@@ -238,7 +238,7 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
               innerClassName="flex flex-col"
             >
               {/* Monitor Top Control Strip */}
-              <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 border-b border-[#26282E] bg-[#060708]/92 px-4 py-2.5 font-mono-tech text-[10px] tracking-[0.12em]">
+              <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 border-b border-[#26282E] bg-[#060708]/92 px-4 py-2.5 font-mono-tech text-[11px] tracking-[0.12em]">
                 <div className="flex items-center gap-2">
                   <span className="inline-block h-2 w-2 animate-pulse bg-[#FF2A2A]" />
                   <span className="font-semibold text-[#F5F5F7]">
@@ -283,7 +283,7 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                         tone="primary"
                         onClick={handleOpenFeatured}
                         onMouseEnter={playHoverTick}
-                        innerClassName="px-2.5 py-1 font-tektur text-[10px] font-bold tracking-[0.08em]"
+                        innerClassName="px-2.5 py-1 font-tektur text-[11px] font-bold tracking-[0.08em]"
                       >
                         <Play className="h-3 w-3 fill-current" />
                         <span>{t.hero.watchFeatured}</span>
@@ -302,7 +302,7 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                         tone="secondary"
                         onClick={handleBackToTrailer}
                         onMouseEnter={playHoverTick}
-                        innerClassName="px-2.5 py-1 font-tektur text-[10px] font-bold tracking-[0.08em]"
+                        innerClassName="px-2.5 py-1 font-tektur text-[11px] font-bold tracking-[0.08em]"
                       >
                         <ArrowLeft className="h-3 w-3" />
                         <span>{t.hero.backToTrailer}</span>
@@ -315,7 +315,7 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                         target="_blank"
                         rel="noopener noreferrer"
                         onMouseEnter={playHoverTick}
-                        innerClassName="px-2.5 py-1 font-tektur text-[10px] font-bold tracking-[0.08em]"
+                        innerClassName="px-2.5 py-1 font-tektur text-[11px] font-bold tracking-[0.08em]"
                       >
                         <span>{t.hero.openYoutube}</span>
                         <ArrowUpRight className="h-3 w-3" />
@@ -379,7 +379,7 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
               <>
                 <div data-reveal className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="font-mono-tech text-[10px] tracking-[0.14em] text-[#7C808A]">
+                    <div className="font-mono-tech text-[11px] tracking-[0.14em] text-[#9499A4]">
                       {t.hero.milestoneLabel} // {t.hero.milestoneSubs}
                     </div>
                     <div className="mt-1 flex items-baseline gap-3">
@@ -407,14 +407,14 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
               <>
                 <div data-reveal className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="font-mono-tech text-[10px] tracking-[0.14em] text-[#7C808A]">
+                    <div className="font-mono-tech text-[11px] tracking-[0.14em] text-[#9499A4]">
                       {lang === 'ru' ? activeQuestStat.labelRu : activeQuestStat.labelEn}
                     </div>
                     <div className="mt-1 flex items-baseline gap-3">
                       <span className="font-tektur text-3xl font-bold text-[#F5F5F7]">
                         {challenge.day}/{challenge.total}
                       </span>
-                      <span className="font-mono-tech text-[10px] tracking-[0.12em] text-[#7C808A]">
+                      <span className="font-mono-tech text-[11px] tracking-[0.12em] text-[#9499A4]">
                         {lang === 'ru' ? activeQuestStat.subRu : activeQuestStat.subEn}
                       </span>
                     </div>
@@ -467,12 +467,12 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                 >
                   <div
                     data-reveal
-                    className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.12em] text-[#7C808A]"
+                    className="flex items-center justify-between font-mono-tech text-[11px] tracking-[0.12em] text-[#9499A4]"
                   >
                     <span>{lang === 'ru' ? stat.labelRu : stat.labelEn}</span>
                     <Icon
                       className={`h-4 w-4 ${
-                        isSelected ? 'text-[#FF2A2A]' : 'text-[#7C808A]'
+                        isSelected ? 'text-[#FF2A2A]' : 'text-[#9499A4]'
                       }`}
                     />
                   </div>
@@ -481,7 +481,7 @@ export const HeroHUD: React.FC<HeroHUDProps> = ({ onNavigate }) => {
                     {stat.value}
                   </div>
 
-                  <div className="font-mono-tech text-[10px] tracking-[0.1em] text-[#7C808A]">
+                  <div className="font-mono-tech text-[11px] tracking-[0.1em] text-[#9499A4]">
                     {lang === 'ru' ? stat.subRu : stat.subEn}
                   </div>
                 </TacticalPanel>

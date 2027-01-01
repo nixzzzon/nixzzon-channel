@@ -17,6 +17,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useOperativeProfile } from '../context/OperativeProfileContext';
 import { useTacticalAudio } from '../hooks/useTacticalAudio';
 import { useSectionReveal } from '../hooks/useSectionReveal';
+import { useHoverIntent } from '../hooks/useHoverIntent';
 import { RpgClassId } from '../types';
 import { ChamferButton } from './ChamferBox';
 import { TacticalPanel } from './TacticalPanel';
@@ -51,7 +52,7 @@ const CodexTabIcon: React.FC<{ idx: number; active: boolean }> = ({
   idx,
   active,
 }) => {
-  const stroke = active ? '#F5F5F7' : '#7C808A';
+  const stroke = active ? '#F5F5F7' : '#9499A4';
   if (idx === 0) {
     return (
       <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" fill="none" aria-hidden="true">
@@ -97,18 +98,18 @@ const CodexBlueprintSvg: React.FC<{ idx: number; challengeDay: number }> = ({
             cx="234"
             cy="33"
             r="24"
-            stroke="#7C808A"
+            stroke="#9499A4"
             strokeOpacity="0.55"
             strokeDasharray="5 4"
             strokeWidth="1.2"
           />
         </g>
 
-        <rect x="12" y="15" width="66" height="36" fill="#060708" stroke="#7C808A" strokeWidth="1.3" />
+        <rect x="12" y="15" width="66" height="36" fill="#060708" stroke="#9499A4" strokeWidth="1.3" />
         <text x="45" y="37" textAnchor="middle" fill="#F5F5F7" className="font-mono-tech text-[9px] font-bold">
           ACTION
         </text>
-        <line x1="78" y1="33" x2="108" y2="33" stroke="#7C808A" strokeOpacity="0.55" strokeWidth="1.5" />
+        <line x1="78" y1="33" x2="108" y2="33" stroke="#9499A4" strokeOpacity="0.55" strokeWidth="1.5" />
 
         <rect x="108" y="15" width="68" height="36" fill="#17090A" stroke="#FF2A2A" strokeWidth="1.5" />
         <text x="142" y="37" textAnchor="middle" fill="#FF2A2A" className="font-mono-tech text-[9px] font-bold">
@@ -130,7 +131,7 @@ const CodexBlueprintSvg: React.FC<{ idx: number; challengeDay: number }> = ({
           RANK UP
         </text>
 
-        <path d="M234 55 V102 H45 V51" stroke="#7C808A" strokeOpacity="0.4" strokeDasharray="4 3" strokeWidth="1.2" />
+        <path d="M234 55 V102 H45 V51" stroke="#9499A4" strokeOpacity="0.4" strokeDasharray="4 3" strokeWidth="1.2" />
         <rect x="74" y="87" width="138" height="30" fill="#060708" stroke="#F5F5F7" strokeOpacity="0.45" strokeWidth="1.2" />
         <circle cx="88" cy="102" r="2.8" fill="#F5F5F7">
           <animate attributeName="opacity" values="0.35;1;0.35" dur="1.3s" repeatCount="indefinite" />
@@ -175,7 +176,7 @@ const CodexBlueprintSvg: React.FC<{ idx: number; challengeDay: number }> = ({
           <animate attributeName="x1" values="20;256;20" dur="4s" repeatCount="indefinite" />
           <animate attributeName="x2" values="20;256;20" dur="4s" repeatCount="indefinite" />
         </line>
-        <text x="20" y="122" fill="#7C808A" className="font-mono-tech text-[8px]">
+        <text x="20" y="122" fill="#9499A4" className="font-mono-tech text-[8px]">
           DAY 01
         </text>
         <text x="140" y="122" textAnchor="middle" fill="#FF2A2A" className="font-mono-tech text-[8px] font-bold">
@@ -191,8 +192,8 @@ const CodexBlueprintSvg: React.FC<{ idx: number; challengeDay: number }> = ({
     <svg viewBox="0 0 280 140" className="h-36 w-full" fill="none" aria-hidden="true">
       <rect x="12" y="14" width="256" height="106" fill="#060708" stroke="#26282E" strokeWidth="1.2" />
       <rect x="22" y="26" width="96" height="17" fill="#FF2A2A" fillOpacity="0.22" stroke="#FF2A2A" strokeWidth="1.2" />
-      <rect x="124" y="26" width="134" height="17" fill="#F5F5F7" fillOpacity="0.08" stroke="#7C808A" strokeWidth="1" />
-      <rect x="22" y="51" width="146" height="17" fill="#F5F5F7" fillOpacity="0.08" stroke="#7C808A" strokeWidth="1" />
+      <rect x="124" y="26" width="134" height="17" fill="#F5F5F7" fillOpacity="0.08" stroke="#9499A4" strokeWidth="1" />
+      <rect x="22" y="51" width="146" height="17" fill="#F5F5F7" fillOpacity="0.08" stroke="#9499A4" strokeWidth="1" />
       <rect x="174" y="51" width="84" height="17" fill="#FF2A2A" fillOpacity="0.25" stroke="#FF2A2A" strokeWidth="1.2" />
       <path
         d="M22 92 H58 L64 80 L70 104 L76 85 L82 96 H128 L134 78 L140 106 L146 92 H258"
@@ -252,10 +253,11 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
 }) => {
   const { t } = useLanguage();
   const { profile, saveRpgClass, markBeaconTested } = useOperativeProfile();
-  const { playHoverTick, playClickLatch, playSwitch } = useTacticalAudio();
+  const { playHoverTick, playSoftHover, playClickLatch, playSwitch } = useTacticalAudio();
 
   const [activeLawIdx, setActiveLawIdx] = useState(0);
   const [codexFlashKey, setCodexFlashKey] = useState(0);
+  const codexIntent = useHoverIntent(75);
 
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<RpgClassId[]>([]);
@@ -271,10 +273,14 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
   const activeLaw = t.protocol.principles[activeLawIdx] ?? t.protocol.principles[0];
   const showCodexBeacon = !profile.testedBeacons.includes('codex');
 
-  const handleSelectLaw = (idx: number) => {
+  const handleSelectLaw = (idx: number, fromHover = false) => {
     markBeaconTested('codex');
     if (idx === activeLawIdx) return;
-    playSwitch();
+    if (fromHover) {
+      playSoftHover({ throttleMs: 150 });
+    } else {
+      playSwitch();
+    }
     setActiveLawIdx(idx);
     setCodexFlashKey((k) => k + 1);
   };
@@ -314,14 +320,14 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
         {/* Centered Header */}
         <div className="mb-8 border-b border-[#26282E] pb-5 text-center">
           <div className="mb-2 flex items-center justify-center gap-4 font-mono-tech text-[11px] tracking-[0.18em] text-[#F5F5F7]">
-            <span className="text-[#7C808A]">[ + ]</span>
+            <span className="text-[#9499A4]">[ + ]</span>
             <span>{t.protocol.tag}</span>
-            <span className="text-[#7C808A]">[ + ]</span>
+            <span className="text-[#9499A4]">[ + ]</span>
           </div>
           <h2 className="chromatic-hover text-3xl font-extrabold tracking-[0.04em] text-[#F5F5F7] uppercase sm:text-4xl">
             <ScrambleText text={t.protocol.title} />
           </h2>
-          <p className="mx-auto mt-2 max-w-2xl font-tektur text-xs tracking-[0.08em] text-[#7C808A]">
+          <p className="mx-auto mt-2 max-w-2xl font-tektur text-xs tracking-[0.08em] text-[#9499A4]">
             {t.protocol.subtitle}
           </p>
         </div>
@@ -329,7 +335,7 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
         {/* Interactive Game Menu Codex */}
         <div className="mb-8 grid grid-cols-1 gap-5 lg:grid-cols-12">
           <div data-reveal className="flex flex-col gap-3 lg:col-span-4">
-            <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.15em] text-[#7C808A]">
+            <div className="flex items-center justify-between font-mono-tech text-[11px] tracking-[0.15em] text-[#9499A4]">
               <span>{t.protocol.codexLabel}</span>
               {showCodexBeacon && (
                 <span className="relative flex h-2 w-2">
@@ -347,8 +353,15 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                   active={active}
                   lightSweep
                   targetLock
-                  onClick={() => handleSelectLaw(idx)}
-                  onMouseEnter={playHoverTick}
+                  onClick={() => {
+                    codexIntent.cancel();
+                    handleSelectLaw(idx, false);
+                  }}
+                  onMouseEnter={() => {
+                    if (idx === activeLawIdx) return;
+                    codexIntent.schedule(() => handleSelectLaw(idx, true));
+                  }}
+                  onMouseLeave={codexIntent.cancel}
                   className="cursor-pointer"
                   innerClassName={`flex items-center justify-between gap-3 p-4 ${
                     active ? 'bg-[#FF2A2A]/10' : ''
@@ -358,10 +371,10 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                     <CodexTabIcon idx={idx} active={active} />
                     <div>
                       <span
-                        className={`inline-block font-mono-tech text-[10px] tracking-[0.14em] ${
+                        className={`inline-block font-mono-tech text-[11px] tracking-[0.14em] ${
                           active
                             ? 'bg-[#FF2A2A] px-2 py-0.5 text-[#F5F5F7]'
-                            : 'text-[#7C808A]'
+                            : 'text-[#9499A4]'
                         }`}
                       >
                         {item.code}
@@ -390,7 +403,7 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#26282E] pb-3">
                   <div>
-                    <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#7C808A]">
+                    <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#9499A4]">
                       {activeLaw.code} // {activeLaw.shortTag}
                     </span>
                     <h3 className="mt-1 font-tektur text-2xl font-bold text-[#F5F5F7]">
@@ -413,7 +426,7 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                         <span className="font-tektur font-bold text-[#F5F5F7]">
                           0{bIdx + 1}
                         </span>
-                        <span className="text-[#7C808A]">{bullet}</span>
+                        <span className="text-[#9499A4]">{bullet}</span>
                       </li>
                     ))}
                   </ul>
@@ -436,7 +449,7 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                   {t.protocol.quizRewardTag}
                 </span>
                 {!activeClassId && (
-                  <span className="text-[#7C808A]">
+                  <span className="text-[#9499A4]">
                     {t.protocol.stepLabel} {stepIndex + 1}/{questions.length}
                   </span>
                 )}
@@ -453,14 +466,14 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                       <div className="flex items-center gap-5 lg:col-span-7">
                         <RpgClassEmblemSvg classId={activeClassId} />
                         <div className="space-y-1.5">
-                          <div className="flex items-center gap-2 font-mono-tech text-[10px] font-bold tracking-[0.15em] text-[#F5F5F7]">
+                          <div className="flex items-center gap-2 font-mono-tech text-[11px] font-bold tracking-[0.15em] text-[#F5F5F7]">
                             <span>{t.protocol.resultTag}</span>
-                            <span className="text-[#7C808A]">// {cls.code}</span>
+                            <span className="text-[#9499A4]">// {cls.code}</span>
                           </div>
                           <h3 className="font-tektur text-3xl font-bold tracking-[0.04em] text-[#F5F5F7] uppercase">
                             <ScrambleText text={cls.title} durationMs={440} />
                           </h3>
-                          <p className="max-w-xl text-xs leading-relaxed text-[#7C808A]">
+                          <p className="max-w-xl text-xs leading-relaxed text-[#9499A4]">
                             {cls.summary}
                           </p>
                         </div>
@@ -468,7 +481,7 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
 
                       <div className="flex flex-col gap-3 border border-[#26282E] bg-[#060708]/90 p-4 lg:col-span-5">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[#7C808A]">
+                          <span className="font-mono-tech text-[11px] tracking-[0.14em] text-[#9499A4]">
                             {t.protocol.recommendedLabel}
                           </span>
                           <span className="font-tektur text-xs font-bold text-[#F5F5F7]">
@@ -501,7 +514,7 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                             cut={8}
                             onClick={handleRecalibrate}
                             onMouseEnter={playHoverTick}
-                            innerClassName="px-3.5 py-2.5 font-tektur text-[10px] tracking-[0.1em]"
+                            innerClassName="px-3.5 py-2.5 font-tektur text-[11px] tracking-[0.1em]"
                           >
                             <RotateCcw className="h-3.5 w-3.5" />
                             <span>{t.protocol.recalibrate}</span>
@@ -549,7 +562,7 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                           <div className="flex h-10 w-10 items-center justify-center border border-[#26282E] bg-[#060708] text-[#FF2A2A] group-hover:border-[#FF2A2A]">
                             <Icon className="h-5 w-5" />
                           </div>
-                          <span className="font-mono-tech text-[10px] text-[#7C808A]">
+                          <span className="font-mono-tech text-[11px] text-[#9499A4]">
                             0{idx + 1}
                           </span>
                         </div>
@@ -557,7 +570,7 @@ export const GamificationProtocol: React.FC<GamificationProtocolProps> = ({
                           <div className="font-tektur text-sm font-bold text-[#F5F5F7] group-hover:text-[#FF2A2A]">
                             {opt.label}
                           </div>
-                          <div className="mt-1 text-xs text-[#7C808A]">{opt.sub}</div>
+                          <div className="mt-1 text-xs text-[#9499A4]">{opt.sub}</div>
                         </div>
                       </TacticalPanel>
                     );

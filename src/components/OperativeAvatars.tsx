@@ -127,7 +127,7 @@ export const OperativeAvatar: React.FC<OperativeAvatarProps> = ({
         <>
           <polygon points="32,10 50,24 44,50 20,50 14,24" fill="#14161D" stroke="#FF2A2A" strokeWidth="1.6" />
           <path d="M20 29 H44" stroke="#FFFFFF" strokeWidth="2.2" />
-          <path d="M24 38 H40" stroke="#7C808A" strokeWidth="1.6" />
+          <path d="M24 38 H40" stroke="#9499A4" strokeWidth="1.6" />
           <path d="M28 44 H36" stroke="#FF2A2A" strokeWidth="1.6" />
         </>
       )}

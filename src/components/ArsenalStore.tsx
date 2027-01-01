@@ -7,6 +7,7 @@ import {
   Send,
   ShieldCheck,
   Sparkles,
+  Tag,
   Wallet,
   X,
 } from 'lucide-react';
@@ -29,202 +30,305 @@ const payload = productsData as ProductsPayload;
 const products = payload.items;
 const paymentConfig = payload.paymentConfig;
 
-const PremiereTimelineSvg: React.FC = () => (
-  <svg viewBox="0 0 420 104" className="h-24 w-full" fill="none" aria-hidden="true">
-    <line x1="12" y1="12" x2="366" y2="12" stroke="#26282E" strokeWidth="1" />
-    {[34, 98, 162, 226, 290, 354].map((x, idx) => (
+const PremiereTimelineSvg: React.FC<{ hovered?: boolean }> = ({ hovered = false }) => (
+  <svg viewBox="0 0 460 128" className="h-28 w-full sm:h-32" fill="none" aria-hidden="true">
+    {/* Timecode Ruler */}
+    <rect x="10" y="6" width="390" height="16" fill="#0B0C0F" />
+    <line x1="10" y1="22" x2="400" y2="22" stroke="#26282E" strokeWidth="1" />
+    {[34, 102, 170, 238, 306, 374].map((x, idx) => (
       <g key={x}>
-        <line x1={x} y1="8" x2={x} y2="14" stroke="#7C808A" strokeOpacity="0.55" strokeWidth="1" />
-        <text x={x + 2} y="11" fill="#7C808A" className="font-mono-tech text-[6px]">
-          00:0{idx * 4}
+        <line x1={x} y1="14" x2={x} y2="22" stroke="#9499A4" strokeOpacity="0.65" strokeWidth="1" />
+        <text x={x + 4} y="16" fill="#9499A4" className="font-mono-tech text-[8px]">
+          00:0{idx * 4}:00
         </text>
       </g>
     ))}
 
-    <text x="10" y="30" fill="#FF2A2A" className="font-mono-tech text-[7px] font-bold">
+    {/* FX Adjustment Track */}
+    <text x="14" y="38" fill="#FF2A2A" className="font-mono-tech text-[8px] font-bold">
       FX
     </text>
-    <rect x="30" y="20" width="84" height="13" fill="#FF2A2A" fillOpacity="0.24" stroke="#FF2A2A" strokeWidth="1.1" />
-    <rect x="120" y="20" width="112" height="13" fill="#F5F5F7" fillOpacity="0.08" stroke="#7C808A" strokeWidth="1" />
-    <rect x="238" y="20" width="126" height="13" fill="#F5F5F7" fillOpacity="0.12" stroke="#F5F5F7" strokeOpacity="0.55" strokeWidth="1" />
+    <rect x="34" y="28" width="96" height="16" fill="#FF2A2A" fillOpacity={hovered ? 0.34 : 0.24} stroke="#FF2A2A" strokeWidth="1.2" />
+    <text x="42" y="39" fill="#F5F5F7" className="font-mono-tech text-[7px]">SPEED RAMP</text>
+    <rect x="136" y="28" width="126" height="16" fill="#F5F5F7" fillOpacity="0.09" stroke="#9499A4" strokeWidth="1" />
+    <text x="144" y="39" fill="#9499A4" className="font-mono-tech text-[7px]">LUT + GRAIN</text>
+    <rect x="268" y="28" width="130" height="16" fill="#F5F5F7" fillOpacity="0.14" stroke="#F5F5F7" strokeOpacity="0.6" strokeWidth="1" />
+    <text x="276" y="39" fill="#F5F5F7" className="font-mono-tech text-[7px]">HUD OVERLAY</text>
 
-    <text x="10" y="50" fill="#F5F5F7" className="font-mono-tech text-[7px] font-bold">
+    {/* V1 Video Track */}
+    <text x="14" y="61" fill="#F5F5F7" className="font-mono-tech text-[8px] font-bold">
       V1
     </text>
-    <rect x="30" y="39" width="138" height="15" fill="#17191E" stroke="#7C808A" strokeOpacity="0.6" strokeWidth="1.1" />
-    <rect x="174" y="39" width="90" height="15" fill="#17191E" stroke="#F5F5F7" strokeOpacity="0.5" strokeWidth="1.1" />
-    <rect x="270" y="39" width="94" height="15" fill="#17191E" stroke="#FF2A2A" strokeWidth="1.1" />
-    <path d="M36 51 Q86 50 112 41 T162 49" stroke="#F5F5F7" strokeWidth="1.2" />
+    <rect x="34" y="50" width="154" height="19" fill="#17191E" stroke="#9499A4" strokeOpacity="0.65" strokeWidth="1.1" />
+    <rect x="194" y="50" width="102" height="19" fill="#17191E" stroke="#F5F5F7" strokeOpacity="0.55" strokeWidth="1.1" />
+    <rect x="302" y="50" width="96" height="19" fill="#17191E" stroke="#FF2A2A" strokeWidth="1.2" />
+    <path d="M40 64 Q96 63 128 53 T182 62" stroke="#F5F5F7" strokeWidth="1.3" />
+    <path d="M202 64 Q244 53 288 61" stroke="#9499A4" strokeWidth="1.1" />
 
-    <text x="10" y="69" fill="#7C808A" className="font-mono-tech text-[7px] font-bold">
+    {/* V2 B-Roll / Callout Track */}
+    <text x="14" y="83" fill="#9499A4" className="font-mono-tech text-[8px] font-bold">
       V2
     </text>
-    <rect x="64" y="59" width="76" height="12" fill="#F5F5F7" fillOpacity="0.1" stroke="#7C808A" strokeWidth="1" />
-    <rect x="188" y="59" width="128" height="12" fill="#FF2A2A" fillOpacity="0.2" stroke="#FF2A2A" strokeWidth="1" />
+    <rect x="74" y="74" width="90" height="14" fill="#F5F5F7" fillOpacity="0.11" stroke="#9499A4" strokeWidth="1" />
+    <rect x="208" y="74" width="144" height="14" fill="#FF2A2A" fillOpacity="0.22" stroke="#FF2A2A" strokeWidth="1.1" />
 
-    <text x="10" y="88" fill="#7C808A" className="font-mono-tech text-[7px] font-bold">
+    {/* A1 Master Audio Waveform Track */}
+    <text x="14" y="108" fill="#9499A4" className="font-mono-tech text-[8px] font-bold">
       A1
     </text>
-    <rect x="30" y="76" width="334" height="17" fill="#060708" stroke="#26282E" strokeWidth="1" />
+    <rect x="34" y="94" width="364" height="24" fill="#060708" stroke="#26282E" strokeWidth="1" />
     <path
-      d="M36 85 H66 L72 78 L78 91 L84 81 L90 88 L96 85 H146 L152 77 L158 92 L164 80 L170 90 L176 85 H240 L246 78 L252 91 L258 85 H358"
+      d="M40 106 H72 L78 97 L84 115 L90 100 L96 112 L102 106 H156 L162 96 L168 116 L174 99 L180 113 L186 106 H254 L260 97 L266 115 L272 100 L278 111 L284 106 H330 L336 96 L342 115 L348 106 H392"
       stroke="#F5F5F7"
-      strokeOpacity="0.72"
-      strokeWidth="1.2"
+      strokeOpacity="0.82"
+      strokeWidth="1.35"
     />
 
-    {/* Monochrome Peak Meters */}
-    <rect x="374" y="18" width="36" height="75" fill="#060708" stroke="#26282E" strokeWidth="1" />
-    <text x="392" y="27" textAnchor="middle" fill="#7C808A" className="font-mono-tech text-[6px]">
+    {/* Playhead */}
+    <g>
+      <animateTransform
+        attributeName="transform"
+        type="translate"
+        values="0 0; 210 0; 0 0"
+        dur="6.5s"
+        repeatCount="indefinite"
+      />
+      <line x1="112" y1="6" x2="112" y2="122" stroke="#FF2A2A" strokeWidth="1.4" />
+      <polygon points="107,6 117,6 112,13" fill="#FF2A2A" />
+    </g>
+
+    {/* Peak dB Meters */}
+    <rect x="408" y="10" width="42" height="108" fill="#060708" stroke="#26282E" strokeWidth="1" />
+    <text x="429" y="21" textAnchor="middle" fill="#9499A4" className="font-mono-tech text-[7px]">
       dB
     </text>
-    <rect x="381" y="32" width="7" height="55" fill="#17191E" />
-    <rect x="396" y="32" width="7" height="55" fill="#17191E" />
-    <rect x="381" y="42" width="7" height="45" fill="#F5F5F7" fillOpacity="0.85">
-      <animate attributeName="y" values="46;34;52;38;46" dur="0.9s" repeatCount="indefinite" />
-      <animate attributeName="height" values="41;53;35;49;41" dur="0.9s" repeatCount="indefinite" />
+    <rect x="416" y="28" width="9" height="82" fill="#17191E" />
+    <rect x="433" y="28" width="9" height="82" fill="#17191E" />
+    <rect x="416" y="42" width="9" height="68" fill="#F5F5F7" fillOpacity="0.88">
+      <animate attributeName="y" values="52;36;60;42;52" dur="0.9s" repeatCount="indefinite" />
+      <animate attributeName="height" values="58;74;50;68;58" dur="0.9s" repeatCount="indefinite" />
     </rect>
-    <rect x="396" y="38" width="7" height="49" fill="#7C808A">
-      <animate attributeName="y" values="38;48;35;44;38" dur="0.75s" repeatCount="indefinite" />
-      <animate attributeName="height" values="49;39;52;43;49" dur="0.75s" repeatCount="indefinite" />
+    <rect x="433" y="40" width="9" height="70" fill="#9499A4">
+      <animate attributeName="y" values="42;58;38;50;42" dur="0.75s" repeatCount="indefinite" />
+      <animate attributeName="height" values="68;52;72;60;68" dur="0.75s" repeatCount="indefinite" />
     </rect>
-    <rect x="381" y="32" width="7" height="6" fill="#FF2A2A" />
-    <rect x="396" y="32" width="7" height="6" fill="#FF2A2A" />
+    <rect x="416" y="28" width="9" height="8" fill="#FF2A2A" />
+    <rect x="433" y="28" width="9" height="8" fill="#FF2A2A" />
   </svg>
 );
 
-const RpgMatrixSvg: React.FC<{ hovered?: boolean }> = ({ hovered = false }) => (
-  <svg viewBox="0 0 420 128" className="h-32 w-full" fill="none" aria-hidden="true">
-    <text x="14" y="18" fill="#F5F5F7" className="font-mono-tech text-[9px] font-bold">
-      RPG_OS // DAILY STREAK &amp; XP TELEMETRY
-    </text>
-    <circle cx="402" cy="14" r="3" fill="#FF2A2A">
-      <animate attributeName="opacity" values="0.35;1;0.35" dur="1.4s" repeatCount="indefinite" />
-    </circle>
+const RpgDashboardPreview: React.FC<{ hovered?: boolean; lang: 'en' | 'ru' }> = ({
+  hovered = false,
+  lang,
+}) => (
+  <div className="crt-surface crt-scan-beam dither-bg relative mt-4 overflow-hidden border border-[#26282E] bg-[#060708] p-4 sm:p-5">
+    {/* Preview Top Bar */}
+    <div className="relative z-10 mb-4 flex items-center justify-between border-b border-[#26282E] pb-2.5">
+      <div className="flex items-center gap-2 font-mono-tech text-[11px] font-bold tracking-[0.12em] text-[#F5F5F7]">
+        <span className="h-2 w-2 animate-pulse bg-[#FF2A2A]" />
+        <span>NIXZZON RPG OS // V1.0</span>
+      </div>
+      <span className="font-mono-tech text-[11px] tracking-[0.1em] text-[#9499A4]">
+        LVL 14 · 4,820 XP
+      </span>
+    </div>
 
-    {Array.from({ length: 10 }).map((_, col) =>
-      Array.from({ length: 3 }).map((__, row) => {
-        const idx = col * 3 + row;
-        const active = (col + row) % 2 === 0 || (col >= 5 && row !== 2);
-        const isRed = (col + row) % 4 === 0 && col >= 3;
-        const color = isRed ? '#FF2A2A' : '#F5F5F7';
-        return (
-          <rect
-            key={`${col}-${row}`}
-            x={14 + col * 24}
-            y={28 + row * 22}
-            width="18"
-            height="15"
-            fill={active ? color : '#17191E'}
-            fillOpacity={active ? (isRed ? (hovered ? 0.65 : 0.45) : (hovered ? 0.28 : 0.16)) : 1}
-            stroke={active ? color : '#26282E'}
-            strokeOpacity={active ? (isRed ? 0.85 : 0.4) : 1}
-            strokeWidth="1"
-          >
-            {active && (
-              <animate
-                attributeName="fill-opacity"
-                values={isRed ? '0.28;0.6;0.28' : '0.1;0.28;0.1'}
-                dur={`${1.6 + (idx % 5) * 0.35}s`}
-                repeatCount="indefinite"
-              />
-            )}
-          </rect>
-        );
-      })
-    )}
-
-    <polyline
-      points="23,78 47,62 71,68 95,46 119,52 143,36 167,42 191,28 215,34 239,20"
-      stroke="#F5F5F7"
-      strokeWidth={hovered ? 2 : 1.5}
-    />
-    <circle cx="239" cy="20" r="3.5" fill="#FF2A2A">
-      <animate attributeName="r" values="2.5;4.5;2.5" dur="1.5s" repeatCount="indefinite" />
-    </circle>
-
-    <rect x="266" y="28" width="140" height="82" fill="#060708" stroke="#26282E" strokeWidth="1" />
-    <text x="276" y="44" fill="#7C808A" className="font-mono-tech text-[8px]">
-      STR 81 · DEX 90 · INT 92
-    </text>
-    <text x="276" y="60" fill="#F5F5F7" className="font-mono-tech text-[9px] font-bold">
-      XP GAIN: +420 / DAY
-    </text>
-
-    <rect x="276" y="69" width="120" height="7" fill="#17191E" />
-    <rect x="276" y="69" width={hovered ? 108 : 92} height="7" fill="#FF2A2A">
-      <animate attributeName="width" values="82;104;82" dur="3.4s" repeatCount="indefinite" />
-    </rect>
-
-    {[0, 1, 2, 3, 4, 5, 6, 7].map((b) => {
-      const h = 8 + ((b * 7) % 16);
-      return (
-        <rect
-          key={b}
-          x={276 + b * 15}
-          y={102 - h}
-          width="9"
-          height={h}
-          fill={b % 3 === 0 ? '#FF2A2A' : '#F5F5F7'}
-          fillOpacity={b % 3 === 0 ? 0.85 : 0.45}
-        >
-          <animate
-            attributeName="height"
-            values={`${h};${Math.max(5, h - 5)};${h}`}
-            dur={`${1.0 + (b % 3) * 0.25}s`}
-            repeatCount="indefinite"
+    <div className="relative z-10 grid grid-cols-1 gap-4 sm:grid-cols-12">
+      {/* Left: Habit Matrix Heatmap + Trend Line */}
+      <div className="flex flex-col justify-between gap-3 sm:col-span-7">
+        <div className="font-mono-tech text-[11px] tracking-[0.1em] text-[#9499A4]">
+          {lang === 'ru' ? 'МАТРИЦА ПРИВЫЧЕК (30 ДНЕЙ)' : 'HABIT STREAK MATRIX (30D)'}
+        </div>
+        <svg viewBox="0 0 264 112" className="h-32 w-full sm:h-36" fill="none" aria-hidden="true">
+          {Array.from({ length: 10 }).map((_, col) =>
+            Array.from({ length: 4 }).map((__, row) => {
+              const idx = col * 4 + row;
+              const active = (col + row) % 2 === 0 || (col >= 4 && row !== 3);
+              const isRed = (col + row) % 4 === 0 && col >= 2;
+              const color = isRed ? '#FF2A2A' : '#F5F5F7';
+              return (
+                <rect
+                  key={`${col}-${row}`}
+                  x={col * 26.5}
+                  y={row * 25 + 2}
+                  width="21"
+                  height="19"
+                  fill={active ? color : '#14151A'}
+                  fillOpacity={
+                    active
+                      ? isRed
+                        ? hovered
+                          ? 0.72
+                          : 0.5
+                        : hovered
+                          ? 0.34
+                          : 0.2
+                      : 1
+                  }
+                  stroke={active ? color : '#26282E'}
+                  strokeOpacity={active ? (isRed ? 0.85 : 0.45) : 1}
+                  strokeWidth="1"
+                >
+                  {active && (
+                    <animate
+                      attributeName="fill-opacity"
+                      values={isRed ? '0.32;0.66;0.32' : '0.12;0.3;0.12'}
+                      dur={`${1.8 + (idx % 5) * 0.3}s`}
+                      repeatCount="indefinite"
+                    />
+                  )}
+                </rect>
+              );
+            })
+          )}
+          <polyline
+            points="10,88 37,70 63,76 90,54 116,60 143,40 169,48 196,26 222,32 248,14"
+            stroke="#F5F5F7"
+            strokeWidth={hovered ? 2.2 : 1.7}
           />
-          <animate
-            attributeName="y"
-            values={`${102 - h};${102 - Math.max(5, h - 5)};${102 - h}`}
-            dur={`${1.0 + (b % 3) * 0.25}s`}
-            repeatCount="indefinite"
-          />
-        </rect>
-      );
-    })}
-  </svg>
+          <circle cx="248" cy="14" r="4" fill="#FF2A2A">
+            <animate attributeName="r" values="3;5.5;3" dur="1.5s" repeatCount="indefinite" />
+          </circle>
+        </svg>
+      </div>
+
+      {/* Right: Mini Quest Checklist + Stat Bars */}
+      <div className="flex flex-col justify-between gap-2.5 border-t border-[#26282E] pt-3 sm:col-span-5 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4">
+        <div className="font-mono-tech text-[11px] tracking-[0.1em] text-[#9499A4]">
+          {lang === 'ru' ? 'АКТИВНЫЕ КВЕСТЫ' : 'DAILY QUESTS'}
+        </div>
+
+        <div className="space-y-2">
+          {[
+            {
+              label: lang === 'ru' ? 'Тренировка 45м' : 'Workout 45m',
+              xp: '+120 XP',
+              done: true,
+            },
+            {
+              label: lang === 'ru' ? 'Монтаж спринт' : 'Edit Sprint',
+              xp: '+180 XP',
+              done: true,
+            },
+            {
+              label: lang === 'ru' ? 'Фокус-сессия' : 'Deep Focus',
+              xp: '+120 XP',
+              done: false,
+            },
+          ].map((q) => (
+            <div
+              key={q.label}
+              className={`flex items-center justify-between border px-2.5 py-1.5 font-mono-tech text-[11px] ${
+                q.done
+                  ? 'border-[#26282E] bg-[#111215] text-[#F5F5F7]'
+                  : 'border-[#FF2A2A]/50 bg-[#170B0B] text-[#F5F5F7]'
+              }`}
+            >
+              <span className="flex items-center gap-2 truncate">
+                <span
+                  className={`h-2 w-2 shrink-0 ${
+                    q.done ? 'bg-[#F5F5F7]' : 'bg-[#FF2A2A]'
+                  }`}
+                />
+                <span className="truncate">{q.label}</span>
+              </span>
+              <span className={`shrink-0 font-bold ${q.done ? 'text-[#9499A4]' : 'text-[#FF2A2A]'}`}>
+                {q.xp}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* XP Bar */}
+        <div className="pt-1">
+          <div className="mb-1 flex items-center justify-between font-mono-tech text-[11px]">
+            <span className="text-[#9499A4]">STR 81 · INT 92</span>
+            <span className="font-bold text-[#F5F5F7]">+420 / DAY</span>
+          </div>
+          <div className="h-2 w-full bg-[#17191E]">
+            <div
+              className="h-full bg-[#FF2A2A] transition-all duration-300"
+              style={{ width: hovered ? '84%' : '72%' }}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 );
 
 const AudioWaveformSvg: React.FC<{ hovered?: boolean }> = ({ hovered = false }) => (
-  <svg viewBox="0 0 200 84" className="h-20 w-full" fill="none" aria-hidden="true">
-    <line x1="8" y1="42" x2="192" y2="42" stroke="#26282E" strokeDasharray="3 3" strokeWidth="1" />
-    {Array.from({ length: 24 }).map((_, i) => {
-      const baseH = 12 + Math.abs(Math.sin(i * 0.65)) * (hovered ? 54 : 38);
-      const minH = Math.max(6, baseH * 0.38);
-      const x = 8 + i * 7.8;
-      const y = 42 - baseH / 2;
-      const isPeak = i % 5 === 0;
+  <svg viewBox="0 0 420 120" className="h-28 w-full sm:h-32" fill="none" aria-hidden="true">
+    {/* Horizontal dB grid */}
+    {[22, 60, 98].map((y) => (
+      <line
+        key={y}
+        x1="10"
+        y1={y}
+        x2="410"
+        y2={y}
+        stroke="#26282E"
+        strokeDasharray={y === 60 ? 'none' : '3 4'}
+        strokeWidth="1"
+      />
+    ))}
+    <text x="14" y="16" fill="#9499A4" className="font-mono-tech text-[8px]">
+      SPECTRUM // 48KHZ · 24-BIT WAV
+    </text>
+    <text x="406" y="16" textAnchor="end" fill="#FF2A2A" className="font-mono-tech text-[8px] font-bold">
+      -0.3 dBFS
+    </text>
+    {Array.from({ length: 36 }).map((_, i) => {
+      const wave =
+        Math.abs(Math.sin(i * 0.42)) * 0.65 + Math.abs(Math.cos(i * 0.19)) * 0.35;
+      const baseH = 14 + wave * (hovered ? 78 : 60);
+      const minH = Math.max(8, baseH * 0.34);
+      const x = 14 + i * 11;
+      const y = 60 - baseH / 2;
+      const isPeak = i % 6 === 0 || i === 17 || i === 29;
       const color = isPeak ? '#FF2A2A' : '#F5F5F7';
       return (
         <rect
           key={i}
           x={x}
           y={y}
-          width="4.5"
+          width="6.5"
           height={baseH}
           fill={color}
-          fillOpacity={isPeak ? (hovered ? 0.95 : 0.78) : (hovered ? 0.65 : 0.35)}
+          fillOpacity={isPeak ? (hovered ? 0.96 : 0.8) : hovered ? 0.68 : 0.38}
         >
           <animate
             attributeName="height"
             values={`${baseH};${minH};${baseH}`}
-            dur={`${(hovered ? 0.65 : 1.05) + (i % 4) * 0.2}s`}
+            dur={`${(hovered ? 0.62 : 1.05) + (i % 5) * 0.18}s`}
             repeatCount="indefinite"
           />
           <animate
             attributeName="y"
-            values={`${y};${42 - minH / 2};${y}`}
-            dur={`${(hovered ? 0.65 : 1.05) + (i % 4) * 0.2}s`}
+            values={`${y};${60 - minH / 2};${y}`}
+            dur={`${(hovered ? 0.62 : 1.05) + (i % 5) * 0.18}s`}
             repeatCount="indefinite"
           />
         </rect>
       );
     })}
+    <text x="14" y="114" fill="#9499A4" className="font-mono-tech text-[7px]">
+      40Hz
+    </text>
+    <text x="145" y="114" fill="#9499A4" className="font-mono-tech text-[7px]">
+      400Hz
+    </text>
+    <text x="278" y="114" fill="#9499A4" className="font-mono-tech text-[7px]">
+      4kHz
+    </text>
+    <text x="406" y="114" textAnchor="end" fill="#9499A4" className="font-mono-tech text-[7px]">
+      20kHz
+    </text>
   </svg>
 );
 
 type CheckoutTab = 'telegram' | 'crypto' | 'instant';
+type CryptoNetwork = 'trc20' | 'ton';
 
 const SecondaryArsenalCard: React.FC<{
   prod: ProductItem;
@@ -263,9 +367,9 @@ const SecondaryArsenalCard: React.FC<{
           className="pointer-events-none absolute inset-0 z-10"
           style={tilt.glareStyle}
         />
-        <div className="relative z-20">
-          <div className="mb-2.5 flex items-center justify-between">
-            <span className="border border-[#26282E] bg-[#060708] px-2 py-0.5 font-tektur text-[10px] font-bold text-[#F5F5F7]">
+        <div className="relative z-20 flex flex-col gap-3">
+          <div className="flex items-center justify-between">
+            <span className="border border-[#26282E] bg-[#060708] px-2.5 py-0.5 font-tektur text-[11px] font-bold text-[#F5F5F7]">
               {prod.badge}
             </span>
             <span className="font-tektur text-2xl font-bold text-[#F5F5F7]">
@@ -273,35 +377,33 @@ const SecondaryArsenalCard: React.FC<{
             </span>
           </div>
 
-          <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-12">
-            <div className="sm:col-span-7">
-              <h3 className="font-tektur text-xl font-bold text-[#F5F5F7] uppercase transition-colors group-hover:text-[#FF2A2A]">
-                {lang === 'ru' ? prod.nameRu : prod.name}
-              </h3>
-              <p className="mt-1 text-xs text-[#7C808A]">
-                {lang === 'ru' ? prod.descriptionRu : prod.descriptionEn}
-              </p>
-            </div>
+          <div>
+            <h3 className="font-tektur text-xl font-bold text-[#F5F5F7] uppercase transition-colors group-hover:text-[#FF2A2A]">
+              {lang === 'ru' ? prod.nameRu : prod.name}
+            </h3>
+            <p className="mt-1 text-[13px] leading-snug text-[#9499A4]">
+              {lang === 'ru' ? prod.descriptionRu : prod.descriptionEn}
+            </p>
+          </div>
 
-            <div className="dither-bg-subtle relative overflow-hidden border border-[#26282E] bg-[#060708] p-2 sm:col-span-5">
-              {isPremiere ? (
-                <>
-                  <PremiereTimelineSvg />
-                  <TimelineScrubOverlay durationSec={240} fps={24} label="SEQ" />
-                </>
-              ) : (
-                <AudioWaveformSvg hovered={cardHovered} />
-              )}
-            </div>
+          <div className="dither-bg-subtle relative overflow-hidden border border-[#26282E] bg-[#060708] p-2.5">
+            {isPremiere ? (
+              <>
+                <PremiereTimelineSvg hovered={cardHovered} />
+                <TimelineScrubOverlay durationSec={240} fps={24} label="SEQ" />
+              </>
+            ) : (
+              <AudioWaveformSvg hovered={cardHovered} />
+            )}
           </div>
         </div>
 
-        <div className="relative z-20 mt-4 flex items-center justify-between gap-2 border-t border-[#26282E] pt-3">
+        <div className="relative z-20 mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#26282E] pt-3.5">
           <div className="flex flex-wrap gap-1.5">
             {prod.highlights.slice(0, 2).map((chip) => (
               <span
                 key={chip}
-                className="border border-[#26282E] bg-[#060708] px-2 py-0.5 font-tektur text-[9px] text-[#7C808A]"
+                className="border border-[#26282E] bg-[#060708] px-2.5 py-1 font-tektur text-[11px] text-[#9499A4]"
               >
                 {chip}
               </span>
@@ -315,7 +417,7 @@ const SecondaryArsenalCard: React.FC<{
               e.stopPropagation();
               onInspect(prod);
             }}
-            innerClassName="px-3.5 py-2 font-tektur text-[10px] font-bold tracking-[0.1em]"
+            innerClassName="px-4 py-2 font-tektur text-[11px] font-bold tracking-[0.08em]"
           >
             <span>{isFree ? freeLabel : acquireLabel}</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -329,15 +431,18 @@ const SecondaryArsenalCard: React.FC<{
 export const ArsenalStore: React.FC = () => {
   const { lang, t } = useLanguage();
   const { profile, completeQuest } = useOperativeProfile();
-  const { playHoverTick, playClickLatch, playSwitch, playCliBeep } =
+  const { playSoftHover, playClickLatch, playSwitch, playCliBeep } =
     useTacticalAudio();
 
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
   const [checkoutTab, setCheckoutTab] = useState<CheckoutTab>('telegram');
+  const [cryptoNetwork, setCryptoNetwork] = useState<CryptoNetwork>('trc20');
+  const [promoOpen, setPromoOpen] = useState(false);
   const [promoInput, setPromoInput] = useState('');
   const [promoApplied, setPromoApplied] = useState(false);
   const [promoError, setPromoError] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [tgCopiedToast, setTgCopiedToast] = useState(false);
   const [flagshipHovered, setFlagshipHovered] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const flagshipTilt = useTiltGlare(3.5);
@@ -346,12 +451,18 @@ export const ArsenalStore: React.FC = () => {
 
   const flagship = products[0];
   const secondaryProducts = products.slice(1);
+  const flagshipBullets =
+    lang === 'ru'
+      ? flagship.bulletsRu ?? flagship.highlights
+      : flagship.bulletsEn ?? flagship.highlights;
 
   const openCheckout = (prod: ProductItem) => {
     playClickLatch();
     setSelectedProduct(prod);
     setCheckoutTab(prod.priceUsd === 0 ? 'instant' : 'telegram');
     setPromoError(false);
+    setPromoOpen(false);
+    setTgCopiedToast(false);
 
     if (prod.priceUsd > 0 && profile.promoUnlocked) {
       setPromoInput(PROMO_CODE);
@@ -382,6 +493,7 @@ export const ArsenalStore: React.FC = () => {
     if (normalized === PROMO_CODE) {
       setPromoApplied(true);
       setPromoError(false);
+      setPromoOpen(false);
     } else {
       setPromoApplied(false);
       setPromoError(true);
@@ -407,11 +519,47 @@ export const ArsenalStore: React.FC = () => {
         : `$${selectedProduct.priceUsd}`
     : '';
 
-  const tgOrderPayload = selectedProduct
-    ? `NIXZZON ARSENAL // ${selectedProduct.sku} (${selectedProduct.name}) // ${profile.callsign} // PROMO: ${
-        promoApplied ? `${PROMO_CODE} (-10%)` : 'NONE'
-      } // TOTAL: ${computedPrice}`
+  const friendlyProductName = selectedProduct
+    ? lang === 'ru'
+      ? selectedProduct.nameRu
+      : selectedProduct.name
     : '';
+
+  const tgMessage = selectedProduct
+    ? lang === 'ru'
+      ? `Привет! Хочу забрать «${friendlyProductName}» (${computedPrice}${
+          promoApplied ? `, промокод ${PROMO_CODE} -10%` : ''
+        }). Мой позывной: ${profile.callsign}.`
+      : `Hey! I'd like to get "${friendlyProductName}" (${computedPrice}${
+          promoApplied ? `, promo ${PROMO_CODE} -10%` : ''
+        }). Callsign: ${profile.callsign}.`
+    : '';
+
+  const tgDirectHref = `${paymentConfig.telegramDirect}?text=${encodeURIComponent(
+    tgMessage
+  )}`;
+
+  const handleTelegramClick = () => {
+    playClickLatch();
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(tgMessage).catch(() => {});
+    }
+    setTgCopiedToast(true);
+    window.setTimeout(() => setTgCopiedToast(false), 2600);
+  };
+
+  const activeWallet =
+    cryptoNetwork === 'trc20'
+      ? {
+          key: 'trc20',
+          label: 'USDT · TRC20',
+          address: paymentConfig.usdtTrc20,
+        }
+      : {
+          key: 'ton',
+          label: 'TON · MAINNET',
+          address: paymentConfig.tonAddress,
+        };
 
   return (
     <section
@@ -424,21 +572,21 @@ export const ArsenalStore: React.FC = () => {
         {/* Centered Header */}
         <div className="mb-8 border-b border-[#26282E] pb-5 text-center">
           <div className="mb-2 flex items-center justify-center gap-4 font-mono-tech text-[11px] tracking-[0.18em] text-[#F5F5F7]">
-            <span className="text-[#7C808A]">[ + ]</span>
+            <span className="text-[#9499A4]">[ + ]</span>
             <span>{t.arsenal.tag}</span>
-            <span className="text-[#7C808A]">[ + ]</span>
+            <span className="text-[#9499A4]">[ + ]</span>
           </div>
           <h2 className="chromatic-hover text-3xl font-extrabold tracking-[0.04em] text-[#F5F5F7] uppercase sm:text-4xl">
             <ScrambleText text={t.arsenal.title} />
           </h2>
-          <p className="mx-auto mt-2 max-w-2xl font-tektur text-xs tracking-[0.08em] text-[#7C808A]">
+          <p className="mx-auto mt-2 max-w-2xl font-tektur text-xs tracking-[0.08em] text-[#9499A4]">
             {t.arsenal.subtitle}
           </p>
         </div>
 
         {/* Dense Visual Loot Cards (7 + 5) */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Flagship RPG OS Card — Price strictly in Signal White #F5F5F7 */}
+          {/* Flagship RPG OS Card */}
           <div
             data-reveal
             className="lg:col-span-7"
@@ -455,7 +603,7 @@ export const ArsenalStore: React.FC = () => {
               borderColor="bg-[#FF2A2A]"
               surfaceClassName="bg-[#111215]"
               lightSweep
-              onMouseEnter={playHoverTick}
+              onMouseEnter={() => playSoftHover({ throttleMs: 150 })}
               onClick={() => openCheckout(flagship)}
               className="frost-cap group anamorphic-legendary relative h-full cursor-pointer"
               innerClassName="relative flex flex-col justify-between p-6"
@@ -464,9 +612,9 @@ export const ArsenalStore: React.FC = () => {
                 className="pointer-events-none absolute inset-0 z-10"
                 style={flagshipTilt.glareStyle}
               />
-              <div className="relative z-20">
+              <div className="relative z-20 flex flex-1 flex-col">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <span className="bg-[#FF2A2A] px-2.5 py-0.5 font-tektur text-[10px] font-bold tracking-[0.12em] text-[#F5F5F7]">
+                  <span className="bg-[#FF2A2A] px-2.5 py-0.5 font-tektur text-[11px] font-bold tracking-[0.12em] text-[#F5F5F7]">
                     {flagship.badge}
                   </span>
                   <span className="font-tektur text-3xl font-bold text-[#F5F5F7]">
@@ -478,21 +626,32 @@ export const ArsenalStore: React.FC = () => {
                   {lang === 'ru' ? flagship.nameRu : flagship.name}
                 </h3>
 
-                <p className="mt-1.5 text-xs text-[#7C808A]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#9499A4]">
                   {lang === 'ru' ? flagship.descriptionRu : flagship.descriptionEn}
                 </p>
 
-                <div className="crt-surface crt-scan-beam dither-bg relative mt-4 border border-[#26282E] bg-[#060708] p-3">
-                  <RpgMatrixSvg hovered={flagshipHovered} />
-                </div>
+                <RpgDashboardPreview hovered={flagshipHovered} lang={lang} />
+
+                {/* 3 Crisp Value Bullets */}
+                <ul className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  {flagshipBullets.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 border border-[#26282E] bg-[#060708] px-3 py-2.5 text-[12px] leading-snug text-[#F5F5F7]"
+                    >
+                      <span className="mt-1 h-1.5 w-1.5 shrink-0 bg-[#FF2A2A]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="relative z-20 mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#26282E] pt-4">
+              <div className="relative z-20 mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#26282E] pt-4">
                 <div className="flex flex-wrap gap-2">
                   {flagship.highlights.map((chip) => (
                     <span
                       key={chip}
-                      className="border border-[#26282E] bg-[#060708] px-2.5 py-1 font-tektur text-[10px] font-bold tracking-[0.1em] text-[#F5F5F7]"
+                      className="border border-[#26282E] bg-[#060708] px-2.5 py-1 font-tektur text-[11px] font-bold tracking-[0.08em] text-[#F5F5F7]"
                     >
                       {chip}
                     </span>
@@ -506,7 +665,7 @@ export const ArsenalStore: React.FC = () => {
                     e.stopPropagation();
                     openCheckout(flagship);
                   }}
-                  innerClassName="px-5 py-3 font-tektur text-xs font-bold tracking-[0.12em]"
+                  innerClassName="px-5 py-3 font-tektur text-xs font-bold tracking-[0.1em]"
                 >
                   <span>{t.arsenal.acquireBtn}</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -515,7 +674,7 @@ export const ArsenalStore: React.FC = () => {
             </ChamferBox>
           </div>
 
-          {/* 2 Compact Right Loot Cards */}
+          {/* 2 Right Loot Cards */}
           <div data-reveal className="flex flex-col gap-5 lg:col-span-5">
             {secondaryProducts.map((prod) => (
               <SecondaryArsenalCard
@@ -525,14 +684,14 @@ export const ArsenalStore: React.FC = () => {
                 acquireLabel={t.arsenal.acquireBtn}
                 freeLabel={t.arsenal.freeBtn}
                 onInspect={openCheckout}
-                onHover={playHoverTick}
+                onHover={() => playSoftHover({ throttleMs: 150 })}
               />
             ))}
           </div>
         </div>
       </div>
 
-      {/* UNIFIED TACTICAL CHECKOUT MODAL (-10% NIX-DROP-10) */}
+      {/* CLEAN COMMERCIAL CHECKOUT MODAL */}
       {selectedProduct && (
         <div
           className="fixed inset-0 z-[88] flex items-center justify-center bg-black/88 p-4"
@@ -549,101 +708,116 @@ export const ArsenalStore: React.FC = () => {
           />
 
           <ChamferBox
-            cut={18}
+            cut={16}
             borderColor="bg-[#FF2A2A]"
             surfaceClassName="bg-[#111215]"
-            className="vhs-lock relative z-10 w-full max-w-2xl"
+            className="vhs-lock relative z-10 w-full max-w-lg"
           >
-            <div className="flex items-center justify-between border-b border-[#26282E] bg-[#060708] px-5 py-3.5">
-              <div className="flex items-center gap-2.5 font-tektur text-xs font-bold tracking-[0.12em] text-[#F5F5F7]">
+            {/* Minimal Header */}
+            <div className="flex items-center justify-between border-b border-[#26282E] bg-[#060708] px-5 py-3">
+              <div className="flex items-center gap-2 font-tektur text-xs font-bold tracking-[0.12em] text-[#F5F5F7]">
                 <ShieldCheck className="h-4 w-4 text-[#FF2A2A]" />
                 <span>{t.arsenal.checkoutHeader}</span>
-                <span className="hidden text-[#7C808A] sm:inline">
-                  // {t.arsenal.xpBadge}
-                </span>
               </div>
               <ChamferButton
-                cut={7}
+                cut={6}
                 tone="ghost"
                 onClick={() => {
                   playClickLatch();
                   setSelectedProduct(null);
                 }}
-                innerClassName="px-2.5 py-1 font-mono-tech text-[10px]"
+                innerClassName="px-2 py-1 font-mono-tech text-[11px]"
               >
                 <X className="h-3.5 w-3.5" />
               </ChamferButton>
             </div>
 
             <div className="space-y-5 p-5 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 border border-[#26282E] bg-[#060708] p-4">
-                <div>
-                  <div className="font-mono-tech text-[10px] tracking-[0.14em] text-[#7C808A]">
-                    {selectedProduct.sku} // {selectedProduct.badge}
-                  </div>
-                  <div className="mt-1 font-tektur text-xl font-bold text-[#F5F5F7] uppercase">
-                    {lang === 'ru' ? selectedProduct.nameRu : selectedProduct.name}
-                  </div>
+              {/* Product Summary + Prominent Price */}
+              <div className="flex items-start justify-between gap-4 border-b border-[#26282E] pb-4">
+                <div className="min-w-0 space-y-1.5">
+                  <h3 className="font-tektur text-2xl font-bold leading-tight text-[#F5F5F7] uppercase">
+                    {friendlyProductName}
+                  </h3>
+                  <p className="text-[13px] leading-snug text-[#9499A4]">
+                    {lang === 'ru'
+                      ? selectedProduct.descriptionRu
+                      : selectedProduct.descriptionEn}
+                  </p>
+                  {promoApplied && selectedProduct.priceUsd > 0 && (
+                    <div className="inline-flex items-center gap-1.5 border border-[#FF2A2A]/60 bg-[#FF2A2A]/12 px-2 py-0.5 font-mono-tech text-[11px] font-bold tracking-[0.06em] text-[#F5F5F7]">
+                      <Sparkles className="h-3 w-3 text-[#FF2A2A]" />
+                      <span>{t.arsenal.promoApplied}</span>
+                    </div>
+                  )}
                 </div>
-                <div className="text-right">
-                  <div className="font-mono-tech text-[10px] tracking-[0.14em] text-[#7C808A]">
-                    {t.arsenal.totalLabel}
-                  </div>
-                  <div className="flex items-baseline justify-end gap-2">
-                    {promoApplied && selectedProduct.priceUsd > 0 && (
-                      <span className="font-mono-tech text-xs text-[#7C808A] line-through">
-                        ${selectedProduct.priceUsd}
-                      </span>
-                    )}
-                    <span className="font-tektur text-3xl font-bold text-[#F5F5F7]">
-                      {computedPrice}
-                    </span>
+
+                <div className="shrink-0 text-right">
+                  {promoApplied && selectedProduct.priceUsd > 0 && (
+                    <div className="font-mono-tech text-xs text-[#9499A4] line-through">
+                      ${selectedProduct.priceUsd}
+                    </div>
+                  )}
+                  <div className="font-tektur text-3xl font-bold text-[#F5F5F7]">
+                    {computedPrice}
                   </div>
                 </div>
               </div>
 
+              {/* Hidden-by-default Promo Code Toggle */}
               {selectedProduct.priceUsd > 0 && (
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.12em]">
-                    <span className="text-[#7C808A]">{t.arsenal.promoLabel}</span>
-                    {promoApplied && (
-                      <span className="flex items-center gap-1 text-[#F5F5F7]">
-                        <Sparkles className="h-3 w-3 text-[#FF2A2A]" />
-                        {profile.promoUnlocked
-                          ? t.arsenal.promoAutoHint
-                          : t.arsenal.promoApplied}
-                      </span>
-                    )}
-                    {promoError && (
-                      <span className="text-[#FF2A2A]">{t.arsenal.promoInvalid}</span>
-                    )}
-                  </div>
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSwitch();
+                      setPromoOpen((v) => !v);
+                      setPromoError(false);
+                    }}
+                    className="inline-flex cursor-pointer items-center gap-1.5 font-mono-tech text-[11px] tracking-[0.06em] text-[#9499A4] underline decoration-[#26282E] underline-offset-4 transition-colors hover:text-[#F5F5F7] hover:decoration-[#FF2A2A]"
+                  >
+                    <Tag className="h-3.5 w-3.5 text-[#FF2A2A]" />
+                    <span>
+                      {promoOpen ? t.arsenal.promoToggleClose : t.arsenal.promoToggleOpen}
+                    </span>
+                  </button>
 
-                  <form onSubmit={handleApplyPromo} className="flex gap-2">
-                    <input
-                      type="text"
-                      value={promoInput}
-                      onChange={(e) => {
-                        setPromoInput(e.target.value.toUpperCase());
-                        setPromoError(false);
-                      }}
-                      placeholder={t.arsenal.promoPlaceholder}
-                      className="flex-1 border border-[#26282E] bg-[#060708] px-3 py-2 font-mono-tech text-xs tracking-[0.12em] text-[#F5F5F7] outline-none focus:border-[#FF2A2A]"
-                    />
-                    <ChamferButton
-                      type="submit"
-                      cut={7}
-                      tone="secondary"
-                      innerClassName="px-4 py-2 font-tektur text-[10px] font-bold tracking-[0.1em]"
-                    >
-                      {t.arsenal.promoApply}
-                    </ChamferButton>
-                  </form>
+                  {promoOpen && (
+                    <form onSubmit={handleApplyPromo} className="mt-2.5 space-y-1.5">
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          autoFocus
+                          value={promoInput}
+                          onChange={(e) => {
+                            setPromoInput(e.target.value.toUpperCase());
+                            setPromoError(false);
+                          }}
+                          placeholder={t.arsenal.promoPlaceholder}
+                          className="flex-1 border border-[#26282E] bg-[#060708] px-3 py-2 font-mono-tech text-xs tracking-[0.1em] text-[#F5F5F7] outline-none focus:border-[#FF2A2A]"
+                        />
+                        <ChamferButton
+                          type="submit"
+                          cut={7}
+                          tone="secondary"
+                          innerClassName="px-4 py-2 font-tektur text-[11px] font-bold tracking-[0.08em]"
+                        >
+                          {t.arsenal.promoApply}
+                        </ChamferButton>
+                      </div>
+                      {promoError && (
+                        <div className="font-mono-tech text-[11px] text-[#FF2A2A]">
+                          {t.arsenal.promoInvalid}
+                        </div>
+                      )}
+                    </form>
+                  )}
                 </div>
               )}
 
-              <div>
-                <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {/* Payment Method Tabs */}
+              <div className="space-y-3">
+                <div className="grid grid-cols-2 gap-2">
                   {selectedProduct.priceUsd === 0 && (
                     <ChamferButton
                       cut={7}
@@ -653,7 +827,7 @@ export const ArsenalStore: React.FC = () => {
                         playSwitch();
                         setCheckoutTab('instant');
                       }}
-                      innerClassName="py-2 font-tektur text-[10px] font-bold tracking-[0.08em]"
+                      innerClassName="py-2.5 font-tektur text-[11px] font-bold tracking-[0.08em]"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>{t.arsenal.tabInstant}</span>
@@ -668,7 +842,7 @@ export const ArsenalStore: React.FC = () => {
                       playSwitch();
                       setCheckoutTab('telegram');
                     }}
-                    innerClassName="py-2 font-tektur text-[10px] font-bold tracking-[0.08em]"
+                    innerClassName="py-2.5 font-tektur text-[11px] font-bold tracking-[0.08em]"
                   >
                     <Send className="h-3.5 w-3.5" />
                     <span>{t.arsenal.tabTelegram}</span>
@@ -683,7 +857,7 @@ export const ArsenalStore: React.FC = () => {
                         playSwitch();
                         setCheckoutTab('crypto');
                       }}
-                      innerClassName="py-2 font-tektur text-[10px] font-bold tracking-[0.08em]"
+                      innerClassName="py-2.5 font-tektur text-[11px] font-bold tracking-[0.08em]"
                     >
                       <Wallet className="h-3.5 w-3.5" />
                       <span>{t.arsenal.tabCrypto}</span>
@@ -693,9 +867,7 @@ export const ArsenalStore: React.FC = () => {
 
                 {checkoutTab === 'instant' && (
                   <div className="space-y-3 border border-[#26282E] bg-[#060708] p-4">
-                    <div className="font-mono-tech text-xs text-[#F5F5F7]">
-                      {t.arsenal.instantDesc}
-                    </div>
+                    <p className="text-[13px] text-[#9499A4]">{t.arsenal.instantDesc}</p>
                     <ChamferButton
                       tone="primary"
                       cut={8}
@@ -704,7 +876,7 @@ export const ArsenalStore: React.FC = () => {
                       rel="noopener noreferrer"
                       onClick={playClickLatch}
                       className="w-full"
-                      innerClassName="py-3 font-tektur text-xs font-bold tracking-[0.12em]"
+                      innerClassName="py-3 font-tektur text-xs font-bold tracking-[0.1em]"
                     >
                       <Download className="h-4 w-4" />
                       <span>{t.arsenal.instantBtn}</span>
@@ -714,94 +886,89 @@ export const ArsenalStore: React.FC = () => {
 
                 {checkoutTab === 'telegram' && (
                   <div className="space-y-3 border border-[#26282E] bg-[#060708] p-4">
-                    <p className="text-xs text-[#7C808A]">{t.arsenal.tgInstructions}</p>
-                    <div className="border border-[#26282E] bg-[#111215] p-2.5 font-mono-tech text-[10px] leading-relaxed text-[#F5F5F7]">
-                      {tgOrderPayload}
-                    </div>
-                    <div className="flex flex-wrap gap-2.5">
-                      <ChamferButton
-                        tone="secondary"
-                        cut={7}
-                        onClick={() => handleCopy('tg-order', tgOrderPayload)}
-                        innerClassName="px-4 py-2.5 font-tektur text-[10px] font-bold tracking-[0.1em]"
-                      >
-                        {copiedKey === 'tg-order' ? (
-                          <Check className="h-3.5 w-3.5 text-[#FF2A2A]" />
-                        ) : (
-                          <Copy className="h-3.5 w-3.5" />
-                        )}
-                        <span>
-                          {copiedKey === 'tg-order'
-                            ? t.arsenal.copiedFlash
-                            : t.arsenal.copyOrderBtn}
-                        </span>
-                      </ChamferButton>
-
-                      <ChamferButton
-                        tone="primary"
-                        cut={7}
-                        href={paymentConfig.telegramDirect}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={playClickLatch}
-                        className="flex-1"
-                        innerClassName="px-4 py-2.5 font-tektur text-[10px] font-bold tracking-[0.1em]"
-                      >
-                        <Send className="h-3.5 w-3.5" />
-                        <span>{t.arsenal.openTgBtn}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </ChamferButton>
-                    </div>
+                    <p className="text-[13px] leading-relaxed text-[#9499A4]">
+                      {t.arsenal.tgInstructions}
+                    </p>
+                    <ChamferButton
+                      tone="primary"
+                      cut={8}
+                      href={tgDirectHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={handleTelegramClick}
+                      className="w-full"
+                      innerClassName="py-3.5 font-tektur text-xs font-bold tracking-[0.1em]"
+                    >
+                      <Send className="h-4 w-4" />
+                      <span>{t.arsenal.openTgBtn}</span>
+                    </ChamferButton>
+                    {tgCopiedToast && (
+                      <div className="flex items-center justify-center gap-1.5 font-mono-tech text-[11px] text-[#F5F5F7]">
+                        <Check className="h-3.5 w-3.5 text-[#FF2A2A]" />
+                        <span>{t.arsenal.orderCopiedNotice}</span>
+                      </div>
+                    )}
                   </div>
                 )}
 
                 {checkoutTab === 'crypto' && (
                   <div className="space-y-3 border border-[#26282E] bg-[#060708] p-4">
-                    <p className="text-xs text-[#7C808A]">{t.arsenal.cryptoInstructions}</p>
+                    <p className="text-[13px] leading-relaxed text-[#9499A4]">
+                      {t.arsenal.cryptoInstructions}
+                    </p>
 
-                    {[
-                      {
-                        key: 'trc20',
-                        label: 'USDT (TRC20)',
-                        address: paymentConfig.usdtTrc20,
-                      },
-                      {
-                        key: 'ton',
-                        label: 'TON (THE OPEN NETWORK)',
-                        address: paymentConfig.tonAddress,
-                      },
-                    ].map((wallet) => (
-                      <div
-                        key={wallet.key}
-                        className="flex flex-wrap items-center justify-between gap-2 border border-[#26282E] bg-[#111215] p-2.5"
-                      >
-                        <div className="min-w-0 flex-1">
-                          <div className="font-mono-tech text-[9px] tracking-[0.14em] text-[#FF2A2A]">
-                            {wallet.label}
-                          </div>
-                          <div className="truncate font-mono-tech text-[11px] text-[#F5F5F7]">
-                            {wallet.address}
-                          </div>
+                    {/* Compact Network Switcher */}
+                    <div className="inline-flex border border-[#26282E] bg-[#111215] p-0.5">
+                      {(['trc20', 'ton'] as const).map((net) => {
+                        const active = cryptoNetwork === net;
+                        return (
+                          <button
+                            key={net}
+                            type="button"
+                            onClick={() => {
+                              playSwitch();
+                              setCryptoNetwork(net);
+                            }}
+                            className={`cursor-pointer px-3.5 py-1.5 font-tektur text-[11px] font-bold tracking-[0.08em] transition-tactical ${
+                              active
+                                ? 'bg-[#FF2A2A] text-[#F5F5F7]'
+                                : 'text-[#9499A4] hover:text-[#F5F5F7]'
+                            }`}
+                          >
+                            {net === 'trc20' ? 'USDT TRC20' : 'TON'}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* Single Clean Address Row */}
+                    <div className="flex flex-wrap items-center justify-between gap-2.5 border border-[#26282E] bg-[#111215] px-3 py-2.5">
+                      <div className="min-w-0 flex-1">
+                        <div className="font-mono-tech text-[11px] tracking-[0.08em] text-[#FF2A2A]">
+                          {activeWallet.label}
                         </div>
-                        <ChamferButton
-                          tone="secondary"
-                          cut={6}
-                          onClick={() => handleCopy(wallet.key, wallet.address)}
-                          innerClassName="px-3 py-1.5 font-tektur text-[10px] font-bold tracking-[0.08em]"
-                        >
-                          {copiedKey === wallet.key ? (
-                            <Check className="h-3.5 w-3.5 text-[#FF2A2A]" />
-                          ) : (
-                            <Copy className="h-3.5 w-3.5" />
-                          )}
-                          <span>
-                            {copiedKey === wallet.key
-                              ? t.arsenal.copiedFlash
-                              : t.arsenal.copyAddr}
-                          </span>
-                        </ChamferButton>
+                        <div className="truncate font-mono-tech text-xs text-[#F5F5F7]">
+                          {activeWallet.address}
+                        </div>
                       </div>
-                    ))}
+                      <ChamferButton
+                        tone="secondary"
+                        cut={6}
+                        onClick={() => handleCopy(activeWallet.key, activeWallet.address)}
+                        innerClassName="px-3 py-2 font-tektur text-[11px] font-bold tracking-[0.06em]"
+                      >
+                        {copiedKey === activeWallet.key ? (
+                          <Check className="h-3.5 w-3.5 text-[#FF2A2A]" />
+                        ) : (
+                          <Copy className="h-3.5 w-3.5" />
+                        )}
+                        <span>
+                          {copiedKey === activeWallet.key
+                            ? t.arsenal.copiedFlash
+                            : t.arsenal.copyAddr}
+                        </span>
+                      </ChamferButton>
+                    </div>
                   </div>
                 )}
               </div>

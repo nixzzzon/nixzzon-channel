@@ -35,6 +35,65 @@ import { TacticalBar } from './TacticalBar';
 const ROLES: OperativeRole[] = ['CLIENT', 'CREATOR', 'OPERATIVE'];
 type DrawerTab = 'contract' | 'inventory' | 'log';
 
+function humanizeLogText(raw: string, lang: 'en' | 'ru'): string {
+  const s = raw.trim();
+  const isRu = lang === 'ru';
+
+  if (/stream_vod/i.test(s)) {
+    return isRu ? 'Просмотрена запись стрима' : 'Watched Stream VOD';
+  }
+  if (/edit_lab/i.test(s)) {
+    return isRu ? 'Просмотрен выпуск Edit Lab' : 'Watched Edit Lab Breakdown';
+  }
+  if (/main_video/i.test(s)) {
+    return isRu ? 'Просмотрено видео с канала' : 'Watched Main Channel Video';
+  }
+  if (/Watched transmission:|Просмотр трансляции:/i.test(s)) {
+    return isRu ? 'Просмотрен выпуск в Media Hub' : 'Watched Media Transmission';
+  }
+  if (/Inspected client edit:|Изучен клиентский кейс:/i.test(s)) {
+    return isRu ? 'Изучен клиентский кейс монтажа' : 'Inspected Client Production Edit';
+  }
+  if (/toggle_comms/i.test(s)) {
+    return isRu ? 'Настроены параметры системы' : 'Calibrated System Settings';
+  }
+  if (/arsenal_inspect/i.test(s)) {
+    return isRu ? 'Открыт товар в Арсенале' : 'Inspected Arsenal Loadout';
+  }
+  if (/hero_recon/i.test(s)) {
+    return isRu ? 'Проверен экран Hero' : 'Inspected Hero Monitor';
+  }
+  if (/class_calibration/i.test(s)) {
+    return isRu ? 'Выбран RPG-билд' : 'Selected RPG Build';
+  }
+  if (/explore_sections/i.test(s)) {
+    return isRu ? 'Изучены 3+ сектора сайта' : 'Explored 3+ Site Sectors';
+  }
+  if (/watch_transmission/i.test(s)) {
+    return isRu ? 'Просмотрен выпуск в Media Hub' : 'Watched Media Transmission';
+  }
+  if (/watch_client_edit/i.test(s)) {
+    return isRu ? 'Изучен клиентский кейс' : 'Inspected Client Production';
+  }
+  if (/card_drop/i.test(s)) {
+    return isRu ? 'Открыта карта награды' : 'Revealed Tactical Card Drop';
+  }
+  if (/NIX_DROP_10/i.test(s)) {
+    return isRu ? 'Открыт промокод -10%' : 'Unlocked -10% Promo Code';
+  }
+  if (/SECRET_SFX_DROP/i.test(s)) {
+    return isRu ? 'Открыт бонусный SFX-пак' : 'Unlocked Secret SFX Pack';
+  }
+  if (/BRO_BAZA_PASS/i.test(s)) {
+    return isRu ? 'Открыт пропуск Bro Baza' : 'Unlocked Bro Baza Pass';
+  }
+  if (/NIXZZON_WALLPAPERS/i.test(s)) {
+    return isRu ? 'Открыт пак 4K-обоев' : 'Unlocked 4K Wallpapers';
+  }
+
+  return s;
+}
+
 const CallingCardBannerSvg: React.FC<{ styleIndex: number }> = ({ styleIndex }) => {
   if (styleIndex === 2) {
     return (
@@ -215,7 +274,7 @@ export const OperativeDrawer: React.FC = () => {
               setDrawerOpen(false);
             }}
             onMouseEnter={playHoverTick}
-            innerClassName="px-2.5 py-1 font-tektur text-[10px] tracking-[0.1em]"
+            innerClassName="px-2.5 py-1 font-tektur text-[11px] tracking-[0.1em]"
           >
             <X className="h-3 w-3" />
             <span>{t.drawer.close}</span>
@@ -248,7 +307,7 @@ export const OperativeDrawer: React.FC = () => {
                     type="button"
                     onClick={cycleAvatar}
                     onMouseEnter={playHoverTick}
-                    className="flex cursor-pointer items-center gap-1 font-mono-tech text-[8px] tracking-[0.1em] text-[#7C808A] hover:text-[#F5F5F7]"
+                    className="flex cursor-pointer items-center gap-1 font-mono-tech text-[11px] tracking-[0.1em] text-[#9499A4] hover:text-[#F5F5F7]"
                   >
                     <RefreshCw className="h-2.5 w-2.5 text-[#FF2A2A]" />
                     <span>{t.drawer.cycleAvatar}</span>
@@ -286,7 +345,7 @@ export const OperativeDrawer: React.FC = () => {
                             playClickLatch();
                             setEditingCallsign(true);
                           }}
-                          className="cursor-pointer text-[#7C808A] hover:text-[#FF2A2A]"
+                          className="cursor-pointer text-[#9499A4] hover:text-[#FF2A2A]"
                           aria-label="Edit Callsign"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
@@ -299,7 +358,7 @@ export const OperativeDrawer: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[9px] tracking-[0.1em]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[11px] tracking-[0.1em]">
                     <span className={contract.allComplete ? 'font-bold text-[#FF2A2A]' : 'text-[#F5F5F7]'}>
                       {contract.allComplete
                         ? t.drawer.eliteRank
@@ -310,7 +369,7 @@ export const OperativeDrawer: React.FC = () => {
                     <button
                       type="button"
                       onClick={cycleCallingCard}
-                      className="flex cursor-pointer items-center gap-1 text-[#7C808A] hover:text-[#F5F5F7]"
+                      className="flex cursor-pointer items-center gap-1 text-[#9499A4] hover:text-[#F5F5F7]"
                     >
                       <Layers className="h-2.5 w-2.5 text-[#FF2A2A]" />
                       <span>
@@ -330,10 +389,10 @@ export const OperativeDrawer: React.FC = () => {
                             playSwitch();
                             updateRole(role);
                           }}
-                          className={`cursor-pointer border py-0.5 font-mono-tech text-[8px] tracking-[0.08em] transition-tactical ${
+                          className={`cursor-pointer border py-0.5 font-mono-tech text-[11px] tracking-[0.08em] transition-tactical ${
                             active
                               ? 'border-[#FF2A2A] bg-[#FF2A2A]/20 text-[#F5F5F7]'
-                              : 'border-[#26282E] bg-[#060708]/85 text-[#7C808A] hover:text-[#F5F5F7]'
+                              : 'border-[#26282E] bg-[#060708]/85 text-[#9499A4] hover:text-[#F5F5F7]'
                           }`}
                         >
                           {t.drawer.roles[role]}
@@ -346,11 +405,11 @@ export const OperativeDrawer: React.FC = () => {
 
               {/* XP Bar */}
               <div className="relative z-10 mt-3 border-t border-[#26282E] pt-2">
-                <div className="mb-1.5 flex justify-between font-mono-tech text-[9px] tracking-[0.12em]">
+                <div className="mb-1.5 flex justify-between font-mono-tech text-[11px] tracking-[0.12em]">
                   <span className="font-bold text-[#F5F5F7]">
                     {profile.xp} {t.drawer.xpProgress}
                   </span>
-                  <span className="text-[#7C808A]">
+                  <span className="text-[#9499A4]">
                     {xpToNextLevel > 0
                       ? `${xpToNextLevel} XP -> ${t.drawer.nextLevel}`
                       : t.drawer.maxLevel}
@@ -403,7 +462,7 @@ export const OperativeDrawer: React.FC = () => {
                     setActiveTab(id);
                   }}
                   onMouseEnter={playHoverTick}
-                  innerClassName="py-2 font-tektur text-[10px] font-bold tracking-[0.1em]"
+                  innerClassName="py-2 font-tektur text-[11px] font-bold tracking-[0.1em]"
                 >
                   <Icon className="h-3.5 w-3.5" />
                   <span>{label}</span>
@@ -421,7 +480,7 @@ export const OperativeDrawer: React.FC = () => {
           {/* TAB 1: 3-STEP OPERATIONAL CONTRACT */}
           {activeTab === 'contract' && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.14em] text-[#7C808A]">
+              <div className="flex items-center justify-between font-mono-tech text-[11px] tracking-[0.14em] text-[#9499A4]">
                 <span>{t.drawer.contractTitle}</span>
                 <span className={`font-tektur font-bold ${contract.allComplete ? 'text-[#FF2A2A]' : 'text-[#F5F5F7]'}`}>
                   {contract.completedCount}/3
@@ -443,10 +502,10 @@ export const OperativeDrawer: React.FC = () => {
                   >
                     <div className="flex items-start gap-3">
                       <span
-                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border font-mono-tech text-[9px] font-bold ${
+                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border font-mono-tech text-[11px] font-bold ${
                           step.done
                             ? 'border-[#FF2A2A] bg-[#FF2A2A] text-[#F5F5F7]'
-                            : 'border-[#26282E] bg-[#111215] text-[#7C808A]'
+                            : 'border-[#26282E] bg-[#111215] text-[#9499A4]'
                         }`}
                       >
                         {step.done ? <Check className="h-3 w-3" /> : step.code}
@@ -455,13 +514,13 @@ export const OperativeDrawer: React.FC = () => {
                         <div className="font-tektur text-xs font-bold tracking-[0.06em] text-[#F5F5F7]">
                           {step.title}
                         </div>
-                        <div className="mt-1 text-[11px] leading-snug text-[#7C808A]">
+                        <div className="mt-1 text-[11px] leading-snug text-[#9499A4]">
                           {step.desc}
                         </div>
                       </div>
                     </div>
 
-                    <span className="shrink-0 font-mono-tech text-[9px] font-bold tracking-[0.12em] text-[#7C808A]">
+                    <span className="shrink-0 font-mono-tech text-[11px] font-bold tracking-[0.12em] text-[#9499A4]">
                       {step.done ? 'DONE' : 'GO'}
                     </span>
                   </button>
@@ -476,7 +535,7 @@ export const OperativeDrawer: React.FC = () => {
                     : 'border-[#26282E] bg-[#060708]'
                 }`}
               >
-                <div className="flex items-center gap-2 font-tektur text-[10px] font-bold tracking-[0.12em] text-[#F5F5F7]">
+                <div className="flex items-center gap-2 font-tektur text-[11px] font-bold tracking-[0.12em] text-[#F5F5F7]">
                   <Sparkles className="h-3.5 w-3.5 text-[#FF2A2A]" />
                   <span>
                     {contract.allComplete
@@ -484,7 +543,7 @@ export const OperativeDrawer: React.FC = () => {
                       : t.drawer.contractRewardTitle}
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#7C808A]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#9499A4]">
                   {contract.allComplete
                     ? t.drawer.contractDoneDesc
                     : t.drawer.contractRewardDesc}
@@ -503,13 +562,13 @@ export const OperativeDrawer: React.FC = () => {
                 innerClassName="p-3.5"
               >
                 <div className="mb-1.5 flex items-center justify-between">
-                  <span className="font-mono-tech text-[10px] tracking-[0.12em] text-[#7C808A]">
+                  <span className="font-mono-tech text-[11px] tracking-[0.12em] text-[#9499A4]">
                     {t.drawer.promoTitle}
                   </span>
                   {profile.promoUnlocked ? (
                     <Sparkles className="h-3.5 w-3.5 text-[#FF2A2A]" />
                   ) : (
-                    <Lock className="h-3.5 w-3.5 text-[#7C808A]" />
+                    <Lock className="h-3.5 w-3.5 text-[#9499A4]" />
                   )}
                 </div>
 
@@ -521,7 +580,7 @@ export const OperativeDrawer: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleCopy('promo', PROMO_CODE)}
-                      className="flex cursor-pointer items-center gap-1 font-tektur text-[10px] font-bold text-[#F5F5F7] hover:text-[#FF2A2A]"
+                      className="flex cursor-pointer items-center gap-1 font-tektur text-[11px] font-bold text-[#F5F5F7] hover:text-[#FF2A2A]"
                     >
                       {copiedKey === 'promo' ? (
                         <Check className="h-3.5 w-3.5 text-[#FF2A2A]" />
@@ -534,18 +593,18 @@ export const OperativeDrawer: React.FC = () => {
                     </button>
                   </div>
                 ) : (
-                  <div className="font-mono-tech text-[10px] text-[#7C808A]">
+                  <div className="font-mono-tech text-[11px] text-[#9499A4]">
                     {t.drawer.promoLocked}
                   </div>
                 )}
               </ChamferBox>
 
               <div className="space-y-2">
-                <div className="font-mono-tech text-[10px] tracking-[0.14em] text-[#7C808A]">
+                <div className="font-mono-tech text-[11px] tracking-[0.14em] text-[#9499A4]">
                   {t.drawer.inventoryCards} ({profile.inventory.cards.length})
                 </div>
                 {profile.inventory.cards.length === 0 ? (
-                  <div className="border border-[#26282E] bg-[#060708] p-3 font-mono-tech text-[10px] text-[#7C808A]">
+                  <div className="border border-[#26282E] bg-[#060708] p-3 font-mono-tech text-[11px] text-[#9499A4]">
                     {t.drawer.inventoryEmpty}
                   </div>
                 ) : (
@@ -557,14 +616,14 @@ export const OperativeDrawer: React.FC = () => {
                           key={cardId}
                           className="border border-[#F5F5F7]/30 bg-[#060708] p-3"
                         >
-                          <div className="flex items-center justify-between font-tektur text-[10px] font-bold">
+                          <div className="flex items-center justify-between font-tektur text-[11px] font-bold">
                             <span className="text-[#F5F5F7]">{card.rarity}</span>
                             <span className="text-[#FF2A2A]">{card.code}</span>
                           </div>
                           <div className="mt-1 font-tektur text-xs font-bold text-[#F5F5F7]">
                             {card.title}
                           </div>
-                          <div className="mt-1 text-xs text-[#7C808A]">{card.effect}</div>
+                          <div className="mt-1 text-xs text-[#9499A4]">{card.effect}</div>
                         </div>
                       );
                     })}
@@ -573,7 +632,7 @@ export const OperativeDrawer: React.FC = () => {
               </div>
 
               <div className="space-y-2">
-                <div className="font-mono-tech text-[10px] tracking-[0.14em] text-[#7C808A]">
+                <div className="font-mono-tech text-[11px] tracking-[0.14em] text-[#9499A4]">
                   {t.drawer.inventoryBonuses} ({profile.inventory.bonuses.length})
                 </div>
                 {profile.inventory.bonuses.map((bonusId) => {
@@ -587,7 +646,7 @@ export const OperativeDrawer: React.FC = () => {
                         <div className="font-tektur text-xs font-bold text-[#F5F5F7]">
                           {bonus.title}
                         </div>
-                        <div className="font-mono-tech text-[10px] text-[#FF2A2A]">
+                        <div className="font-mono-tech text-[11px] text-[#FF2A2A]">
                           {bonus.code}
                         </div>
                       </div>
@@ -632,13 +691,13 @@ export const OperativeDrawer: React.FC = () => {
                   <div className="font-tektur text-xs font-bold text-[#F5F5F7]">
                     {t.drawer.cloudSyncTitle}
                   </div>
-                  <div className="font-mono-tech text-[9px] tracking-[0.08em] text-[#7C808A]">
+                  <div className="font-mono-tech text-[11px] tracking-[0.08em] text-[#9499A4]">
                     {t.drawer.cloudSyncSub}
                   </div>
                 </div>
               </div>
 
-              <div className="font-mono-tech text-[10px] tracking-[0.14em] text-[#7C808A]">
+              <div className="font-mono-tech text-[11px] tracking-[0.14em] text-[#9499A4]">
                 {t.drawer.logTitle}
               </div>
 
@@ -649,15 +708,18 @@ export const OperativeDrawer: React.FC = () => {
                     className="flex items-start justify-between gap-2 border-l-2 border-[#26282E] bg-[#060708] px-3 py-2 text-xs"
                   >
                     <div>
-                      <span className="mr-2 font-mono-tech text-[10px] text-[#7C808A]">
+                      <span className="mr-2 font-mono-tech text-[11px] text-[#9499A4]">
                         [{entry.timestamp}]
                       </span>
                       <span className="text-[#F5F5F7]">
-                        {lang === 'ru' ? entry.actionRu : entry.actionEn}
+                        {humanizeLogText(
+                          lang === 'ru' ? entry.actionRu : entry.actionEn,
+                          lang
+                        )}
                       </span>
                     </div>
                     {entry.xpDelta && (
-                      <span className="shrink-0 font-tektur text-[10px] font-bold text-[#FF2A2A]">
+                      <span className="shrink-0 font-tektur text-[11px] font-bold text-[#FF2A2A]">
                         +{entry.xpDelta} XP
                       </span>
                     )}

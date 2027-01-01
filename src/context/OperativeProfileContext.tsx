@@ -116,6 +116,89 @@ export interface ProfileStorageAdapter {
   save: (profile: OperativeProfile) => void;
 }
 
+const QUEST_LOG_LABELS: Record<QuestId, { en: string; ru: string }> = {
+  explore_sections: {
+    en: 'Explored 3+ Site Sectors',
+    ru: 'Изучены 3+ сектора сайта',
+  },
+  toggle_comms: {
+    en: 'Calibrated System Settings',
+    ru: 'Настроены параметры системы',
+  },
+  hero_recon: {
+    en: 'Inspected Hero Monitor',
+    ru: 'Проверен экран Hero',
+  },
+  class_calibration: {
+    en: 'Selected RPG Build',
+    ru: 'Выбран RPG-билд',
+  },
+  watch_transmission: {
+    en: 'Watched Media Transmission',
+    ru: 'Просмотрен выпуск в Media Hub',
+  },
+  watch_client_edit: {
+    en: 'Inspected Client Production',
+    ru: 'Изучен клиентский кейс',
+  },
+  arsenal_inspect: {
+    en: 'Inspected Arsenal Loadout',
+    ru: 'Открыт товар в Арсенале',
+  },
+  card_drop: {
+    en: 'Revealed Tactical Card Drop',
+    ru: 'Открыта карта награды',
+  },
+};
+
+const BONUS_LOG_LABELS: Record<RewardBonusId, { en: string; ru: string }> = {
+  NIX_DROP_10: {
+    en: 'Unlocked -10% Promo Code',
+    ru: 'Открыт промокод -10%',
+  },
+  SECRET_SFX_DROP: {
+    en: 'Unlocked Secret SFX Pack',
+    ru: 'Открыт бонусный SFX-пак',
+  },
+  BRO_BAZA_PASS: {
+    en: 'Unlocked Bro Baza Pass',
+    ru: 'Открыт пропуск Bro Baza',
+  },
+  NIXZZON_WALLPAPERS: {
+    en: 'Unlocked 4K Wallpapers',
+    ru: 'Открыт пак 4K-обоев',
+  },
+};
+
+const CLASS_LOG_LABELS: Record<RpgClassId, { en: string; ru: string }> = {
+  CYBER_ATHLETE: {
+    en: 'Cyber Athlete',
+    ru: 'Cyber Athlete',
+  },
+  CONTENT_ARCHITECT: {
+    en: 'Content Architect',
+    ru: 'Content Architect',
+  },
+  SOLO_SURVIVOR: {
+    en: 'Solo Survivor',
+    ru: 'Solo Survivor',
+  },
+};
+
+function formatTransmissionLog(projectId: string): { en: string; ru: string } {
+  const lower = projectId.toLowerCase();
+  if (lower.includes('stream_vod')) {
+    return { en: 'Watched Stream VOD', ru: 'Просмотрена запись стрима' };
+  }
+  if (lower.includes('edit_lab')) {
+    return { en: 'Watched Edit Lab Breakdown', ru: 'Просмотрен выпуск Edit Lab' };
+  }
+  if (lower.includes('main_video')) {
+    return { en: 'Watched Main Channel Video', ru: 'Просмотрено видео с канала' };
+  }
+  return { en: 'Watched Media Transmission', ru: 'Просмотрен выпуск в Media Hub' };
+}
+
 function nowTimeStr(): string {
   const d = new Date();
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
@@ -431,8 +514,8 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
           unlockedAchievements: nextAchievements,
           activityLog: [
             makeLog(
-              `Build selected: ${classId.replace('_', ' ')}`,
-              `Выбран билд: ${classId.replace('_', ' ')}`,
+              `Build selected: ${CLASS_LOG_LABELS[classId].en}`,
+              `Выбран билд: ${CLASS_LOG_LABELS[classId].ru}`,
               reward || undefined
             ),
             ...prev.activityLog,
@@ -480,8 +563,8 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
             reward > 0
               ? [
                   makeLog(
-                    `Watched transmission: ${projectId}`,
-                    `Просмотр трансляции: ${projectId}`,
+                    formatTransmissionLog(projectId).en,
+                    formatTransmissionLog(projectId).ru,
                     reward
                   ),
                   ...prev.activityLog,
@@ -531,8 +614,8 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
             reward > 0
               ? [
                   makeLog(
-                    `Inspected client edit: ${videoId}`,
-                    `Изучен клиентский кейс: ${videoId}`,
+                    'Inspected Client Production Edit',
+                    'Изучен клиентский кейс монтажа',
                     reward
                   ),
                   ...prev.activityLog,
@@ -647,8 +730,8 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
           },
           activityLog: [
             makeLog(
-              `Unlocked Card Drop: ${bonusId}`,
-              `Получен дроп: ${bonusId}`,
+              BONUS_LOG_LABELS[bonusId].en,
+              BONUS_LOG_LABELS[bonusId].ru,
               reward || undefined
             ),
             ...prev.activityLog,
@@ -689,8 +772,8 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
           unlockedAchievements: nextAchievements,
           activityLog: [
             makeLog(
-              `Mission completed: ${questId}`,
-              `Миссия выполнена: ${questId}`,
+              QUEST_LOG_LABELS[questId].en,
+              QUEST_LOG_LABELS[questId].ru,
               xpReward
             ),
             ...prev.activityLog,

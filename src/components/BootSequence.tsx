@@ -118,7 +118,7 @@ export const BootSequence: React.FC<BootSequenceProps> = ({ onComplete }) => {
               <div className="font-display text-lg font-bold tracking-[0.14em] text-white">
                 NIXZZON.CHANNEL
               </div>
-              <div className="font-mono-tech text-[10px] tracking-[0.16em] text-[#FF2A2A]">
+              <div className="font-mono-tech text-[11px] tracking-[0.16em] text-[#FF2A2A]">
                 TACTICAL TERMINAL OS
               </div>
             </div>
@@ -152,7 +152,7 @@ export const BootSequence: React.FC<BootSequenceProps> = ({ onComplete }) => {
             />
           </div>
 
-          <div className="grid grid-cols-3 gap-2 pt-2 text-[10px] text-[#8E92A4]">
+          <div className="grid grid-cols-3 gap-2 pt-2 text-[11px] text-[#8E92A4]">
             <div className={phase >= 0 ? 'text-white' : ''}>[OK] CORE</div>
             <div className={phase >= 1 ? 'text-white' : ''}>
               {phase >= 1 ? '[OK] TELEMETRY' : '[..] TELEMETRY'}

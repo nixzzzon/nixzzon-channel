@@ -145,6 +145,8 @@ export interface ProductItem {
   specsRu: string;
   descriptionEn: string;
   descriptionRu: string;
+  bulletsEn?: string[];
+  bulletsRu?: string[];
   highlights: string[];
   instantDownloadUrl?: string;
 }

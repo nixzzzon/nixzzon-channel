@@ -65,7 +65,7 @@ export const TacticalBar: React.FC<TacticalBarProps> = ({
     tone === 'white'
       ? 'bg-[#F5F5F7] shadow-[0_0_8px_rgba(245,245,247,0.5)]'
       : tone === 'slate'
-        ? 'bg-[#7C808A]'
+        ? 'bg-[#9499A4]'
         : 'bg-[#FF2A2A] anamorphic-bar';
 
   return (

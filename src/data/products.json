@@ -20,6 +20,16 @@
       "specsRu": "XP-КВЕСТЫ // МАТРИЦА ПРИВЫЧЕК // OS",
       "descriptionEn": "Flagship life-gamification OS: turn habits, workouts & production sprints into XP quests.",
       "descriptionRu": "Флагманская система геймификации жизни: привычки, спорт и продакшн в формате XP-квестов.",
+      "bulletsEn": [
+        "XP quests & daily habit matrix",
+        "Character stats & level progression",
+        "One-time system — zero subscriptions"
+      ],
+      "bulletsRu": [
+        "XP-квесты и матрица привычек",
+        "Статы персонажа и уровни",
+        "Готовая система без подписки"
+      ],
       "highlights": ["SYSTEM OS", "XP MATRIX", "FLAGSHIP"]
     },
     {

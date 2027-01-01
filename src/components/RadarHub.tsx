@@ -38,19 +38,19 @@ const InteractiveCommandRadarSvg: React.FC<{
         const x2 = 90 + Math.cos(a) * 80;
         const y2 = 90 + Math.sin(a) * 80;
         return (
-          <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#7C808A" strokeOpacity="0.5" strokeWidth="1" />
+          <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#9499A4" strokeOpacity="0.5" strokeWidth="1" />
         );
       })}
-      <text x="90" y="16" textAnchor="middle" fill="#7C808A" className="font-mono-tech text-[6px]">
+      <text x="90" y="16" textAnchor="middle" fill="#9499A4" className="font-mono-tech text-[6px]">
         000°
       </text>
-      <text x="166" y="92" textAnchor="end" fill="#7C808A" className="font-mono-tech text-[6px]">
+      <text x="166" y="92" textAnchor="end" fill="#9499A4" className="font-mono-tech text-[6px]">
         090°
       </text>
-      <text x="90" y="169" textAnchor="middle" fill="#7C808A" className="font-mono-tech text-[6px]">
+      <text x="90" y="169" textAnchor="middle" fill="#9499A4" className="font-mono-tech text-[6px]">
         180°
       </text>
-      <text x="14" y="92" textAnchor="start" fill="#7C808A" className="font-mono-tech text-[6px]">
+      <text x="14" y="92" textAnchor="start" fill="#9499A4" className="font-mono-tech text-[6px]">
         270°
       </text>
 
@@ -124,7 +124,7 @@ const InteractiveCommandRadarSvg: React.FC<{
               cx={node.radarX}
               cy={node.radarY}
               r={isLocked ? 4.2 : 2.6}
-              fill={isLocked ? '#F5F5F7' : '#7C808A'}
+              fill={isLocked ? '#F5F5F7' : '#9499A4'}
             />
           </g>
         );
@@ -219,7 +219,7 @@ const PlatformVectorIcon: React.FC<{ id: string; size?: string; className?: stri
 
 export const RadarHub: React.FC = () => {
   const { t } = useLanguage();
-  const { playRadarPing, playClickLatch } = useTacticalAudio();
+  const { playRadarPing, playSoftHover } = useTacticalAudio();
   const [lockedNode, setLockedNode] = useState<SocialNode | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
   const liveMetrics = useLiveMetrics();
@@ -293,7 +293,7 @@ export const RadarHub: React.FC = () => {
 
   const handleLockNode = (node: SocialNode) => {
     if (lockedNode?.id !== node.id) {
-      playRadarPing();
+      playSoftHover({ gain: 0.12, throttleMs: 160 });
     }
     setLockedNode(node);
   };
@@ -339,8 +339,8 @@ export const RadarHub: React.FC = () => {
 
                 <div className="space-y-2 text-center sm:text-left">
                   <div
-                    className={`inline-flex items-center gap-2 font-mono-tech text-[10px] font-bold tracking-[0.16em] transition-colors ${
-                      lockedNode ? 'text-[#FF2A2A]' : 'text-[#7C808A]'
+                    className={`inline-flex items-center gap-2 font-mono-tech text-[11px] font-bold tracking-[0.16em] transition-colors ${
+                      lockedNode ? 'text-[#FF2A2A]' : 'text-[#9499A4]'
                     }`}
                   >
                     <Radio className="h-3.5 w-3.5 animate-pulse" />
@@ -356,7 +356,7 @@ export const RadarHub: React.FC = () => {
                   </h3>
 
                   {lockedNode && (
-                    <div className="font-tektur text-xs font-semibold tracking-[0.1em] text-[#7C808A]">
+                    <div className="font-tektur text-xs font-semibold tracking-[0.1em] text-[#9499A4]">
                       {lockedNode.metric}
                     </div>
                   )}
@@ -370,7 +370,7 @@ export const RadarHub: React.FC = () => {
                   href={socials.commandHq.discordUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={playClickLatch}
+                  onClick={playRadarPing}
                   onMouseEnter={() => handleLockNode(tier1Nodes[1])}
                   onMouseLeave={() => setLockedNode(null)}
                   className="flex-1 sm:flex-initial"
@@ -386,7 +386,7 @@ export const RadarHub: React.FC = () => {
                   href={socials.commandHq.telegramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={playClickLatch}
+                  onClick={playRadarPing}
                   onMouseEnter={() => handleLockNode(tier1Nodes[2])}
                   onMouseLeave={() => setLockedNode(null)}
                   className="flex-1 sm:flex-initial"
@@ -401,7 +401,7 @@ export const RadarHub: React.FC = () => {
         </div>
 
         {/* Core Channels — Strictly Black/Gray/White, Red Laser Lock on Hover */}
-        <div className="mb-3 font-mono-tech text-[10px] tracking-[0.15em] text-[#7C808A]">
+        <div className="mb-3 font-mono-tech text-[11px] tracking-[0.15em] text-[#9499A4]">
           {t.radar.tier1Title}
         </div>
         <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -416,7 +416,7 @@ export const RadarHub: React.FC = () => {
                 rel="noopener noreferrer"
                 onMouseEnter={() => handleLockNode(node)}
                 onMouseLeave={() => setLockedNode(null)}
-                onClick={playClickLatch}
+                onClick={playRadarPing}
                 className="group block"
               >
                 <TacticalPanel
@@ -438,10 +438,10 @@ export const RadarHub: React.FC = () => {
                       <PlatformVectorIcon id={node.id} size="h-6 w-6" />
                     </div>
                     <span
-                      className={`border px-2 py-0.5 font-tektur text-[9px] font-bold tracking-[0.1em] transition-colors ${
+                      className={`border px-2 py-0.5 font-tektur text-[11px] font-bold tracking-[0.1em] transition-colors ${
                         isLocked
                           ? 'border-[#FF2A2A] bg-[#FF2A2A] text-[#F5F5F7]'
-                          : 'border-[#26282E] text-[#7C808A]'
+                          : 'border-[#26282E] text-[#9499A4]'
                       }`}
                     >
                       {t.radar.connect}
@@ -449,7 +449,7 @@ export const RadarHub: React.FC = () => {
                   </div>
 
                   <div className="my-3.5">
-                    <div className="font-mono-tech text-[9px] tracking-[0.12em] text-[#7C808A]">
+                    <div className="font-mono-tech text-[11px] tracking-[0.12em] text-[#9499A4]">
                       {node.platform}
                     </div>
                     <div className="mt-0.5 font-tektur text-xl font-bold text-[#F5F5F7] uppercase">
@@ -459,15 +459,15 @@ export const RadarHub: React.FC = () => {
 
                   <div className="flex items-center justify-between border-t border-[#26282E] pt-2.5">
                     <span
-                      className={`font-tektur text-[10px] font-bold tracking-[0.08em] transition-colors ${
-                        isLocked ? 'text-[#F5F5F7]' : 'text-[#7C808A]'
+                      className={`font-tektur text-[11px] font-bold tracking-[0.08em] transition-colors ${
+                        isLocked ? 'text-[#F5F5F7]' : 'text-[#9499A4]'
                       }`}
                     >
                       {node.metric}
                     </span>
                     <ArrowUpRight
                       className={`h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                        isLocked ? 'text-[#FF2A2A]' : 'text-[#7C808A]'
+                        isLocked ? 'text-[#FF2A2A]' : 'text-[#9499A4]'
                       }`}
                     />
                   </div>
@@ -478,7 +478,7 @@ export const RadarHub: React.FC = () => {
         </div>
 
         {/* Auxiliary Nodes */}
-        <div className="mb-3 font-mono-tech text-[10px] tracking-[0.15em] text-[#7C808A]">
+        <div className="mb-3 font-mono-tech text-[11px] tracking-[0.15em] text-[#9499A4]">
           {t.radar.tier2Title}
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -493,7 +493,7 @@ export const RadarHub: React.FC = () => {
                 rel="noopener noreferrer"
                 onMouseEnter={() => handleLockNode(node)}
                 onMouseLeave={() => setLockedNode(null)}
-                onClick={playClickLatch}
+                onClick={playRadarPing}
                 className="group block"
               >
                 <TacticalPanel
@@ -518,8 +518,8 @@ export const RadarHub: React.FC = () => {
                         {node.platform} · {node.handle}
                       </div>
                       <div
-                        className={`truncate font-mono-tech text-[9px] tracking-[0.08em] transition-colors ${
-                          isLocked ? 'text-[#F5F5F7]' : 'text-[#7C808A]'
+                        className={`truncate font-mono-tech text-[11px] tracking-[0.08em] transition-colors ${
+                          isLocked ? 'text-[#F5F5F7]' : 'text-[#9499A4]'
                         }`}
                       >
                         {node.metric}
@@ -528,7 +528,7 @@ export const RadarHub: React.FC = () => {
                   </div>
                   <ArrowUpRight
                     className={`h-4 w-4 shrink-0 transition-colors ${
-                      isLocked ? 'text-[#FF2A2A]' : 'text-[#7C808A]'
+                      isLocked ? 'text-[#FF2A2A]' : 'text-[#9499A4]'
                     }`}
                   />
                 </TacticalPanel>
