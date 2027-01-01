@@ -4,11 +4,14 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
+import type { User } from '@supabase/supabase-js';
 import {
   Achievement,
   ActivityLogEntry,
+  AuthProvider,
   BeaconId,
   BuffCardId,
   OperativeProfile,
@@ -19,11 +22,48 @@ import {
 } from '../types';
 import { useTacticalAudio } from '../hooks/useTacticalAudio';
 import { TOTAL_OPERATIVE_AVATARS } from '../components/OperativeAvatars';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 const STORAGE_KEY = 'nixzzon_operative_profile_v3';
+const MAX_ACTIVITY_LOG = 30;
+const AUTO_SAVE_DEBOUNCE_MS = 800;
 
 export const PROMO_CODE = 'NIX-DROP-10';
 export const LEVEL_THRESHOLDS = [0, 80, 180, 320, 500];
+
+const VALID_QUESTS: QuestId[] = [
+  'explore_sections',
+  'toggle_comms',
+  'hero_recon',
+  'class_calibration',
+  'watch_transmission',
+  'watch_client_edit',
+  'arsenal_inspect',
+  'card_drop',
+];
+
+const VALID_BUFF_CARDS: BuffCardId[] = [
+  'overclocked_timeline',
+  'endurance_core',
+  'night_ops',
+  'alpha_creator',
+];
+
+const VALID_BONUSES: RewardBonusId[] = [
+  'NIX_DROP_10',
+  'SECRET_SFX_DROP',
+  'BRO_BAZA_PASS',
+  'NIXZZON_WALLPAPERS',
+];
+
+const VALID_CLASSES: RpgClassId[] = [
+  'CYBER_ATHLETE',
+  'CONTENT_ARCHITECT',
+  'SOLO_SURVIVOR',
+];
+
+const VALID_ROLES: OperativeRole[] = ['CLIENT', 'CREATOR', 'OPERATIVE'];
+const VALID_BEACONS: BeaconId[] = ['profile', 'hero_video', 'codex', 'card_drop'];
 
 export const ACHIEVEMENTS_CATALOG: Achievement[] = [
   {
@@ -108,7 +148,409 @@ export const ACHIEVEMENTS_CATALOG: Achievement[] = [
   },
 ];
 
-// Prepared storage adapter for Sprint 6 Cloud Sync (Discord / Google)
+export type CloudSyncStatus = 'idle' | 'syncing' | 'synced' | 'error';
+
+export interface CloudUserInfo {
+  id: string;
+  provider: AuthProvider;
+  email?: string | null;
+}
+
+interface CloudOperativeRow {
+  id: string;
+  callsign: string | null;
+  avatar_url: string | null;
+  provider: string | null;
+  xp: number | null;
+  level: number | null;
+  selected_build: string | null;
+  contract_steps: unknown;
+  inventory: unknown;
+  activity_log: unknown;
+  updated_at?: string | null;
+}
+
+function sanitizeCallsign(raw: string | undefined | null): string {
+  if (!raw) return '';
+  return raw
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9_-]/g, '')
+    .slice(0, 14);
+}
+
+function isAutoCallsign(callsign: string): boolean {
+  return /^OP-\d{4}$/.test(callsign.trim().toUpperCase());
+}
+
+function isSafeAvatarUrl(url: unknown): url is string {
+  return typeof url === 'string' && /^https:\/\//i.test(url.trim());
+}
+
+function extractAuthProvider(user: User): AuthProvider {
+  const appProvider = String(user.app_metadata?.provider || '').toLowerCase();
+  if (appProvider === 'discord' || appProvider === 'google') {
+    return appProvider;
+  }
+  const identityProvider = String(
+    user.identities?.[0]?.provider || ''
+  ).toLowerCase();
+  if (identityProvider === 'discord') return 'discord';
+  return 'google';
+}
+
+function extractOAuthMetadata(user: User): {
+  callsign: string;
+  avatarUrl: string | null;
+} {
+  const meta = (user.user_metadata || {}) as Record<string, unknown>;
+  const customClaims = (meta.custom_claims || {}) as Record<string, unknown>;
+
+  const nameCandidates = [
+    customClaims.global_name,
+    meta.preferred_username,
+    meta.user_name,
+    meta.full_name,
+    meta.name,
+    user.email ? user.email.split('@')[0] : '',
+  ];
+
+  let callsign = '';
+  for (const candidate of nameCandidates) {
+    if (typeof candidate === 'string') {
+      const cleaned = sanitizeCallsign(candidate);
+      if (cleaned) {
+        callsign = cleaned;
+        break;
+      }
+    }
+  }
+
+  const avatarCandidate = meta.avatar_url ?? meta.picture;
+  const avatarUrl = isSafeAvatarUrl(avatarCandidate)
+    ? avatarCandidate.trim()
+    : null;
+
+  return { callsign, avatarUrl };
+}
+
+function uniqueStrings<T extends string>(
+  lists: (readonly unknown[] | undefined)[],
+  allowed?: readonly T[]
+): T[] {
+  const set = new Set<T>();
+  for (const list of lists) {
+    if (!Array.isArray(list)) continue;
+    for (const item of list) {
+      if (typeof item !== 'string') continue;
+      if (!allowed || allowed.includes(item as T)) {
+        set.add(item as T);
+      }
+    }
+  }
+  return Array.from(set);
+}
+
+function parseLogEntryTimestamp(entry: ActivityLogEntry): number {
+  const match = entry.id.match(/^(\d{10,})-/);
+  return match ? Number(match[1]) : 0;
+}
+
+function parseCloudActivityLog(raw: unknown): ActivityLogEntry[] {
+  if (!Array.isArray(raw)) return [];
+  const entries: ActivityLogEntry[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue;
+    const obj = item as Partial<ActivityLogEntry>;
+    if (
+      typeof obj.actionEn === 'string' &&
+      typeof obj.actionRu === 'string' &&
+      typeof obj.timestamp === 'string'
+    ) {
+      entries.push({
+        id:
+          typeof obj.id === 'string' && obj.id
+            ? obj.id
+            : `cloud-${obj.timestamp}-${obj.actionEn.slice(0, 12)}`,
+        timestamp: obj.timestamp,
+        actionEn: obj.actionEn,
+        actionRu: obj.actionRu,
+        xpDelta: typeof obj.xpDelta === 'number' ? obj.xpDelta : undefined,
+      });
+    }
+  }
+  return entries;
+}
+
+function mergeActivityLogs(
+  localLog: ActivityLogEntry[],
+  cloudLog: ActivityLogEntry[]
+): ActivityLogEntry[] {
+  const seenIds = new Set<string>();
+  const seenKeys = new Set<string>();
+  const combined: ActivityLogEntry[] = [];
+
+  for (const entry of [...localLog, ...cloudLog]) {
+    const key = `${entry.timestamp}|${entry.actionEn}|${entry.xpDelta ?? ''}`;
+    if (seenIds.has(entry.id) || seenKeys.has(key)) continue;
+    seenIds.add(entry.id);
+    seenKeys.add(key);
+    combined.push(entry);
+  }
+
+  combined.sort((a, b) => parseLogEntryTimestamp(b) - parseLogEntryTimestamp(a));
+  return combined.slice(0, MAX_ACTIVITY_LOG);
+}
+
+interface ParsedCloudInventory {
+  cards: BuffCardId[];
+  bonuses: RewardBonusId[];
+  promoUnlocked: boolean;
+  drawnCard: BuffCardId | null;
+  drawnSlot: number | null;
+  watchedProjects: string[];
+  visitedSections: string[];
+  unlockedAchievements: string[];
+  role: OperativeRole | null;
+  avatarId: number | null;
+  callingCardIndex: number | null;
+  testedBeacons: BeaconId[];
+  hasCustomCallsign: boolean;
+}
+
+function parseCloudInventory(raw: unknown): ParsedCloudInventory {
+  const empty: ParsedCloudInventory = {
+    cards: [],
+    bonuses: [],
+    promoUnlocked: false,
+    drawnCard: null,
+    drawnSlot: null,
+    watchedProjects: [],
+    visitedSections: [],
+    unlockedAchievements: [],
+    role: null,
+    avatarId: null,
+    callingCardIndex: null,
+    testedBeacons: [],
+    hasCustomCallsign: false,
+  };
+
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    if (Array.isArray(raw)) {
+      return {
+        ...empty,
+        cards: uniqueStrings<BuffCardId>([raw], VALID_BUFF_CARDS),
+        bonuses: uniqueStrings<RewardBonusId>([raw], VALID_BONUSES),
+      };
+    }
+    return empty;
+  }
+
+  const obj = raw as Record<string, unknown>;
+  const drawnCard =
+    typeof obj.drawnCard === 'string' &&
+    VALID_BUFF_CARDS.includes(obj.drawnCard as BuffCardId)
+      ? (obj.drawnCard as BuffCardId)
+      : null;
+
+  return {
+    cards: uniqueStrings<BuffCardId>([obj.cards as unknown[]], VALID_BUFF_CARDS),
+    bonuses: uniqueStrings<RewardBonusId>(
+      [obj.bonuses as unknown[]],
+      VALID_BONUSES
+    ),
+    promoUnlocked: Boolean(obj.promoUnlocked),
+    drawnCard,
+    drawnSlot:
+      typeof obj.drawnSlot === 'number' && obj.drawnSlot >= 0 && obj.drawnSlot <= 2
+        ? obj.drawnSlot
+        : null,
+    watchedProjects: uniqueStrings<string>([obj.watchedProjects as unknown[]]),
+    visitedSections: uniqueStrings<string>([obj.visitedSections as unknown[]]),
+    unlockedAchievements: uniqueStrings<string>([
+      obj.unlockedAchievements as unknown[],
+    ]),
+    role:
+      typeof obj.role === 'string' &&
+      VALID_ROLES.includes(obj.role as OperativeRole)
+        ? (obj.role as OperativeRole)
+        : null,
+    avatarId: typeof obj.avatarId === 'number' ? obj.avatarId : null,
+    callingCardIndex:
+      typeof obj.callingCardIndex === 'number' ? obj.callingCardIndex : null,
+    testedBeacons: uniqueStrings<BeaconId>(
+      [obj.testedBeacons as unknown[]],
+      VALID_BEACONS
+    ),
+    hasCustomCallsign: Boolean(obj.hasCustomCallsign),
+  };
+}
+
+function mergeLocalAndCloudProfile(
+  local: OperativeProfile,
+  cloud: CloudOperativeRow | null,
+  user: User
+): OperativeProfile {
+  const provider = extractAuthProvider(user);
+  const meta = extractOAuthMetadata(user);
+  const validAchievementIds = ACHIEVEMENTS_CATALOG.map((a) => a.id);
+
+  if (!cloud) {
+    const nextCallsign =
+      !local.hasCustomCallsign && isAutoCallsign(local.callsign) && meta.callsign
+        ? meta.callsign
+        : local.callsign;
+    return {
+      ...local,
+      callsign: nextCallsign,
+      avatarUrl: meta.avatarUrl ?? local.avatarUrl ?? null,
+      provider,
+      level: computeLevel(local.xp),
+      activityLog: local.activityLog.slice(0, MAX_ACTIVITY_LOG),
+      promoCode: PROMO_CODE,
+    };
+  }
+
+  const cloudInv = parseCloudInventory(cloud.inventory);
+  const cloudQuests = uniqueStrings<QuestId>(
+    [cloud.contract_steps as unknown[]],
+    VALID_QUESTS
+  );
+  const cloudBuild =
+    typeof cloud.selected_build === 'string' &&
+    VALID_CLASSES.includes(cloud.selected_build as RpgClassId)
+      ? (cloud.selected_build as RpgClassId)
+      : null;
+
+  const mergedXp = Math.max(
+    local.xp,
+    typeof cloud.xp === 'number' && Number.isFinite(cloud.xp) ? cloud.xp : 0
+  );
+  const mergedLevel = computeLevel(mergedXp);
+  const mergedQuests = uniqueStrings<QuestId>(
+    [local.completedQuests, cloudQuests],
+    VALID_QUESTS
+  );
+  const mergedCards = uniqueStrings<BuffCardId>(
+    [local.inventory.cards, cloudInv.cards],
+    VALID_BUFF_CARDS
+  );
+  const mergedBonuses = uniqueStrings<RewardBonusId>(
+    [local.inventory.bonuses, cloudInv.bonuses],
+    VALID_BONUSES
+  );
+  const mergedWatched = uniqueStrings<string>([
+    local.watchedProjects,
+    cloudInv.watchedProjects,
+  ]);
+  const mergedVisited = uniqueStrings<string>([
+    local.visitedSections,
+    cloudInv.visitedSections,
+  ]);
+  const mergedAchievements = uniqueStrings<string>(
+    [local.unlockedAchievements, cloudInv.unlockedAchievements],
+    validAchievementIds
+  );
+  const mergedBeacons = uniqueStrings<BeaconId>(
+    [local.testedBeacons, cloudInv.testedBeacons],
+    VALID_BEACONS
+  );
+  const mergedLogs = mergeActivityLogs(
+    local.activityLog,
+    parseCloudActivityLog(cloud.activity_log)
+  );
+
+  const cloudCallsign = sanitizeCallsign(cloud.callsign);
+  const hasCustomCallsign = Boolean(
+    local.hasCustomCallsign || cloudInv.hasCustomCallsign
+  );
+  let resolvedCallsign = local.callsign;
+  if (local.hasCustomCallsign) {
+    resolvedCallsign = local.callsign;
+  } else if (cloudCallsign && !isAutoCallsign(cloudCallsign)) {
+    resolvedCallsign = cloudCallsign;
+  } else if (meta.callsign) {
+    resolvedCallsign = meta.callsign;
+  }
+
+  const drawnCard = local.drawnCard ?? cloudInv.drawnCard ?? null;
+  const drawnSlot =
+    local.drawnSlot ?? cloudInv.drawnSlot ?? (drawnCard ? 1 : null);
+
+  return {
+    ...local,
+    callsign: resolvedCallsign,
+    hasCustomCallsign,
+    avatarUrl:
+      meta.avatarUrl ??
+      (isSafeAvatarUrl(cloud.avatar_url) ? cloud.avatar_url : null) ??
+      local.avatarUrl ??
+      null,
+    provider,
+    role: local.role !== 'OPERATIVE' ? local.role : (cloudInv.role ?? local.role),
+    avatarId: cloudInv.avatarId ?? local.avatarId,
+    callingCardIndex: Math.max(
+      local.callingCardIndex,
+      cloudInv.callingCardIndex ?? 0
+    ),
+    rpgClass: local.rpgClass ?? cloudBuild,
+    drawnCard,
+    drawnSlot,
+    xp: mergedXp,
+    level: mergedLevel,
+    completedQuests: mergedQuests,
+    unlockedAchievements: mergedAchievements,
+    watchedProjects: mergedWatched,
+    visitedSections: mergedVisited,
+    testedBeacons: mergedBeacons,
+    inventory: {
+      cards: mergedCards,
+      bonuses: mergedBonuses,
+    },
+    activityLog: mergedLogs,
+    promoUnlocked:
+      local.promoUnlocked ||
+      cloudInv.promoUnlocked ||
+      mergedBonuses.includes('NIX_DROP_10'),
+    promoCode: PROMO_CODE,
+  };
+}
+
+function buildCloudSyncPayload(
+  userId: string,
+  profile: OperativeProfile,
+  provider: AuthProvider
+) {
+  return {
+    id: userId,
+    callsign: profile.callsign,
+    avatar_url: profile.avatarUrl ?? null,
+    provider,
+    xp: profile.xp,
+    level: profile.level,
+    selected_build: profile.rpgClass,
+    contract_steps: profile.completedQuests,
+    inventory: {
+      cards: profile.inventory.cards,
+      bonuses: profile.inventory.bonuses,
+      promoUnlocked: profile.promoUnlocked,
+      promoCode: PROMO_CODE,
+      drawnCard: profile.drawnCard,
+      drawnSlot: profile.drawnSlot,
+      watchedProjects: profile.watchedProjects,
+      visitedSections: profile.visitedSections,
+      unlockedAchievements: profile.unlockedAchievements,
+      role: profile.role,
+      avatarId: profile.avatarId,
+      callingCardIndex: profile.callingCardIndex,
+      testedBeacons: profile.testedBeacons,
+      hasCustomCallsign: Boolean(profile.hasCustomCallsign),
+    },
+    activity_log: profile.activityLog.slice(0, MAX_ACTIVITY_LOG),
+  };
+}
+
+// Local storage fallback adapter (always active; cloud layers on top when signed in)
 export interface ProfileStorageAdapter {
   mode: 'local' | 'cloud';
   cloudSyncReady: boolean;
@@ -256,7 +698,7 @@ function createDefaultProfile(): OperativeProfile {
 
 const localProfileStorage: ProfileStorageAdapter = {
   mode: 'local',
-  cloudSyncReady: false,
+  cloudSyncReady: isSupabaseConfigured,
   load: (): OperativeProfile => {
     if (typeof window === 'undefined') return createDefaultProfile();
     try {
@@ -267,16 +709,6 @@ const localProfileStorage: ProfileStorageAdapter = {
       const parsed = JSON.parse(raw) as Partial<OperativeProfile>;
       const base = createDefaultProfile();
       const xp = typeof parsed.xp === 'number' ? parsed.xp : base.xp;
-      const validQuests: QuestId[] = [
-        'explore_sections',
-        'toggle_comms',
-        'hero_recon',
-        'class_calibration',
-        'watch_transmission',
-        'watch_client_edit',
-        'arsenal_inspect',
-        'card_drop',
-      ];
       const validAchievementIds = ACHIEVEMENTS_CATALOG.map((a) => a.id);
       return {
         ...base,
@@ -285,6 +717,15 @@ const localProfileStorage: ProfileStorageAdapter = {
         level: computeLevel(xp),
         avatarId:
           typeof parsed.avatarId === 'number' ? parsed.avatarId : base.avatarId,
+        avatarUrl: isSafeAvatarUrl(parsed.avatarUrl) ? parsed.avatarUrl : null,
+        provider:
+          parsed.provider === 'discord' || parsed.provider === 'google'
+            ? parsed.provider
+            : null,
+        hasCustomCallsign:
+          typeof parsed.hasCustomCallsign === 'boolean'
+            ? parsed.hasCustomCallsign
+            : typeof parsed.callsign === 'string' && !isAutoCallsign(parsed.callsign),
         rpgClass: parsed.rpgClass ?? null,
         drawnCard: parsed.drawnCard ?? null,
         drawnSlot:
@@ -306,7 +747,7 @@ const localProfileStorage: ProfileStorageAdapter = {
             )
           : base.unlockedAchievements,
         completedQuests: Array.isArray(parsed.completedQuests)
-          ? parsed.completedQuests.filter((q): q is QuestId => validQuests.includes(q))
+          ? parsed.completedQuests.filter((q): q is QuestId => VALID_QUESTS.includes(q))
           : base.completedQuests,
         visitedSections: Array.isArray(parsed.visitedSections)
           ? parsed.visitedSections
@@ -325,7 +766,7 @@ const localProfileStorage: ProfileStorageAdapter = {
             }
           : base.inventory,
         activityLog: Array.isArray(parsed.activityLog)
-          ? parsed.activityLog.slice(0, 25)
+          ? parsed.activityLog.slice(0, MAX_ACTIVITY_LOG)
           : base.activityLog,
         promoCode: PROMO_CODE,
       };
@@ -364,8 +805,14 @@ interface OperativeProfileContextValue {
   xpToNextLevel: number;
   maxCallingCardTier: number;
   cloudSyncReady: boolean;
+  cloudUser: CloudUserInfo | null;
+  syncStatus: CloudSyncStatus;
+  authLoadingProvider: AuthProvider | null;
+  authError: string | null;
   maxExplorationBonus: boolean;
   contract: OperativeContractStatus;
+  signInWithProvider: (provider: AuthProvider) => Promise<void>;
+  signOut: () => Promise<void>;
   setMaxExplorationBonus: (unlocked: boolean) => void;
   updateCallsign: (next: string) => void;
   updateRole: (role: OperativeRole) => void;
@@ -400,15 +847,239 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
     null
   );
   const [maxExplorationBonus, setMaxExplorationBonus] = useState(false);
+  const [cloudUser, setCloudUser] = useState<CloudUserInfo | null>(null);
+  const [syncStatus, setSyncStatus] = useState<CloudSyncStatus>('idle');
+  const [authLoadingProvider, setAuthLoadingProvider] =
+    useState<AuthProvider | null>(null);
+  const [authError, setAuthError] = useState<string | null>(null);
+
+  const profileRef = useRef(profile);
+  const cloudHydratedRef = useRef(false);
+  const hydratedUserIdRef = useRef<string | null>(null);
+  const syncingUserIdRef = useRef<string | null>(null);
+  const lastSavedSigRef = useRef<string>('');
+  const upsertTimerRef = useRef<number | null>(null);
+
   const { playLevelUpChord, playVictoryChord, playClickLatch } = useTacticalAudio();
 
   useEffect(() => {
+    profileRef.current = profile;
     localProfileStorage.save(profile);
   }, [profile]);
 
   const pushNotice = useCallback((text: string) => {
     setNotification({ id: Date.now(), text });
   }, []);
+
+  const hydrateCloudProfile = useCallback(
+    async (user: User) => {
+      if (!supabase) return;
+      if (
+        hydratedUserIdRef.current === user.id ||
+        syncingUserIdRef.current === user.id
+      ) {
+        return;
+      }
+
+      syncingUserIdRef.current = user.id;
+      const provider = extractAuthProvider(user);
+      setCloudUser({ id: user.id, provider, email: user.email });
+      setSyncStatus('syncing');
+      setAuthError(null);
+
+      try {
+        const { data, error } = await supabase
+          .from('operative_profiles')
+          .select('*')
+          .eq('id', user.id)
+          .maybeSingle();
+
+        if (error) {
+          throw error;
+        }
+
+        const cloudRow = (data as CloudOperativeRow | null) ?? null;
+        const merged = mergeLocalAndCloudProfile(profileRef.current, cloudRow, user);
+
+        // Immediately sync merged (or newly initialized) profile to cloud
+        const payload = buildCloudSyncPayload(user.id, merged, provider);
+        const sig = JSON.stringify(payload);
+
+        const { error: upsertErr } = await supabase
+          .from('operative_profiles')
+          .upsert(
+            { ...payload, updated_at: new Date().toISOString() },
+            { onConflict: 'id' }
+          );
+
+        if (upsertErr) {
+          throw upsertErr;
+        }
+
+        lastSavedSigRef.current = sig;
+        cloudHydratedRef.current = true;
+        hydratedUserIdRef.current = user.id;
+        setProfile(merged);
+        setSyncStatus('synced');
+        pushNotice(`CLOUD SYNCED // ${provider.toUpperCase()}`);
+      } catch {
+        // Stay usable with local profile even if cloud fetch/upsert fails
+        cloudHydratedRef.current = false;
+        setSyncStatus('error');
+        setAuthError('SYNC_ERROR');
+      } finally {
+        syncingUserIdRef.current = null;
+        setAuthLoadingProvider(null);
+      }
+    },
+    [pushNotice]
+  );
+
+  // Listen to Supabase OAuth callback & auth session lifecycle
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!active) return;
+
+      if (event === 'SIGNED_OUT' || !session?.user) {
+        if (upsertTimerRef.current !== null) {
+          window.clearTimeout(upsertTimerRef.current);
+          upsertTimerRef.current = null;
+        }
+        cloudHydratedRef.current = false;
+        hydratedUserIdRef.current = null;
+        lastSavedSigRef.current = '';
+        setCloudUser(null);
+        setSyncStatus('idle');
+        setAuthLoadingProvider(null);
+        setProfile((prev) =>
+          prev.provider || prev.avatarUrl
+            ? { ...prev, provider: null, avatarUrl: null }
+            : prev
+        );
+        return;
+      }
+
+      if (
+        event === 'INITIAL_SESSION' ||
+        event === 'SIGNED_IN' ||
+        event === 'TOKEN_REFRESHED'
+      ) {
+        void hydrateCloudProfile(session.user);
+      }
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+      if (upsertTimerRef.current !== null) {
+        window.clearTimeout(upsertTimerRef.current);
+      }
+    };
+  }, [hydrateCloudProfile]);
+
+  // Debounced autosave (800ms) whenever profile changes while authenticated
+  useEffect(() => {
+    if (!supabase || !cloudUser || !cloudHydratedRef.current) return;
+
+    const payload = buildCloudSyncPayload(
+      cloudUser.id,
+      profile,
+      cloudUser.provider
+    );
+    const sig = JSON.stringify(payload);
+    if (sig === lastSavedSigRef.current) return;
+
+    if (upsertTimerRef.current !== null) {
+      window.clearTimeout(upsertTimerRef.current);
+    }
+
+    setSyncStatus('syncing');
+    upsertTimerRef.current = window.setTimeout(async () => {
+      if (!supabase || !cloudHydratedRef.current) return;
+      try {
+        const { error } = await supabase
+          .from('operative_profiles')
+          .upsert(
+            { ...payload, updated_at: new Date().toISOString() },
+            { onConflict: 'id' }
+          );
+        if (error) throw error;
+        lastSavedSigRef.current = sig;
+        setSyncStatus('synced');
+        setAuthError(null);
+      } catch {
+        setSyncStatus('error');
+      }
+    }, AUTO_SAVE_DEBOUNCE_MS);
+  }, [profile, cloudUser]);
+
+  const signInWithProvider = useCallback(
+    async (provider: AuthProvider) => {
+      if (!supabase) {
+        pushNotice('CLOUD OFFLINE // LOCAL GUEST MODE');
+        return;
+      }
+      playClickLatch();
+      setAuthError(null);
+      setAuthLoadingProvider(provider);
+      try {
+        const { error } = await supabase.auth.signInWithOAuth({
+          provider,
+          options: {
+            redirectTo: window.location.origin,
+          },
+        });
+        if (error) throw error;
+      } catch {
+        setAuthLoadingProvider(null);
+        setAuthError('AUTH_ERROR');
+        pushNotice('AUTH FAILED // LOCAL MODE ACTIVE');
+      }
+    },
+    [playClickLatch, pushNotice]
+  );
+
+  const signOut = useCallback(async () => {
+    playClickLatch();
+    if (upsertTimerRef.current !== null) {
+      window.clearTimeout(upsertTimerRef.current);
+      upsertTimerRef.current = null;
+    }
+    cloudHydratedRef.current = false;
+    hydratedUserIdRef.current = null;
+    lastSavedSigRef.current = '';
+
+    try {
+      if (supabase) {
+        await supabase.auth.signOut();
+      }
+    } catch {
+      // ignore sign-out errors and still restore guest mode cleanly
+    }
+
+    setCloudUser(null);
+    setSyncStatus('idle');
+    setAuthError(null);
+    setAuthLoadingProvider(null);
+    setProfile((prev) => ({
+      ...prev,
+      provider: null,
+      avatarUrl: null,
+      activityLog: [
+        makeLog(
+          'Signed out — switched to local guest mode',
+          'Выход выполнен — локальный гостевой режим'
+        ),
+        ...prev.activityLog,
+      ].slice(0, MAX_ACTIVITY_LOG),
+    }));
+    pushNotice('SIGNED OUT // LOCAL GUEST MODE');
+  }, [playClickLatch, pushNotice]);
 
   useEffect(() => {
     if (!notification) return;
@@ -437,19 +1108,16 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
   );
 
   const updateCallsign = useCallback((next: string) => {
-    const sanitized = next
-      .trim()
-      .toUpperCase()
-      .replace(/[^A-Z0-9_-]/g, '')
-      .slice(0, 14);
+    const sanitized = sanitizeCallsign(next);
     if (!sanitized) return;
     setProfile((prev) => ({
       ...prev,
       callsign: sanitized,
+      hasCustomCallsign: true,
       activityLog: [
         makeLog(`Callsign set to ${sanitized}`, `Позывной изменён на ${sanitized}`),
         ...prev.activityLog,
-      ].slice(0, 25),
+      ].slice(0, MAX_ACTIVITY_LOG),
     }));
   }, []);
 
@@ -519,7 +1187,7 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
               reward || undefined
             ),
             ...prev.activityLog,
-          ].slice(0, 25),
+          ].slice(0, MAX_ACTIVITY_LOG),
         };
       });
     },
@@ -568,7 +1236,7 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
                     reward
                   ),
                   ...prev.activityLog,
-                ].slice(0, 25)
+                ].slice(0, MAX_ACTIVITY_LOG)
               : prev.activityLog,
         };
       });
@@ -619,7 +1287,7 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
                     reward
                   ),
                   ...prev.activityLog,
-                ].slice(0, 25)
+                ].slice(0, MAX_ACTIVITY_LOG)
               : prev.activityLog,
         };
       });
@@ -672,7 +1340,7 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
               totalReward
             ),
             ...prev.activityLog,
-          ].slice(0, 25),
+          ].slice(0, MAX_ACTIVITY_LOG),
         };
       });
       return unlockedNow;
@@ -735,7 +1403,7 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
               reward || undefined
             ),
             ...prev.activityLog,
-          ].slice(0, 25),
+          ].slice(0, MAX_ACTIVITY_LOG),
         };
       });
     },
@@ -777,7 +1445,7 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
               xpReward
             ),
             ...prev.activityLog,
-          ].slice(0, 25),
+          ].slice(0, MAX_ACTIVITY_LOG),
         };
       });
       return newlyCompleted;
@@ -822,7 +1490,7 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
           activityLog: [
             makeLog('Scanned 3+ site sectors', 'Изучены 3+ сектора сайта', reward),
             ...prev.activityLog,
-          ].slice(0, 25),
+          ].slice(0, MAX_ACTIVITY_LOG),
         };
       });
     },
@@ -871,9 +1539,15 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
         levelProgressPct,
         xpToNextLevel,
         maxCallingCardTier,
-        cloudSyncReady: localProfileStorage.cloudSyncReady,
+        cloudSyncReady: isSupabaseConfigured,
+        cloudUser,
+        syncStatus,
+        authLoadingProvider,
+        authError,
         maxExplorationBonus,
         contract,
+        signInWithProvider,
+        signOut,
         setMaxExplorationBonus,
         updateCallsign,
         updateRole,

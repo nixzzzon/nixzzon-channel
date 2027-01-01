@@ -51,10 +51,15 @@ export interface OperativeInventory {
   bonuses: RewardBonusId[];
 }
 
+export type AuthProvider = 'discord' | 'google';
+
 export interface OperativeProfile {
   callsign: string;
   role: OperativeRole;
   avatarId: number;
+  avatarUrl?: string | null;
+  provider?: AuthProvider | null;
+  hasCustomCallsign?: boolean;
   rpgClass: RpgClassId | null;
   drawnCard: BuffCardId | null;
   drawnSlot: number | null;

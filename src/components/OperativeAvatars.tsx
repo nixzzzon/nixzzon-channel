@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 interface OperativeAvatarProps {
   avatarId: number;
   callsign: string;
+  avatarUrl?: string | null;
   className?: string;
 }
 
@@ -11,14 +12,33 @@ export const TOTAL_OPERATIVE_AVATARS = 15;
 export const OperativeAvatar: React.FC<OperativeAvatarProps> = ({
   avatarId,
   callsign,
+  avatarUrl,
   className = 'h-14 w-14',
 }) => {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [avatarUrl]);
+
   if (callsign.trim().toUpperCase() === 'NIXZZON') {
     return (
       <img
         src="/assets/operator-avatar.webp"
         alt="NIXZZON Operator Avatar"
         className={`${className} object-cover object-top`}
+      />
+    );
+  }
+
+  if (avatarUrl && !imgFailed) {
+    return (
+      <img
+        src={avatarUrl}
+        alt={`${callsign} Avatar`}
+        referrerPolicy="no-referrer"
+        onError={() => setImgFailed(true)}
+        className={`${className} object-cover object-center bg-[#08080A]`}
       />
     );
   }

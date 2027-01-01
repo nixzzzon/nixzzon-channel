@@ -13,12 +13,21 @@ export interface IdCardExportOptions {
 const WIDTH = 1200;
 const HEIGHT = 675;
 
-function loadLocalImage(src: string): Promise<HTMLImageElement | null> {
+function loadImageWithCors(src: string, timeoutMs = 6000): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
+    let settled = false;
+    const finish = (img: HTMLImageElement | null) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      resolve(img);
+    };
+    const timer = window.setTimeout(() => finish(null), timeoutMs);
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.onload = () => resolve(img);
-    img.onerror = () => resolve(null);
+    img.referrerPolicy = 'no-referrer';
+    img.onload = () => finish(img);
+    img.onerror = () => finish(null);
     img.src = src;
   });
 }
@@ -146,9 +155,11 @@ function drawVectorOperativeAvatar(
   ctx.restore();
 }
 
-export async function exportOperativeIdCardPng(
-  options: IdCardExportOptions
-): Promise<void> {
+function renderIdCardToCanvas(
+  options: IdCardExportOptions,
+  avatarImg: HTMLImageElement | null,
+  logoImg: HTMLImageElement | null
+): HTMLCanvasElement | null {
   const {
     profile,
     buildLabel,
@@ -163,7 +174,7 @@ export async function exportOperativeIdCardPng(
   canvas.width = WIDTH;
   canvas.height = HEIGHT;
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  if (!ctx) return null;
 
   // 1. Deep Void Canvas
   ctx.fillStyle = '#060708';
@@ -257,7 +268,7 @@ export async function exportOperativeIdCardPng(
   ctx.lineTo(WIDTH - 86, 122);
   ctx.stroke();
 
-  // 6. Avatar (local /assets/operator-avatar.webp for NIXZZON or vector avatar)
+  // 6. Avatar (local /assets/operator-avatar.webp for NIXZZON, OAuth avatar with CORS fallback, or vector avatar)
   const avatarX = 86;
   const avatarY = 160;
   const avatarSize = 216;
@@ -267,18 +278,27 @@ export async function exportOperativeIdCardPng(
   ctx.lineWidth = 2;
   ctx.strokeRect(avatarX - 2, avatarY - 2, avatarSize + 4, avatarSize + 4);
 
-  const localAvatar =
-    profile.callsign.trim().toUpperCase() === 'NIXZZON'
-      ? await loadLocalImage('/assets/operator-avatar.webp')
-      : null;
-
-  if (localAvatar) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(avatarX, avatarY, avatarSize, avatarSize);
-    ctx.clip();
-    ctx.drawImage(localAvatar, avatarX, avatarY, avatarSize, avatarSize);
-    ctx.restore();
+  if (avatarImg) {
+    try {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(avatarX, avatarY, avatarSize, avatarSize);
+      ctx.clip();
+      const natW = avatarImg.naturalWidth || avatarImg.width || avatarSize;
+      const natH = avatarImg.naturalHeight || avatarImg.height || avatarSize;
+      const scale = Math.max(avatarSize / natW, avatarSize / natH);
+      const drawW = natW * scale;
+      const drawH = natH * scale;
+      const drawX = avatarX + (avatarSize - drawW) / 2;
+      const drawY =
+        profile.callsign.trim().toUpperCase() === 'NIXZZON'
+          ? avatarY
+          : avatarY + (avatarSize - drawH) / 2;
+      ctx.drawImage(avatarImg, drawX, drawY, drawW, drawH);
+      ctx.restore();
+    } catch {
+      drawVectorOperativeAvatar(ctx, avatarX, avatarY, avatarSize, profile.avatarId);
+    }
   } else {
     drawVectorOperativeAvatar(ctx, avatarX, avatarY, avatarSize, profile.avatarId);
   }
@@ -364,7 +384,6 @@ export async function exportOperativeIdCardPng(
   ctx.textAlign = 'left';
 
   // 10. Footer Branding & Local Logo
-  const logoImg = await loadLocalImage('/assets/logo.png');
   if (logoImg) {
     ctx.drawImage(logoImg, 86, HEIGHT - 102, 34, 34);
   }
@@ -377,12 +396,44 @@ export async function exportOperativeIdCardPng(
   ctx.fillStyle = '#9499A4';
   ctx.font = '500 14px "JetBrains Mono", monospace';
   const dateStr = new Date().toISOString().slice(0, 10);
-  ctx.fillText(`VERIFIED LOCAL ID  ·  ${dateStr}`, WIDTH - 86, HEIGHT - 79);
+  const badgeText = profile.provider
+    ? `CLOUD VERIFIED (${profile.provider.toUpperCase()})`
+    : 'VERIFIED LOCAL ID';
+  ctx.fillText(`${badgeText}  ·  ${dateStr}`, WIDTH - 86, HEIGHT - 79);
 
-  // Trigger download
-  const dataUrl = canvas.toDataURL('image/png');
+  return canvas;
+}
+
+export async function exportOperativeIdCardPng(
+  options: IdCardExportOptions
+): Promise<void> {
+  const { profile } = options;
+  const isNixzzon = profile.callsign.trim().toUpperCase() === 'NIXZZON';
+  const avatarSrc = isNixzzon
+    ? '/assets/operator-avatar.webp'
+    : profile.avatarUrl || null;
+
+  const [avatarImg, logoImg] = await Promise.all([
+    avatarSrc ? loadImageWithCors(avatarSrc) : Promise.resolve(null),
+    loadImageWithCors('/assets/logo.png'),
+  ]);
+
+  let canvas = renderIdCardToCanvas(options, avatarImg, logoImg);
+  if (!canvas) return;
+
+  let dataUrl: string;
+  try {
+    dataUrl = canvas.toDataURL('image/png');
+  } catch {
+    // Fallback if external avatar tainted the canvas via CORS
+    canvas = renderIdCardToCanvas(options, null, logoImg);
+    if (!canvas) return;
+    dataUrl = canvas.toDataURL('image/png');
+  }
+
   const link = document.createElement('a');
-  const safeCallsign = profile.callsign.replace(/[^A-Z0-9_-]/gi, '').toUpperCase() || 'OPERATIVE';
+  const safeCallsign =
+    profile.callsign.replace(/[^A-Z0-9_-]/gi, '').toUpperCase() || 'OPERATIVE';
   link.download = `nixzzon-id-${safeCallsign}.png`;
   link.href = dataUrl;
   document.body.appendChild(link);

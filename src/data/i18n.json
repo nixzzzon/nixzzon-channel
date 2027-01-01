@@ -426,6 +426,20 @@
       "logTitle": "OPERATIVE ACTIVITY TIMELINE",
       "cloudSyncTitle": "CLOUD SYNC (DISCORD / GOOGLE)",
       "cloudSyncSub": "LOCAL ADAPTER ACTIVE // SYNC READY",
+      "cloud": {
+        "title": "CLOUD SYNC",
+        "subtitle": "Sync XP, build & loot across devices",
+        "discord": "DISCORD",
+        "google": "GOOGLE",
+        "syncedPrefix": "CLOUD SYNCED",
+        "syncing": "SYNCING...",
+        "connecting": "CONNECTING...",
+        "signOut": "SIGN OUT",
+        "offlineTitle": "LOCAL GUEST MODE",
+        "offlineSub": "Sync unavailable — saved in localStorage",
+        "authError": "Auth failed — staying in guest mode",
+        "syncError": "Cloud sync paused — local copy safe"
+      },
       "bonuses": {
         "NIX_DROP_10": { "title": "ARSENAL -10% CODE", "code": "NIX-DROP-10", "url": "#arsenal" },
         "SECRET_SFX_DROP": { "title": "SECRET SFX / LUT PACK", "code": "SFX-VAULT-BONUS", "url": "https://t.me/nixzzonbaza" },
@@ -865,6 +879,20 @@
       "logTitle": "ХРОНОЛОГИЯ СОБЫТИЙ НА САЙТЕ",
       "cloudSyncTitle": "CLOUD SYNC (DISCORD / GOOGLE)",
       "cloudSyncSub": "ЛОКАЛЬНЫЙ АДАПТЕР АКТИВЕН // СИНХР. ГОТОВА",
+      "cloud": {
+        "title": "ОБЛАЧНАЯ СИНХРОНИЗАЦИЯ",
+        "subtitle": "Синхр. XP, билда и лута между устройствами",
+        "discord": "DISCORD",
+        "google": "GOOGLE",
+        "syncedPrefix": "CLOUD SYNCED",
+        "syncing": "СИНХРОНИЗАЦИЯ...",
+        "connecting": "ПОДКЛЮЧЕНИЕ...",
+        "signOut": "ВЫЙТИ",
+        "offlineTitle": "ГОСТЕВОЙ РЕЖИМ",
+        "offlineSub": "Облако недоступно — данные в localStorage",
+        "authError": "Ошибка входа — остаёмся в гостевом режиме",
+        "syncError": "Синхронизация на паузе — локальная копия сохранена"
+      },
       "bonuses": {
         "NIX_DROP_10": { "title": "ПРОМОКОД ARSENAL -10%", "code": "NIX-DROP-10", "url": "#arsenal" },
         "SECRET_SFX_DROP": { "title": "ПАК SECRET SFX / LUT", "code": "SFX-VAULT-BONUS", "url": "https://t.me/nixzzonbaza" },

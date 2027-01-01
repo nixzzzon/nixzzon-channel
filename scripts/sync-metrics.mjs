@@ -134,6 +134,79 @@ async function fetchWithTimeout(url, options = {}) {
   }
 }
 
+async function loadEnvFile(filePath) {
+  const vars = {};
+  try {
+    const content = await fs.readFile(filePath, 'utf8');
+    for (const rawLine of content.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith('#')) continue;
+      const eqIndex = line.indexOf('=');
+      if (eqIndex <= 0) continue;
+      const key = line.slice(0, eqIndex).trim();
+      let val = line.slice(eqIndex + 1).trim();
+      if (
+        (val.startsWith('"') && val.endsWith('"')) ||
+        (val.startsWith("'") && val.endsWith("'"))
+      ) {
+        val = val.slice(1, -1);
+      }
+      if (key && !(key in vars)) {
+        vars[key] = val;
+      }
+    }
+  } catch {
+    // Missing env file is fine
+  }
+  return vars;
+}
+
+async function pingSupabaseKeepAlive() {
+  const [prodEnv, localEnv] = await Promise.all([
+    loadEnvFile(path.join(ROOT_DIR, '.env.production')),
+    loadEnvFile(path.join(ROOT_DIR, '.env.local')),
+  ]);
+
+  const supabaseUrl = (
+    process.env.VITE_SUPABASE_URL ||
+    localEnv.VITE_SUPABASE_URL ||
+    prodEnv.VITE_SUPABASE_URL ||
+    ''
+  )
+    .trim()
+    .replace(/\/+$/, '');
+  const supabaseAnonKey = (
+    process.env.VITE_SUPABASE_ANON_KEY ||
+    localEnv.VITE_SUPABASE_ANON_KEY ||
+    prodEnv.VITE_SUPABASE_ANON_KEY ||
+    ''
+  ).trim();
+
+  if (!supabaseUrl || !supabaseAnonKey) {
+    console.log('[sync] Supabase env vars not set — skipping keep-alive ping.');
+    return;
+  }
+
+  try {
+    const res = await fetchWithTimeout(
+      `${supabaseUrl}/rest/v1/operative_profiles?select=id&limit=1`,
+      {
+        method: 'GET',
+        headers: {
+          apikey: supabaseAnonKey,
+        },
+      }
+    );
+    if (res.ok) {
+      console.log(`[sync] Supabase keep-alive OK (HTTP ${res.status}).`);
+    } else {
+      console.warn(`[sync] Supabase keep-alive HTTP ${res.status} (non-fatal).`);
+    }
+  } catch (err) {
+    console.warn('[sync] Supabase keep-alive failed (non-fatal):', err.message);
+  }
+}
+
 async function fetchJson(url, options = {}) {
   const res = await fetchWithTimeout(url, options);
   if (!res.ok) {
@@ -560,6 +633,7 @@ async function main() {
     syncDiscord(current.discord),
     syncTwitch(current.twitch),
     syncTelegram(current.telegram),
+    pingSupabaseKeepAlive(),
   ]);
 
   const output = {
