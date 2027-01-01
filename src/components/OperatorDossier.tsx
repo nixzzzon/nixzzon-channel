@@ -52,18 +52,18 @@ const InteractiveRadarChart: React.FC<{
             key={idx}
             points={`${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}`}
             fill="none"
-            stroke="#1C1D24"
+            stroke="#26282E"
             strokeWidth="1"
           />
         );
       })}
-      <line x1={cx} y1={cy - maxR} x2={cx} y2={cy + maxR} stroke="#2B2D38" strokeWidth="1" />
-      <line x1={cx - maxR} y1={cy} x2={cx + maxR} y2={cy} stroke="#2B2D38" strokeWidth="1" />
+      <line x1={cx} y1={cy - maxR} x2={cx} y2={cy + maxR} stroke="#26282E" strokeWidth="1" />
+      <line x1={cx - maxR} y1={cy} x2={cx + maxR} y2={cy} stroke="#26282E" strokeWidth="1" />
 
       <polygon
         points={pts}
         fill="#FF2A2A"
-        fillOpacity="0.2"
+        fillOpacity="0.18"
         stroke="#FF2A2A"
         strokeWidth="1.8"
       />
@@ -85,14 +85,14 @@ const InteractiveRadarChart: React.FC<{
               cx={v.x}
               cy={v.y}
               r={active ? 4 : 3}
-              fill={active ? '#FFFFFF' : '#FF2A2A'}
+              fill={active ? '#F5F5F7' : '#FF2A2A'}
             />
             <text
               x={v.lx}
               y={v.ly}
               textAnchor="middle"
               className="font-tektur text-[9px] font-bold"
-              fill={active ? '#FF2A2A' : '#8E92A4'}
+              fill={active ? '#F5F5F7' : '#7C808A'}
             >
               {v.code}
             </text>
@@ -109,7 +109,7 @@ const RadialGaugeSvg: React.FC<{ pct: number }> = ({ pct }) => {
   const offset = c - (pct / 100) * c;
   return (
     <svg viewBox="0 0 46 46" className="h-12 w-12 shrink-0" aria-hidden="true">
-      <circle cx="23" cy="23" r={r} stroke="#1C1D24" strokeWidth="4" fill="none" />
+      <circle cx="23" cy="23" r={r} stroke="#26282E" strokeWidth="4" fill="none" />
       <circle
         cx="23"
         cy="23"
@@ -125,7 +125,7 @@ const RadialGaugeSvg: React.FC<{ pct: number }> = ({ pct }) => {
         x="23"
         y="26"
         textAnchor="middle"
-        fill="#FFFFFF"
+        fill="#F5F5F7"
         className="font-tektur text-[10px] font-bold"
       >
         {pct}%
@@ -144,7 +144,7 @@ const TIMELINE_PHOTOS: Record<string, string> = {
 
 export const OperatorDossier: React.FC = () => {
   const { lang, t } = useLanguage();
-  const { playHoverTick, playClickLatch, playMetricBass } = useTacticalAudio();
+  const { playHoverTick, playSwitch, playMetricBass } = useTacticalAudio();
   const [activeStatCode, setActiveStatCode] = useState<string>('STR');
   const [activeYearIdx, setActiveYearIdx] = useState<number>(0);
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -163,6 +163,7 @@ export const OperatorDossier: React.FC = () => {
     t.dossier.timeline[activeYearIdx] ?? t.dossier.timeline[0];
   const activePhotoSrc =
     TIMELINE_PHOTOS[activeMilestone.year] ?? '/assets/operator-avatar.webp';
+  const isArchivePhoto = activeMilestone.year !== '2026';
 
   const challengeTitle = challenge.isMediaMilestone
     ? lang === 'ru'
@@ -178,34 +179,35 @@ export const OperatorDossier: React.FC = () => {
       ref={sectionRef}
       id="dossier"
       data-section="dossier"
-      className="relative py-6 md:py-10"
+      className="relative py-12 md:py-16"
     >
-      <div className="relative z-10 mx-auto max-w-[1380px] px-4 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-[1380px] px-4 lg:px-8 xl:pl-14">
         {/* Left-aligned Header */}
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#26282E] pb-4">
           <div>
             <div className="mb-1.5 font-mono-tech text-[11px] tracking-[0.16em] text-[#FF2A2A]">
               {t.dossier.tag}
             </div>
-            <h2 className="chromatic-hover text-3xl font-extrabold tracking-[0.04em] text-white uppercase sm:text-4xl">
+            <h2 className="chromatic-hover text-3xl font-extrabold tracking-[0.04em] text-[#F5F5F7] uppercase sm:text-4xl">
               <ScrambleText text={t.dossier.title} />
             </h2>
           </div>
           <TacticalPanel
-            accent="cyan"
+            accent="neutral"
             interactive={false}
-            innerClassName="px-3 py-1.5 font-tektur text-[11px] tracking-[0.12em] text-[#8E92A4]"
+            innerClassName="px-3 py-1.5 font-tektur text-[11px] tracking-[0.12em] text-[#7C808A]"
           >
             {t.dossier.portraitFooter}
           </TacticalPanel>
         </div>
 
-        {/* 12-Column Bento: Square Portrait (4) + Origin Timeline & Stat Matrix (5) + Live Ops & Diverse Missions (3) */}
+        {/* 12-Column Bento */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* LEFT (4 cols): Strictly Square Avatar + Origin Timeline */}
+          {/* LEFT (4 cols): Square Avatar + Origin Timeline */}
           <div data-reveal className="flex flex-col gap-5 lg:col-span-4">
             <TacticalPanel
-              accent="red"
+              accent="neutral"
+              targetLock
               onMouseEnter={playHoverTick}
               scanBeam
               className="frost-cap group"
@@ -213,21 +215,21 @@ export const OperatorDossier: React.FC = () => {
             >
               <div
                 key={activeMilestone.year}
-                className="vhs-lock relative aspect-square w-full overflow-hidden bg-[#060709]"
+                className="vhs-lock relative aspect-square w-full overflow-hidden bg-[#060708]"
               >
                 {/* Dynamic Archive / Live Corner Badge */}
-                <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 border border-[#FF2A2A] bg-[#060709]/90 px-2.5 py-1 font-tektur text-[10px] font-bold tracking-[0.12em] text-white">
+                <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 border border-[#26282E] bg-[#060708]/92 px-2.5 py-1 font-tektur text-[10px] font-bold tracking-[0.12em] text-[#F5F5F7]">
                   <span
                     className={`h-1.5 w-1.5 ${
                       activeMilestone.year === '2026'
-                        ? 'animate-pulse bg-[#10B981]'
-                        : 'bg-[#F59E0B]'
+                        ? 'animate-pulse bg-[#F5F5F7]'
+                        : 'bg-[#7C808A]'
                     }`}
                   />
                   <span>{activeMilestone.badge}</span>
                 </div>
 
-                <div className="absolute top-3 right-3 z-20 flex flex-col items-center gap-1.5 border border-[#FF2A2A] bg-[#060709]/95 px-1.5 py-2 font-tektur text-[9px] font-bold tracking-[0.2em] text-[#FF2A2A]">
+                <div className="absolute top-3 right-3 z-20 flex flex-col items-center gap-1.5 border border-[#FF2A2A] bg-[#060708]/95 px-1.5 py-2 font-tektur text-[9px] font-bold tracking-[0.2em] text-[#FF2A2A]">
                   <span className="h-2 w-2 animate-pulse bg-[#FF2A2A]" />
                   <span style={{ writingMode: 'vertical-rl' }}>
                     {t.dossier.badgeActive}
@@ -239,7 +241,9 @@ export const OperatorDossier: React.FC = () => {
                   alt={`NIXZZON ${activeMilestone.year}`}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover object-top contrast-110 transition-transform duration-300 group-hover:scale-[1.03]"
+                  className={`h-full w-full object-cover object-top transition-all duration-300 group-hover:scale-[1.03] ${
+                    isArchivePhoto ? 'media-desat' : 'contrast-105'
+                  }`}
                 />
                 <div className="pointer-events-none absolute inset-0 tactical-grid-dense opacity-20" />
               </div>
@@ -248,16 +252,16 @@ export const OperatorDossier: React.FC = () => {
             {/* Interactive Origin Timeline 2012 -> 2026 */}
             <TacticalPanel
               accent="neutral"
+              interactive={false}
               className="flex-1"
               innerClassName="p-4 flex flex-col justify-between"
             >
               <div>
-                <div className="mb-3 flex items-center justify-between font-mono-tech text-[10px] tracking-[0.14em] text-[#8E92A4]">
+                <div className="mb-3 flex items-center justify-between font-mono-tech text-[10px] tracking-[0.14em] text-[#7C808A]">
                   <span>{t.dossier.timelineHeading}</span>
-                  <span className="font-tektur text-[#FF2A2A]">{activeMilestone.year}</span>
+                  <span className="font-tektur text-[#F5F5F7]">{activeMilestone.year}</span>
                 </div>
 
-                {/* Clickable Year Nodes */}
                 <div className="mb-3 grid grid-cols-5 gap-1.5">
                   {t.dossier.timeline.map((item, idx) => {
                     const active = idx === activeYearIdx;
@@ -266,14 +270,14 @@ export const OperatorDossier: React.FC = () => {
                         key={item.year}
                         type="button"
                         onClick={() => {
-                          playClickLatch();
+                          playSwitch();
                           setActiveYearIdx(idx);
                         }}
                         onMouseEnter={playHoverTick}
                         className={`cursor-pointer border py-1.5 font-tektur text-[11px] font-bold transition-tactical ${
                           active
-                            ? 'border-[#FF2A2A] bg-[#FF2A2A] text-white'
-                            : 'border-[#1C1D24] bg-[#08080A] text-[#8E92A4] hover:border-[#2B2D38] hover:text-white'
+                            ? 'border-[#FF2A2A] bg-[#FF2A2A] text-[#F5F5F7]'
+                            : 'border-[#26282E] bg-[#060708] text-[#7C808A] hover:border-[#7C808A] hover:text-[#F5F5F7]'
                         }`}
                       >
                         {item.year}
@@ -285,36 +289,36 @@ export const OperatorDossier: React.FC = () => {
 
               <div
                 key={activeMilestone.year}
-                className="vhs-lock border-l-2 border-[#FF2A2A] bg-[#08080A] p-3"
+                className="vhs-lock border-l-2 border-[#FF2A2A] bg-[#060708] p-3"
               >
-                <div className="font-tektur text-xs font-bold tracking-[0.08em] text-white">
+                <div className="font-tektur text-xs font-bold tracking-[0.08em] text-[#F5F5F7]">
                   {activeMilestone.title}
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#8E92A4]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#7C808A]">
                   {activeMilestone.desc}
                 </p>
               </div>
             </TacticalPanel>
           </div>
 
-          {/* CENTER (5 cols): Interactive Attribute Matrix + SVG Radar Chart */}
+          {/* CENTER (5 cols): Attribute Matrix + SVG Radar Chart */}
           <div data-reveal className="lg:col-span-5">
             <TacticalPanel
-              accent="cyan"
+              accent="neutral"
+              interactive={false}
               className="h-full"
               innerClassName="flex flex-col justify-between p-5"
             >
-              <div className="mb-4 flex items-center justify-between border-b border-[#1C1D24] pb-3">
-                <div className="flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.15em] text-[#8E92A4]">
+              <div className="mb-4 flex items-center justify-between border-b border-[#26282E] pb-3">
+                <div className="flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.15em] text-[#7C808A]">
                   <Shield className="h-3.5 w-3.5 text-[#FF2A2A]" />
                   <span>{t.dossier.statsHeading}</span>
                 </div>
-                <span className="font-tektur text-xs font-bold text-[#FF2A2A]">
+                <span className="font-tektur text-xs font-bold text-[#F5F5F7]">
                   {selectedStat.code} // {selectedStat.value}%
                 </span>
               </div>
 
-              {/* 2x2 Compact Interactive Stat Tiles */}
               <div className="grid grid-cols-2 gap-3">
                 {t.dossier.stats.map((stat) => {
                   const isActive = stat.code === activeStatCode;
@@ -332,26 +336,28 @@ export const OperatorDossier: React.FC = () => {
                       }}
                       className={`cursor-pointer border p-3.5 text-left transition-tactical ${
                         isActive
-                          ? 'border-[#FF2A2A] bg-[#150A0C]'
-                          : 'border-[#1C1D24] bg-[#08080A] hover:border-[#2B2D38]'
+                          ? 'border-[#FF2A2A] bg-[#17191E]'
+                          : 'border-[#26282E] bg-[#060708] hover:border-[#7C808A]/60'
                       }`}
                     >
                       <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.12em]">
-                        <span className="text-[#FF2A2A]">[{stat.code}]</span>
+                        <span className={isActive ? 'text-[#FF2A2A]' : 'text-[#7C808A]'}>
+                          [{stat.code}]
+                        </span>
                         <span
                           className={`h-1.5 w-1.5 ${
-                            isActive ? 'bg-[#FF2A2A]' : 'bg-[#2B2D38]'
+                            isActive ? 'bg-[#FF2A2A]' : 'bg-[#26282E]'
                           }`}
                         />
                       </div>
                       <div
-                        className="mt-1 font-tektur text-3xl font-bold text-white"
+                        className="mt-1 font-tektur text-3xl font-bold text-[#F5F5F7]"
                         data-count-to={stat.value}
                         data-count-suffix="%"
                       >
                         {stat.value}%
                       </div>
-                      <div className="mt-1 font-mono-tech text-[10px] tracking-[0.08em] text-[#8E92A4]">
+                      <div className="mt-1 font-mono-tech text-[10px] tracking-[0.08em] text-[#7C808A]">
                         {stat.label}
                       </div>
                     </button>
@@ -359,8 +365,7 @@ export const OperatorDossier: React.FC = () => {
                 })}
               </div>
 
-              {/* Dynamic SVG Radar Chart + Breakdown */}
-              <div className="mt-5 flex flex-col items-center gap-4 border border-[#1C1D24] bg-[#08080A] p-4 sm:flex-row">
+              <div className="mt-5 flex flex-col items-center gap-4 border border-[#26282E] bg-[#060708] p-4 sm:flex-row">
                 <InteractiveRadarChart
                   values={t.dossier.stats}
                   activeCode={activeStatCode}
@@ -369,11 +374,11 @@ export const OperatorDossier: React.FC = () => {
                     setActiveStatCode(code);
                   }}
                 />
-                <div className="w-full border-t border-[#1C1D24] pt-3 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4">
-                  <div className="font-tektur text-xs font-bold tracking-[0.1em] text-[#FF2A2A]">
-                    [{selectedStat.code}] {selectedStat.label}
+                <div className="w-full border-t border-[#26282E] pt-3 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4">
+                  <div className="font-tektur text-xs font-bold tracking-[0.1em] text-[#F5F5F7]">
+                    <span className="text-[#FF2A2A]">[{selectedStat.code}]</span> {selectedStat.label}
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-[#8E92A4]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#7C808A]">
                     {selectedStat.desc}
                   </p>
                 </div>
@@ -381,35 +386,40 @@ export const OperatorDossier: React.FC = () => {
             </TacticalPanel>
           </div>
 
-          {/* RIGHT (3 cols): Live Stream Ops + Diverse Mission Status Cards */}
+          {/* RIGHT (3 cols): Live Stream Ops + Active Missions */}
           <div data-reveal className="flex flex-col gap-5 lg:col-span-3">
             <TacticalPanel
-              accent="emerald"
+              accent="neutral"
+              interactive={false}
               innerClassName="flex flex-col justify-between p-4"
             >
               <div>
-                <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2.5">
-                  <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[#8E92A4]">
+                <div className="mb-3 flex items-center justify-between border-b border-[#26282E] pb-2.5">
+                  <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[#7C808A]">
                     {t.dossier.broadcastHeading}
                   </span>
-                  <span className="flex items-center gap-1.5 font-tektur text-[10px] font-bold text-[#10B981]">
-                    <span className="h-2 w-2 animate-pulse bg-[#10B981]" />
+                  <span className="flex items-center gap-1.5 font-tektur text-[10px] font-bold text-[#F5F5F7]">
+                    <span
+                      className={`h-2 w-2 animate-pulse ${
+                        liveMetrics.twitch.isLive ? 'bg-[#FF2A2A]' : 'bg-[#F5F5F7]'
+                      }`}
+                    />
                     {liveMetrics.twitch.isLive ? 'LIVE' : 'ONLINE'}
                   </span>
                 </div>
 
-                <div className="border border-[#1C1D24] bg-[#08080A] p-3">
+                <div className="border border-[#26282E] bg-[#060708] p-3">
                   <div className="mb-1 flex items-center gap-1.5 font-mono-tech text-[10px] tracking-[0.12em] text-[#FF2A2A]">
                     <Radio className="h-3.5 w-3.5" />
                     <span>{t.dossier.broadcastChannel}</span>
                   </div>
-                  <div className="font-tektur text-sm font-bold text-white">
+                  <div className="font-tektur text-sm font-bold text-[#F5F5F7]">
                     {telemetry.dossier.streamFocus}
                   </div>
                 </div>
 
-                <div className="mt-2.5 flex items-center gap-2 border border-[#1C1D24] bg-[#08080A] px-3 py-2 font-mono-tech text-[10px] tracking-[0.08em] text-[#8E92A4]">
-                  <Users className="h-3.5 w-3.5 shrink-0 text-[#FF2A2A]" />
+                <div className="mt-2.5 flex items-center gap-2 border border-[#26282E] bg-[#060708] px-3 py-2 font-mono-tech text-[10px] tracking-[0.08em] text-[#7C808A]">
+                  <Users className="h-3.5 w-3.5 shrink-0 text-[#F5F5F7]" />
                   <span>
                     {liveMetrics.discord.members}{' '}
                     {lang === 'ru' ? 'ОПЕРАТИВНИКОВ // 321Ч ГОЛОСА' : 'OPERATIVES // 321H VOICE'}
@@ -423,7 +433,6 @@ export const OperatorDossier: React.FC = () => {
                 href="https://www.youtube.com/@nixzzzon"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={playClickLatch}
                 onMouseEnter={playHoverTick}
                 className="mt-3 w-full"
                 innerClassName="py-2.5 font-tektur text-xs font-bold tracking-[0.1em]"
@@ -433,22 +442,22 @@ export const OperatorDossier: React.FC = () => {
               </ChamferButton>
             </TacticalPanel>
 
-            {/* Diverse Mission Cards (Radial Ring / Beta / Dev) */}
+            {/* Monochrome Mission Status Cards */}
             <TacticalPanel
-              accent="amber"
+              accent="neutral"
+              interactive={false}
               className="flex-1"
               innerClassName="p-4 flex flex-col justify-between"
             >
-              <div className="mb-3 flex items-center justify-between border-b border-[#1C1D24] pb-2.5 font-mono-tech text-[10px] tracking-[0.14em] text-[#8E92A4]">
+              <div className="mb-3 flex items-center justify-between border-b border-[#26282E] pb-2.5 font-mono-tech text-[10px] tracking-[0.14em] text-[#7C808A]">
                 <span>{t.dossier.questLogHeading}</span>
                 <span className="text-[#FF2A2A]">LIVE</span>
               </div>
 
               <div className="space-y-2.5">
-                {/* 1. Challenge 34: Dynamic Europe/Moscow Tracker */}
-                <div className="flex items-center justify-between gap-3 border border-[#FF2A2A]/50 bg-[#08080A] p-3">
+                <div className="flex items-center justify-between gap-3 border border-[#FF2A2A]/50 bg-[#060708] p-3">
                   <div>
-                    <div className="font-tektur text-xs font-bold text-white">
+                    <div className="font-tektur text-xs font-bold text-[#F5F5F7]">
                       {challengeTitle}
                     </div>
                     <div className="mt-1 inline-flex items-center gap-1.5 font-mono-tech text-[9px] font-bold text-[#FF2A2A]">
@@ -459,32 +468,30 @@ export const OperatorDossier: React.FC = () => {
                   <RadialGaugeSvg pct={challengePct} />
                 </div>
 
-                {/* 2. NIXZZON RPG OS V1.0: Beta 75% Module */}
-                <div className="flex items-center justify-between gap-3 border border-[#38BDF8]/40 bg-[#060709] p-3">
+                <div className="flex items-center justify-between gap-3 border border-[#26282E] bg-[#060708] p-3">
                   <div>
-                    <div className="font-tektur text-xs font-bold text-white">
+                    <div className="font-tektur text-xs font-bold text-[#F5F5F7]">
                       {t.dossier.roadmap[1].title}
                     </div>
-                    <div className="mt-1 font-mono-tech text-[9px] font-bold text-[#38BDF8]">
+                    <div className="mt-1 font-mono-tech text-[9px] font-bold text-[#7C808A]">
                       {t.dossier.roadmap[1].status}
                     </div>
                   </div>
-                  <div className="flex h-10 w-10 items-center justify-center border border-[#38BDF8]/40 bg-[#38BDF8]/10 text-[#38BDF8]">
-                    <Cpu className="h-5 w-5 animate-pulse" />
+                  <div className="flex h-10 w-10 items-center justify-center border border-[#26282E] bg-[#111215] text-[#F5F5F7]">
+                    <Cpu className="h-5 w-5" />
                   </div>
                 </div>
 
-                {/* 3. Premiere Project V1.0: In Dev */}
-                <div className="flex items-center justify-between gap-3 border border-[#F59E0B]/30 bg-[#060709] p-3">
+                <div className="flex items-center justify-between gap-3 border border-[#26282E] bg-[#060708] p-3">
                   <div>
-                    <div className="font-tektur text-xs font-bold text-white">
+                    <div className="font-tektur text-xs font-bold text-[#F5F5F7]">
                       {t.dossier.roadmap[2].title}
                     </div>
-                    <div className="mt-1 font-mono-tech text-[9px] font-bold text-[#F59E0B]">
+                    <div className="mt-1 font-mono-tech text-[9px] font-bold text-[#7C808A]">
                       {t.dossier.roadmap[2].status}
                     </div>
                   </div>
-                  <div className="flex h-10 w-10 items-center justify-center border border-[#F59E0B]/35 bg-[#F59E0B]/10 text-[#F59E0B]">
+                  <div className="flex h-10 w-10 items-center justify-center border border-[#26282E] bg-[#111215] text-[#7C808A]">
                     <Wrench className="h-4 w-4" />
                   </div>
                 </div>

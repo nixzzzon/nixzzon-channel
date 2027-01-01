@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg-void: #060709;
-  --bg-surface: rgba(13, 15, 20, 0.82);
+  --bg-void: #060708;
+  --bg-surface: #111215;
+  --bg-elevated: #17191E;
+  --bg-surface-glass: rgba(17, 18, 21, 0.88);
   --accent-red: #FF2A2A;
-  --accent-red-dark: #E60000;
-  --accent-cyan: #38BDF8;
-  --accent-amber: #F59E0B;
-  --accent-emerald: #10B981;
-  --text-primary: #FFFFFF;
-  --border-carbon: #1C1D24;
-  --border-active: #2B2D38;
-  --text-phosphor: #8E92A4;
+  --accent-red-dark: #D91E1E;
+  --text-primary: #F5F5F7;
+  --border-carbon: #26282E;
+  --border-active: #3A3D47;
+  --text-phosphor: #7C808A;
+  --mx: -999px;
+  --my: -999px;
 }
 
 @layer base {
@@ -65,34 +66,66 @@
 /* Fixed Seamless Micro-Grid */
 .tactical-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    linear-gradient(to right, rgba(245, 245, 247, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 245, 247, 0.03) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .tactical-grid-dense {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(245, 245, 247, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 245, 247, 0.032) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
-/* Film Grain Texture Overlay (opacity: 0.032) */
-.global-film-noise {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  opacity: 0.032;
+/* Cursor Grid Spotlight ("Optical Flashlight") — updated via --mx/--my in rAF */
+.cursor-grid-spotlight {
+  background-image:
+    linear-gradient(to right, rgba(245, 245, 247, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 245, 247, 0.14) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(220px circle at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
+  mask-image: radial-gradient(220px circle at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
 }
 
-/* Layered Metallic / Glass Panel Depth */
+/* Dither / Halftone Texture Pattern (Nothing OS / retro terminal style) */
+.dither-bg {
+  background-image: radial-gradient(rgba(245, 245, 247, 0.11) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+.dither-bg-subtle {
+  background-image: radial-gradient(rgba(245, 245, 247, 0.075) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+/* Media Desaturation at rest -> 100% full color on hover (250ms) */
+.media-desat {
+  filter: saturate(0.65) contrast(1.06);
+  transition: filter 250ms cubic-bezier(0.16, 1, 0.3, 1), transform 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 250ms ease;
+}
+
+.group:hover .media-desat,
+.media-desat:hover {
+  filter: saturate(1) contrast(1.04);
+}
+
+/* Film Grain Texture Overlay (opacity: 0.03) */
+.global-film-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.03;
+}
+
+/* Layered Metallic Surface Depth */
 .tactical-depth-panel {
-  background-color: rgba(13, 15, 20, 0.82);
+  background-color: var(--bg-surface-glass);
   backdrop-filter: blur(4px);
   box-shadow:
     0 20px 50px -12px rgba(0, 0, 0, 0.85),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    inset 0 1px 0 rgba(245, 245, 247, 0.07);
 }
 
-/* Tactical Anti-Glare Glass Surface + Subtle CRT Scan Beam */
+/* Tactical Anti-Glare Glass Surface + Subtle Monochrome CRT Scan Beam */
 .crt-surface::after {
   content: '';
   position: absolute;
@@ -101,20 +134,20 @@
   background:
     linear-gradient(
       125deg,
-      rgba(255, 255, 255, 0.03) 0%,
-      rgba(255, 255, 255, 0.012) 28%,
+      rgba(245, 245, 247, 0.025) 0%,
+      rgba(245, 245, 247, 0.008) 28%,
       transparent 48%,
-      rgba(255, 255, 255, 0.018) 76%,
+      rgba(245, 245, 247, 0.015) 76%,
       transparent 100%
     ),
     repeating-linear-gradient(
       to bottom,
-      rgba(255, 255, 255, 0.012) 0px,
-      rgba(255, 255, 255, 0.012) 1px,
+      rgba(245, 245, 247, 0.012) 0px,
+      rgba(245, 245, 247, 0.012) 1px,
       transparent 1px,
       transparent 4px
     );
-  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.42);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.46);
 }
 
 @keyframes crtBeamSweep {
@@ -138,18 +171,18 @@
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(56, 189, 248, 0.045) 48%,
+    rgba(245, 245, 247, 0.03) 48%,
     rgba(255, 255, 255, 0.06) 50%,
     transparent 100%
   );
-  animation: crtBeamSweep 6.5s linear infinite;
+  animation: crtBeamSweep 6.8s linear infinite;
 }
 
 .scanlines {
   background: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.01) 0px,
-    rgba(255, 255, 255, 0.01) 1px,
+    rgba(245, 245, 247, 0.012) 0px,
+    rgba(245, 245, 247, 0.012) 1px,
     transparent 1px,
     transparent 4px
   );
@@ -157,35 +190,35 @@
 
 .anamorphic-bar {
   box-shadow:
-    0 0 12px rgba(255, 42, 42, 0.7),
-    0 0 2px rgba(255, 255, 255, 0.65);
+    0 0 12px rgba(255, 42, 42, 0.65),
+    0 0 2px rgba(245, 245, 247, 0.5);
 }
 
 .anamorphic-legendary {
   box-shadow:
-    0 20px 50px -12px rgba(0, 0, 0, 0.85),
-    0 0 38px -10px rgba(255, 42, 42, 0.42);
+    0 20px 50px -12px rgba(0, 0, 0, 0.88),
+    0 0 36px -10px rgba(255, 42, 42, 0.4);
 }
 
-/* Platinum / White Victory Glow & Scanner */
+/* Monochrome White Victory Glow & Scanner */
 .victory-glow {
   box-shadow:
-    0 20px 50px -12px rgba(0, 0, 0, 0.85),
-    0 0 42px -6px rgba(255, 255, 255, 0.42),
-    0 0 18px -4px rgba(210, 235, 255, 0.35);
+    0 20px 50px -12px rgba(0, 0, 0, 0.9),
+    0 0 40px -6px rgba(245, 245, 247, 0.38),
+    0 0 18px -6px rgba(255, 42, 42, 0.28);
 }
 
 @keyframes victoryFlash {
   0% {
-    box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+    box-shadow: 0 0 0 rgba(245, 245, 247, 0);
     filter: brightness(1);
   }
   25% {
-    box-shadow: 0 0 55px rgba(255, 255, 255, 0.85);
-    filter: brightness(1.45);
+    box-shadow: 0 0 55px rgba(245, 245, 247, 0.85);
+    filter: brightness(1.4);
   }
   100% {
-    box-shadow: 0 0 28px -6px rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 28px -6px rgba(245, 245, 247, 0.35);
     filter: brightness(1);
   }
 }
@@ -207,6 +240,35 @@
   animation: victoryScan 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
+/* Target Lock Hover Corner Contraction */
+.target-corner {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+}
+
+.group:hover .target-corner-tl,
+.target-lock:hover .target-corner-tl {
+  transform: translate(2px, 2px);
+  border-color: #FF2A2A;
+}
+
+.group:hover .target-corner-tr,
+.target-lock:hover .target-corner-tr {
+  transform: translate(-2px, 2px);
+  border-color: #FF2A2A;
+}
+
+.group:hover .target-corner-bl,
+.target-lock:hover .target-corner-bl {
+  transform: translate(2px, -2px);
+  border-color: #FF2A2A;
+}
+
+.group:hover .target-corner-br,
+.target-lock:hover .target-corner-br {
+  transform: translate(-2px, -2px);
+  border-color: #FF2A2A;
+}
+
 /* Light Sweep Hover */
 .light-sweep {
   overflow: hidden;
@@ -223,7 +285,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.12) 50%,
+    rgba(245, 245, 247, 0.1) 50%,
     transparent 100%
   );
   transform: translateX(-160%) skewX(-25deg);
@@ -235,45 +297,45 @@
   transform: translateX(280%) skewX(-25deg);
 }
 
-/* Subtle Neon Glow + Chromatic Burst on Headings */
+/* Strictly White / Red Glitch Burst (120ms, zero blue/cyan channel) */
 @keyframes chromaticBurst {
   0% {
     text-shadow: 0 0 0 transparent;
   }
-  25% {
-    text-shadow: -2px 0 rgba(255, 42, 42, 0.85), 2px 0 rgba(56, 189, 248, 0.85);
+  30% {
+    text-shadow: -2px 0 rgba(255, 42, 42, 0.9), 2px 0 rgba(245, 245, 247, 0.85);
   }
-  65% {
-    text-shadow: 1.5px 0 rgba(255, 42, 42, 0.55), -1.5px 0 rgba(56, 189, 248, 0.5);
+  70% {
+    text-shadow: 1.5px 0 rgba(255, 42, 42, 0.65), -1.5px 0 rgba(245, 245, 247, 0.6);
   }
   100% {
-    text-shadow: 0 0 18px rgba(255, 42, 42, 0.35);
+    text-shadow: 0 0 14px rgba(255, 42, 42, 0.3);
   }
 }
 
 .chromatic-hover {
-  transition: text-shadow 200ms ease-out;
+  transition: text-shadow 140ms ease-out;
 }
 
 .chromatic-hover:hover {
-  animation: chromaticBurst 280ms steps(2, end) forwards;
+  animation: chromaticBurst 120ms steps(2, end) forwards;
 }
 
 .chromatic-victory {
-  animation: chromaticBurst 360ms steps(2, end) 2;
+  animation: chromaticBurst 180ms steps(2, end) 2;
 }
 
 /* VHS Signal Lock */
 @keyframes vhsSignalLock {
   0% {
-    opacity: 0.5;
-    transform: translateX(-5px) skewX(-1.5deg);
-    filter: brightness(1.35) contrast(1.18);
+    opacity: 0.52;
+    transform: translateX(-4px) skewX(-1.2deg);
+    filter: brightness(1.28) contrast(1.16);
   }
   45% {
-    opacity: 0.88;
-    transform: translateX(3px) skewX(0.8deg);
-    filter: brightness(1.12);
+    opacity: 0.9;
+    transform: translateX(2px) skewX(0.6deg);
+    filter: brightness(1.1);
   }
   100% {
     opacity: 1;
@@ -326,24 +388,24 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #060709;
+  background: #060708;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2B2D38;
+  background: #26282E;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #FF2A2A;
 }
 
-/* Tactical Frost / Cold Ops Winter Theme */
+/* Monochrome Frost / Cold Ops Winter Theme (white/gray only) */
 @keyframes frostVignettePulse {
   0%, 100% {
-    box-shadow: inset 0 0 70px rgba(190, 235, 255, 0.035);
+    box-shadow: inset 0 0 70px rgba(245, 245, 247, 0.025);
   }
   50% {
-    box-shadow: inset 0 0 110px rgba(190, 235, 255, 0.075);
+    box-shadow: inset 0 0 110px rgba(245, 245, 247, 0.055);
   }
 }
 
@@ -363,15 +425,15 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(220, 239, 255, 0.45) 14%,
-    rgba(220, 239, 255, 0.78) 38%,
-    rgba(220, 239, 255, 0.3) 56%,
-    rgba(220, 239, 255, 0.7) 82%,
+    rgba(245, 245, 247, 0.38) 14%,
+    rgba(245, 245, 247, 0.72) 38%,
+    rgba(245, 245, 247, 0.25) 56%,
+    rgba(245, 245, 247, 0.65) 82%,
     transparent 100%
   );
-  box-shadow: 0 1px 6px rgba(190, 235, 255, 0.25);
+  box-shadow: 0 1px 6px rgba(245, 245, 247, 0.22);
 }
 
 [data-winter='true'] .frost-btn:hover {
-  box-shadow: 0 0 18px -4px rgba(190, 235, 255, 0.55);
+  box-shadow: 0 0 18px -4px rgba(245, 245, 247, 0.42);
 }

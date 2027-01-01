@@ -8,7 +8,7 @@ interface TacticalBarProps {
   value: number;
   max?: number;
   segments?: number;
-  tone?: 'red' | 'emerald' | 'slate' | 'cyan';
+  tone?: 'red' | 'white' | 'slate';
   heightClass?: string;
   gapClass?: string;
   animateOnScroll?: boolean;
@@ -62,13 +62,11 @@ export const TacticalBar: React.FC<TacticalBarProps> = ({
   }, [animateOnScroll, litCount, segments]);
 
   const activeColor =
-    tone === 'emerald'
-      ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.65)]'
-      : tone === 'cyan'
-        ? 'bg-[#00F0FF] shadow-[0_0_8px_rgba(0,240,255,0.6)]'
-        : tone === 'slate'
-          ? 'bg-[#8E92A4]'
-          : 'bg-[#FF2A2A] anamorphic-bar';
+    tone === 'white'
+      ? 'bg-[#F5F5F7] shadow-[0_0_8px_rgba(245,245,247,0.5)]'
+      : tone === 'slate'
+        ? 'bg-[#7C808A]'
+        : 'bg-[#FF2A2A] anamorphic-bar';
 
   return (
     <div
@@ -88,7 +86,7 @@ export const TacticalBar: React.FC<TacticalBarProps> = ({
             key={idx}
             data-lit={isLit ? 'true' : 'false'}
             className={`${heightClass} -skew-x-[24deg] transition-colors duration-200 ${
-              isLit ? activeColor : 'bg-[#1C1D24]'
+              isLit ? activeColor : 'bg-[#26282E]'
             }`}
           />
         );

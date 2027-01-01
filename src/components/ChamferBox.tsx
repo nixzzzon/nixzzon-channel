@@ -39,9 +39,9 @@ export const ChamferBox: React.FC<ChamferBoxProps> = ({
   variant = 'tl-br',
   className = '',
   innerClassName = '',
-  borderColor = 'bg-[#1C1D24]',
+  borderColor = 'bg-[#26282E]',
   hoverBorderColor = '',
-  surfaceClassName = 'bg-[#0D0E12]',
+  surfaceClassName = 'bg-[#111215]',
   lightSweep = false,
   onClick,
   onMouseEnter,
@@ -90,6 +90,7 @@ interface ChamferButtonProps {
   disabled?: boolean;
   onClick?: React.MouseEventHandler<HTMLElement>;
   onMouseEnter?: React.MouseEventHandler<HTMLElement>;
+  onMouseLeave?: React.MouseEventHandler<HTMLElement>;
 }
 
 export const ChamferButton: React.FC<ChamferButtonProps> = ({
@@ -109,23 +110,24 @@ export const ChamferButton: React.FC<ChamferButtonProps> = ({
   disabled = false,
   onClick,
   onMouseEnter,
+  onMouseLeave,
 }) => {
   const outerClip = buildChamferPolygon(cut, variant);
   const innerClip = buildChamferPolygon(Math.max(2, cut - 1), variant);
 
   const frameColors =
     tone === 'primary' || active
-      ? 'bg-[#FF2A2A] hover:bg-[#FF5555]'
+      ? 'bg-[#FF2A2A] hover:bg-[#FF4444]'
       : tone === 'ghost'
-        ? 'bg-[#1C1D24] hover:bg-[#FF2A2A]'
-        : 'bg-[#2B2D38] hover:bg-[#FF2A2A]';
+        ? 'bg-[#26282E] hover:bg-[#FF2A2A]'
+        : 'bg-[#3A3D47] hover:bg-[#FF2A2A]';
 
   const fillColors =
     tone === 'primary' || active
-      ? 'bg-[#FF2A2A] text-white hover:bg-[#E60000]'
+      ? 'bg-[#FF2A2A] text-[#F5F5F7] hover:bg-[#D91E1E]'
       : tone === 'ghost'
-        ? 'bg-[#08080A] text-[#8E92A4] hover:bg-[#0D0E12] hover:text-white'
-        : 'bg-[#0D0E12] text-white hover:bg-[#14161D]';
+        ? 'bg-[#060708] text-[#7C808A] hover:bg-[#111215] hover:text-[#F5F5F7]'
+        : 'bg-[#111215] text-[#F5F5F7] hover:bg-[#17191E]';
 
   const innerContent = (
     <span
@@ -152,6 +154,7 @@ export const ChamferButton: React.FC<ChamferButtonProps> = ({
         aria-label={ariaLabel}
         onClick={onClick}
         onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
         style={{ clipPath: outerClip }}
         className={`frost-btn group ${baseDisplay} cursor-pointer p-[1px] transition-all duration-150 ${frameColors} ${className}`}
       >
@@ -168,6 +171,7 @@ export const ChamferButton: React.FC<ChamferButtonProps> = ({
       disabled={disabled}
       onClick={onClick}
       onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
       style={{ clipPath: outerClip }}
       className={`frost-btn group ${baseDisplay} cursor-pointer p-[1px] transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${frameColors} ${className}`}
     >

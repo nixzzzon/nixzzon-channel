@@ -56,7 +56,7 @@ export const OperativeAvatar: React.FC<OperativeAvatarProps> = ({
       {idx === 2 && (
         /* 3. Stealth Drone Unit */
         <>
-          <polygon points="32,12 52,28 42,48 22,48 12,28" stroke="#00F0FF" strokeWidth="1.6" />
+          <polygon points="32,12 52,28 42,48 22,48 12,28" stroke="#F5F5F7" strokeWidth="1.6" />
           <circle cx="32" cy="31" r="7" stroke="#FF2A2A" strokeWidth="1.8" />
           <circle cx="32" cy="31" r="2.5" fill="#FFFFFF" />
           <line x1="10" y1="18" x2="20" y2="24" stroke="#8E92A4" strokeWidth="1.5" />
@@ -106,8 +106,8 @@ export const OperativeAvatar: React.FC<OperativeAvatarProps> = ({
         /* 8. Quad-Optic Night Vision */
         <>
           <rect x="16" y="16" width="32" height="32" stroke="#8E92A4" strokeWidth="1.4" />
-          <circle cx="24" cy="28" r="5" stroke="#00F0FF" strokeWidth="1.8" />
-          <circle cx="40" cy="28" r="5" stroke="#00F0FF" strokeWidth="1.8" />
+          <circle cx="24" cy="28" r="5" stroke="#F5F5F7" strokeWidth="1.8" />
+          <circle cx="40" cy="28" r="5" stroke="#F5F5F7" strokeWidth="1.8" />
           <circle cx="24" cy="40" r="3.5" stroke="#FF2A2A" strokeWidth="1.5" />
           <circle cx="40" cy="40" r="3.5" stroke="#FF2A2A" strokeWidth="1.5" />
         </>
@@ -127,7 +127,7 @@ export const OperativeAvatar: React.FC<OperativeAvatarProps> = ({
         <>
           <polygon points="32,10 50,24 44,50 20,50 14,24" fill="#14161D" stroke="#FF2A2A" strokeWidth="1.6" />
           <path d="M20 29 H44" stroke="#FFFFFF" strokeWidth="2.2" />
-          <path d="M24 38 H40" stroke="#00F0FF" strokeWidth="1.6" />
+          <path d="M24 38 H40" stroke="#7C808A" strokeWidth="1.6" />
           <path d="M28 44 H36" stroke="#FF2A2A" strokeWidth="1.6" />
         </>
       )}
@@ -162,7 +162,7 @@ export const OperativeAvatar: React.FC<OperativeAvatarProps> = ({
       {idx === 13 && (
         /* 14. Targeting Core */
         <>
-          <polygon points="32,10 54,32 32,54 10,32" stroke="#00F0FF" strokeWidth="1.6" />
+          <polygon points="32,10 54,32 32,54 10,32" stroke="#F5F5F7" strokeWidth="1.6" />
           <rect x="24" y="24" width="16" height="16" stroke="#FF2A2A" strokeWidth="1.8" />
           <circle cx="32" cy="32" r="3" fill="#FFFFFF" />
         </>

@@ -264,6 +264,14 @@ interface OperativeNotification {
   text: string;
 }
 
+interface OperativeContractStatus {
+  stepBuild: boolean;
+  stepInspect: boolean;
+  stepDrop: boolean;
+  completedCount: number;
+  allComplete: boolean;
+}
+
 interface OperativeProfileContextValue {
   profile: OperativeProfile;
   drawerOpen: boolean;
@@ -274,6 +282,7 @@ interface OperativeProfileContextValue {
   maxCallingCardTier: number;
   cloudSyncReady: boolean;
   maxExplorationBonus: boolean;
+  contract: OperativeContractStatus;
   setMaxExplorationBonus: (unlocked: boolean) => void;
   updateCallsign: (next: string) => void;
   updateRole: (role: OperativeRole) => void;
@@ -751,6 +760,24 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
     };
   }, [profile.level, profile.xp]);
 
+  const contract = useMemo<OperativeContractStatus>(() => {
+    const stepBuild = Boolean(profile.rpgClass);
+    const stepInspect =
+      profile.completedQuests.includes('watch_transmission') ||
+      profile.completedQuests.includes('watch_client_edit') ||
+      profile.completedQuests.includes('arsenal_inspect');
+    const stepDrop =
+      Boolean(profile.drawnCard) || profile.completedQuests.includes('card_drop');
+    const completedCount = [stepBuild, stepInspect, stepDrop].filter(Boolean).length;
+    return {
+      stepBuild,
+      stepInspect,
+      stepDrop,
+      completedCount,
+      allComplete: completedCount === 3,
+    };
+  }, [profile.rpgClass, profile.completedQuests, profile.drawnCard]);
+
   return (
     <OperativeProfileContext.Provider
       value={{
@@ -763,6 +790,7 @@ export const OperativeProfileProvider: React.FC<{ children: React.ReactNode }> =
         maxCallingCardTier,
         cloudSyncReady: localProfileStorage.cloudSyncReady,
         maxExplorationBonus,
+        contract,
         setMaxExplorationBonus,
         updateCallsign,
         updateRole,

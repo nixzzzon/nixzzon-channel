@@ -67,7 +67,7 @@ export const WinterOverlay: React.FC<WinterOverlayProps> = ({ enabled }) => {
 
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(220, 239, 255, ${f.alpha})`;
+        ctx.fillStyle = `rgba(245, 245, 247, ${f.alpha})`;
         ctx.fill();
       }
 

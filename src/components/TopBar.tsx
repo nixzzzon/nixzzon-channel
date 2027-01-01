@@ -1,5 +1,13 @@
-import React, { useEffect, useState } from 'react';
-import { Menu, Radio, Snowflake, Volume2, VolumeX, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  Menu,
+  Radio,
+  SlidersHorizontal,
+  Snowflake,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useOperativeProfile } from '../context/OperativeProfileContext';
 import { useTacticalAudio } from '../hooks/useTacticalAudio';
@@ -25,23 +33,23 @@ export const TopBar: React.FC<TopBarProps> = ({
   onToggleWinter,
 }) => {
   const { lang, toggleLang, t } = useLanguage();
-  const {
-    profile,
-    setDrawerOpen,
-    levelProgressPct,
-    completeQuest,
-  } = useOperativeProfile();
+  const { profile, setDrawerOpen, contract, completeQuest } = useOperativeProfile();
   const {
     muted,
+    sfxVolume,
     ambientEnabled,
     toggleMute,
+    setSfxVolume,
     toggleAmbient,
     playHoverTick,
     playClickLatch,
+    playSwitch,
   } = useTacticalAudio();
 
   const [utcNow, setUtcNow] = useState<string>(() => formatUtcTime(new Date()));
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sysOpen, setSysOpen] = useState(false);
+  const sysRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -50,8 +58,26 @@ export const TopBar: React.FC<TopBarProps> = ({
     return () => window.clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    if (!sysOpen) return;
+    const onDocClick = (e: MouseEvent) => {
+      if (sysRef.current && !sysRef.current.contains(e.target as Node)) {
+        setSysOpen(false);
+      }
+    };
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSysOpen(false);
+    };
+    window.addEventListener('mousedown', onDocClick);
+    window.addEventListener('keydown', onEsc);
+    return () => {
+      window.removeEventListener('mousedown', onDocClick);
+      window.removeEventListener('keydown', onEsc);
+    };
+  }, [sysOpen]);
+
   const handleToggleLang = () => {
-    playClickLatch();
+    playSwitch();
     toggleLang();
     completeQuest('toggle_comms', 35, 'COMMS_CALIBRATOR');
   };
@@ -62,7 +88,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   };
 
   const handleToggleAmbient = () => {
-    playClickLatch();
+    playSwitch();
     toggleAmbient();
   };
 
@@ -72,31 +98,31 @@ export const TopBar: React.FC<TopBarProps> = ({
     onNavigate(sectionId);
   };
 
+  // Max 5 clean, concise top-level navigation items
   const navItems = [
-    { id: 'dossier', label: t.topbar.nav01, shortLabel: t.topbar.navShort01 },
-    { id: 'protocol', label: t.topbar.nav02, shortLabel: t.topbar.navShort02 },
-    { id: 'transmissions', label: t.topbar.nav03, shortLabel: t.topbar.navShort03 },
-    { id: 'client-production', label: t.topbar.nav04, shortLabel: t.topbar.navShort04 },
-    { id: 'arsenal', label: t.topbar.nav05, shortLabel: t.topbar.navShort05 },
-    { id: 'bro-baza', label: t.topbar.nav06, shortLabel: t.topbar.navShort06 },
-    { id: 'card-drop', label: t.topbar.nav07, shortLabel: t.topbar.navShort07 },
+    { id: 'dossier', label: t.topbar.navDossier },
+    { id: 'media-hub', label: t.topbar.navMedia },
+    { id: 'arsenal', label: t.topbar.navArsenal },
+    { id: 'bro-baza', label: t.topbar.navBaza },
+    { id: 'card-drop', label: t.topbar.navDrop },
   ];
 
   const showProfileBeacon = !profile.testedBeacons.includes('profile');
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-[#1C1D24] bg-[#060709]/92 backdrop-blur-sm transition-tactical">
-      <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-2 px-3 lg:px-5">
+    <header className="fixed top-0 right-0 left-0 z-50 border-b border-[#26282E] bg-[#060708]/94 backdrop-blur-sm transition-tactical">
+      <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-1.5 px-2.5 sm:gap-2 sm:px-3 lg:px-6">
         {/* Left: Status Pulse & Brand */}
         <button
           type="button"
           onClick={() => handleNavClick('hero')}
           onMouseEnter={playHoverTick}
-          className="flex shrink-0 cursor-pointer items-center gap-2 text-left whitespace-nowrap"
+          className="flex shrink-0 cursor-pointer items-center gap-2.5 text-left whitespace-nowrap"
         >
           <ChamferBox
             cut={5}
-            borderColor="bg-[#2B2D38]"
+            borderColor="bg-[#26282E]"
+            surfaceClassName="bg-[#111215]"
             className="h-7 w-7 shrink-0"
             innerClassName="p-0.5 flex items-center justify-center"
           >
@@ -106,21 +132,21 @@ export const TopBar: React.FC<TopBarProps> = ({
               className="h-5 w-5 object-contain"
             />
           </ChamferBox>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2 shrink-0 items-center justify-center">
-              <span className="absolute inline-flex h-full w-full animate-ping bg-[#10B981] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 bg-[#10B981]" />
+              <span className="absolute inline-flex h-full w-full animate-ping bg-[#F5F5F7] opacity-65" />
+              <span className="relative inline-flex h-2 w-2 bg-[#F5F5F7]" />
             </span>
-            <span className="font-tektur text-[11px] font-bold tracking-[0.1em] text-white">
-              <span className="min-[1440px]:hidden">NIXZZON</span>
-              <span className="hidden min-[1440px]:inline">{t.topbar.sysOnline}</span>
+            <span className="font-tektur text-[11px] font-bold tracking-[0.12em] text-[#F5F5F7]">
+              <span className="md:hidden">NIXZZON</span>
+              <span className="hidden md:inline">{t.topbar.sysOnline}</span>
             </span>
           </div>
         </button>
 
-        {/* Center: Nav Anchors (compact on <1440px so right controls never clip) */}
+        {/* Center: Clean 5-Item HUD Nav */}
         <nav
-          className="hidden items-center gap-0.5 xl:flex"
+          className="hidden items-center gap-1 lg:flex"
           aria-label="Primary HUD Navigation"
         >
           {navItems.map((item) => (
@@ -129,16 +155,15 @@ export const TopBar: React.FC<TopBarProps> = ({
               type="button"
               onClick={() => handleNavClick(item.id)}
               onMouseEnter={playHoverTick}
-              className="cursor-pointer px-1.5 py-1.5 font-tektur text-[10px] font-semibold tracking-[0.06em] whitespace-nowrap text-[#8E92A4] transition-tactical hover:bg-[#0D0E12] hover:text-white min-[1440px]:px-2"
+              className="cursor-pointer border border-transparent px-3 py-1.5 font-tektur text-[11px] font-semibold tracking-[0.1em] whitespace-nowrap text-[#7C808A] transition-tactical hover:border-[#26282E] hover:bg-[#111215] hover:text-[#F5F5F7]"
             >
-              <span className="min-[1440px]:hidden">{item.shortLabel}</span>
-              <span className="hidden min-[1440px]:inline">{item.label}</span>
+              {item.label}
             </button>
           ))}
         </nav>
 
-        {/* Right: Highlighted Operative Capsule, EN/RU, Winter, AMB, SFX, UTC */}
-        <div className="flex shrink-0 items-center gap-1 whitespace-nowrap lg:gap-1.5">
+        {/* Right: Operative Profile Button + EN|RU + Unified [SYS] Mixer + UTC */}
+        <div className="flex shrink-0 items-center gap-1 whitespace-nowrap sm:gap-1.5">
           <button
             type="button"
             onClick={() => {
@@ -152,38 +177,56 @@ export const TopBar: React.FC<TopBarProps> = ({
             <ChamferBox
               cut={7}
               borderColor="bg-[#FF2A2A]"
-              surfaceClassName="bg-[#150A0C] group-hover:bg-[#240C10]"
+              surfaceClassName="bg-[#17191E] group-hover:bg-[#221012]"
               lightSweep
-              innerClassName="flex items-center gap-1.5 px-2 py-1"
+              innerClassName="flex items-center gap-1.5 px-2 py-1 sm:gap-2 sm:px-2.5"
             >
               <OperativeAvatar
                 avatarId={profile.avatarId}
                 callsign={profile.callsign}
-                className="h-5 w-5 shrink-0 border border-[#2B2D38]"
+                className="h-5 w-5 shrink-0 border border-[#26282E]"
               />
-              <div className="flex items-center gap-1.5 font-tektur text-[10px] tracking-[0.06em]">
-                <span className="hidden font-bold text-white sm:inline">
+              <div className="flex items-center gap-1.5 font-tektur text-[10px] tracking-[0.08em]">
+                <span className="hidden font-bold text-[#F5F5F7] sm:inline">
                   {profile.callsign}
                 </span>
-                <span className="font-bold text-[#F59E0B]">
+                <span className="text-[#7C808A] hidden sm:inline">//</span>
+                <span className="font-bold text-[#F5F5F7]">
                   {t.topbar.lvl} {profile.level}
                 </span>
               </div>
-              <div className="hidden h-1.5 w-8 border border-[#2B2D38] bg-[#08080A] 2xl:block">
-                <div
-                  className="h-full bg-[#FF2A2A] anamorphic-bar transition-all duration-300"
-                  style={{ width: `${levelProgressPct}%` }}
-                />
+
+              {/* Compact 3-Step Contract Progress Dots */}
+              <div
+                className="hidden items-center gap-1 border-l border-[#26282E] pl-2 md:flex"
+                title={`Contract ${contract.completedCount}/3`}
+              >
+                {[contract.stepBuild, contract.stepInspect, contract.stepDrop].map(
+                  (done, idx) => (
+                    <span
+                      key={idx}
+                      className={`h-1.5 w-1.5 ${
+                        done
+                          ? contract.allComplete
+                            ? 'bg-[#FF2A2A]'
+                            : 'bg-[#F5F5F7]'
+                          : 'bg-[#26282E]'
+                      }`}
+                    />
+                  )
+                )}
               </div>
+
               {showProfileBeacon && (
-                <span className="relative flex h-2 w-2 shrink-0">
+                <span className="relative flex h-1.5 w-1.5 shrink-0">
                   <span className="absolute inline-flex h-full w-full animate-ping bg-[#FF2A2A] opacity-85" />
-                  <span className="relative inline-flex h-2 w-2 bg-[#FF2A2A]" />
+                  <span className="relative inline-flex h-1.5 w-1.5 bg-[#FF2A2A]" />
                 </span>
               )}
             </ChamferBox>
           </button>
 
+          {/* EN | RU Switch */}
           <ChamferButton
             cut={6}
             tone="ghost"
@@ -192,89 +235,153 @@ export const TopBar: React.FC<TopBarProps> = ({
             ariaLabel="Toggle Language"
             innerClassName="px-2 py-1.5 font-tektur text-[10px] tracking-[0.06em]"
           >
-            <span className={lang === 'en' ? 'text-[#FF2A2A] font-bold' : 'text-[#8E92A4]'}>
+            <span className={lang === 'en' ? 'font-bold text-[#FF2A2A]' : 'text-[#7C808A]'}>
               EN
             </span>
-            <span className="mx-0.5 text-[#2B2D38]">|</span>
-            <span className={lang === 'ru' ? 'text-[#FF2A2A] font-bold' : 'text-[#8E92A4]'}>
+            <span className="mx-0.5 text-[#26282E]">|</span>
+            <span className={lang === 'ru' ? 'font-bold text-[#FF2A2A]' : 'text-[#7C808A]'}>
               RU
             </span>
           </ChamferButton>
 
-          {/* Winter Frost Toggle [❄] */}
-          <ChamferButton
-            cut={6}
-            tone={winterEnabled ? 'secondary' : 'ghost'}
-            onClick={() => {
-              playClickLatch();
-              onToggleWinter();
-            }}
-            onMouseEnter={playHoverTick}
-            ariaLabel="Toggle Winter Frost Theme"
-            title="Toggle Cold Ops Frost"
-            className="hidden sm:inline-flex"
-            innerClassName={`px-2 py-1.5 font-tektur text-[10px] ${
-              winterEnabled ? 'border-[#DCEFFF]/40 text-[#DCEFFF]' : ''
-            }`}
-          >
-            <Snowflake
-              className={`h-3.5 w-3.5 shrink-0 ${
-                winterEnabled ? 'text-[#DCEFFF]' : 'text-[#8E92A4]'
-              }`}
-            />
-          </ChamferButton>
+          {/* Unified [SYS] Mixer Button & Popover */}
+          <div ref={sysRef} className="relative">
+            <ChamferButton
+              cut={6}
+              tone={sysOpen ? 'primary' : 'ghost'}
+              active={sysOpen}
+              onClick={() => {
+                playSwitch();
+                setSysOpen((v) => !v);
+              }}
+              onMouseEnter={playHoverTick}
+              ariaLabel="Open System Audio & FX Mixer"
+              innerClassName="px-2 py-1.5 font-tektur text-[10px] font-bold tracking-[0.08em] sm:px-2.5"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden sm:inline">{t.topbar.sysBtn}</span>
+              {(ambientEnabled || muted) && (
+                <span
+                  className={`h-1.5 w-1.5 shrink-0 ${
+                    muted ? 'bg-[#7C808A]' : 'bg-[#FF2A2A]'
+                  }`}
+                />
+              )}
+            </ChamferButton>
 
-          {/* Procedural Dark Ambient Toggle [AMB] */}
-          <ChamferButton
-            cut={6}
-            tone={ambientEnabled ? 'primary' : 'ghost'}
-            active={ambientEnabled}
-            onClick={handleToggleAmbient}
-            onMouseEnter={playHoverTick}
-            ariaLabel="Toggle Dark Ambient"
-            className="hidden sm:inline-flex"
-            innerClassName="px-2 py-1.5 font-tektur text-[10px] font-bold tracking-[0.06em]"
-          >
-            <Radio className="h-3 w-3 shrink-0" />
-            <span>{t.topbar.amb}</span>
-          </ChamferButton>
+            {sysOpen && (
+              <div className="vhs-lock absolute right-0 mt-2 w-64 z-50">
+                <ChamferBox
+                  cut={10}
+                  borderColor="bg-[#26282E]"
+                  surfaceClassName="bg-[#111215]"
+                  className="shadow-[0_20px_50px_-10px_rgba(0,0,0,0.95)]"
+                  innerClassName="p-3.5 space-y-3"
+                >
+                  <div className="flex items-center justify-between border-b border-[#26282E] pb-2 font-mono-tech text-[10px] tracking-[0.14em] text-[#7C808A]">
+                    <span>{t.topbar.sysTitle}</span>
+                    <span className="text-[#FF2A2A]">
+                      {muted ? 'MUTED' : 'LIVE'}
+                    </span>
+                  </div>
 
-          <ChamferButton
-            cut={6}
-            tone="ghost"
-            onClick={handleToggleAudio}
-            onMouseEnter={playHoverTick}
-            ariaLabel="Toggle Sound Effects"
-            className="hidden sm:inline-flex"
-            innerClassName="px-2 py-1.5 font-tektur text-[10px] tracking-[0.06em]"
-          >
-            {muted ? (
-              <VolumeX className="h-3 w-3 shrink-0 text-[#8E92A4]" />
-            ) : (
-              <Volume2 className="h-3 w-3 shrink-0 text-[#FF2A2A]" />
+                  {/* Ambient MP3 Toggle */}
+                  <button
+                    type="button"
+                    onClick={handleToggleAmbient}
+                    onMouseEnter={playHoverTick}
+                    className={`flex w-full cursor-pointer items-center justify-between border px-3 py-2 font-tektur text-[11px] font-bold tracking-[0.08em] transition-tactical ${
+                      ambientEnabled
+                        ? 'border-[#FF2A2A] bg-[#FF2A2A]/15 text-[#F5F5F7]'
+                        : 'border-[#26282E] bg-[#060708] text-[#7C808A] hover:text-[#F5F5F7]'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      <Radio className={`h-3.5 w-3.5 ${ambientEnabled ? 'text-[#FF2A2A]' : ''}`} />
+                      {t.topbar.ambLabel}
+                    </span>
+                    <span className={ambientEnabled ? 'text-[#FF2A2A]' : 'text-[#7C808A]'}>
+                      {ambientEnabled ? 'ON' : 'OFF'}
+                    </span>
+                  </button>
+
+                  {/* SFX Volume + Mute */}
+                  <div className="border border-[#26282E] bg-[#060708] px-3 py-2.5 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <button
+                        type="button"
+                        onClick={handleToggleAudio}
+                        className="flex cursor-pointer items-center gap-2 font-tektur text-[11px] font-bold tracking-[0.08em] text-[#F5F5F7] hover:text-[#FF2A2A]"
+                      >
+                        {muted ? (
+                          <VolumeX className="h-3.5 w-3.5 text-[#7C808A]" />
+                        ) : (
+                          <Volume2 className="h-3.5 w-3.5 text-[#FF2A2A]" />
+                        )}
+                        <span>{t.topbar.sfxLabel}</span>
+                      </button>
+                      <span className="font-mono-tech text-[10px] text-[#7C808A] tabular-nums">
+                        {muted ? 'MUTE' : `${sfxVolume}%`}
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={0}
+                      max={100}
+                      value={muted ? 0 : sfxVolume}
+                      onChange={(e) => setSfxVolume(Number(e.target.value))}
+                      aria-label="SFX volume"
+                      className="h-1 w-full cursor-pointer accent-[#FF2A2A]"
+                    />
+                  </div>
+
+                  {/* Winter FX Toggle */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSwitch();
+                      onToggleWinter();
+                    }}
+                    onMouseEnter={playHoverTick}
+                    className={`flex w-full cursor-pointer items-center justify-between border px-3 py-2 font-tektur text-[11px] font-bold tracking-[0.08em] transition-tactical ${
+                      winterEnabled
+                        ? 'border-[#F5F5F7]/50 bg-[#17191E] text-[#F5F5F7]'
+                        : 'border-[#26282E] bg-[#060708] text-[#7C808A] hover:text-[#F5F5F7]'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      <Snowflake className="h-3.5 w-3.5" />
+                      {t.topbar.winterLabel}
+                    </span>
+                    <span>{winterEnabled ? 'ON' : 'OFF'}</span>
+                  </button>
+                </ChamferBox>
+              </div>
             )}
-            <span>{muted ? t.topbar.sfxOff : t.topbar.sfxOn}</span>
-          </ChamferButton>
+          </div>
 
+          {/* Live UTC Clock */}
           <ChamferBox
             cut={6}
-            borderColor="bg-[#1C1D24]"
+            borderColor="bg-[#26282E]"
+            surfaceClassName="bg-[#111215]"
             className="hidden md:block"
-            innerClassName="flex items-center gap-1.5 px-2.5 py-1.5 font-mono-tech text-[10px] tracking-[0.08em] text-[#8E92A4]"
+            innerClassName="flex items-center gap-1.5 px-2.5 py-1.5 font-mono-tech text-[10px] tracking-[0.08em] text-[#7C808A]"
           >
             <span className="text-[#FF2A2A]">{t.topbar.utc}</span>
-            <span className="text-white tabular-nums">{utcNow}</span>
+            <span className="text-[#F5F5F7] tabular-nums">{utcNow}</span>
           </ChamferBox>
 
+          {/* Mobile Menu Toggle */}
           <ChamferButton
             cut={6}
             tone="ghost"
             onClick={() => {
-              playClickLatch();
+              playSwitch();
               setMobileMenuOpen((v) => !v);
             }}
             ariaLabel="Toggle Navigation Menu"
-            className="xl:hidden"
+            className="shrink-0 lg:hidden"
             innerClassName="h-8 w-8 p-0"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -284,7 +391,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Mobile Nav Drawer */}
       {mobileMenuOpen && (
-        <div className="border-t border-[#1C1D24] bg-[#0D0E12] px-4 py-3 xl:hidden">
+        <div className="border-t border-[#26282E] bg-[#111215] px-4 py-3 lg:hidden">
           <div className="flex flex-col gap-2">
             {navItems.map((item) => (
               <ChamferButton
@@ -298,44 +405,6 @@ export const TopBar: React.FC<TopBarProps> = ({
                 {item.label}
               </ChamferButton>
             ))}
-            <div className="grid grid-cols-3 gap-2">
-              <ChamferButton
-                cut={7}
-                tone="ghost"
-                onClick={handleToggleAudio}
-                className="w-full"
-                innerClassName="justify-between px-3 py-2 font-tektur text-xs"
-              >
-                <span>SFX</span>
-                <span className="text-[#FF2A2A]">
-                  {muted ? t.topbar.sfxOff : t.topbar.sfxOn}
-                </span>
-              </ChamferButton>
-              <ChamferButton
-                cut={7}
-                tone={ambientEnabled ? 'primary' : 'ghost'}
-                active={ambientEnabled}
-                onClick={handleToggleAmbient}
-                className="w-full"
-                innerClassName="justify-between px-3 py-2 font-tektur text-xs"
-              >
-                <span>{t.topbar.amb}</span>
-                <span>{ambientEnabled ? 'ON' : 'OFF'}</span>
-              </ChamferButton>
-              <ChamferButton
-                cut={7}
-                tone={winterEnabled ? 'secondary' : 'ghost'}
-                onClick={() => {
-                  playClickLatch();
-                  onToggleWinter();
-                }}
-                className="w-full"
-                innerClassName="justify-between px-3 py-2 font-tektur text-xs"
-              >
-                <Snowflake className="h-3.5 w-3.5 text-[#DCEFFF]" />
-                <span>{winterEnabled ? 'ON' : 'OFF'}</span>
-              </ChamferButton>
-            </div>
           </div>
         </div>
       )}

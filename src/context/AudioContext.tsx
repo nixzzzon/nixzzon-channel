@@ -7,21 +7,52 @@ import React, {
   useState,
 } from 'react';
 
-const STORAGE_KEY = 'nixzzon_sfx_muted';
+const MUTE_STORAGE_KEY = 'nixzzon_sfx_muted';
+const VOLUME_STORAGE_KEY = 'nixzzon_sfx_volume';
 const AMBIENT_TARGET_VOLUME = 0.22;
 const FADE_DURATION_MS = 600;
+const MASTER_SFX_CAP = 0.35;
+const HOVER_THROTTLE_MS = 55;
+
+type SfxKey = 'hover' | 'click' | 'switch' | 'radar' | 'checkpoint' | 'victory';
+
+const SFX_URLS: Record<SfxKey, string> = {
+  hover: '/assets/sfx/sfx_hover.mp3',
+  click: '/assets/sfx/sfx_click.mp3',
+  switch: '/assets/sfx/sfx_switch.mp3',
+  radar: '/assets/sfx/sfx_radar.mp3',
+  checkpoint: '/assets/sfx/sfx_checkpoint.mp3',
+  victory: '/assets/sfx/sfx_victory.mp3',
+};
+
+// Keep individual SFX playback clean & punchy without overpowering the UI
+const SFX_CONFIG: Record<
+  SfxKey,
+  { gain: number; maxDurSec?: number; fadeOutSec?: number }
+> = {
+  hover: { gain: 0.42, maxDurSec: 0.22, fadeOutSec: 0.06 },
+  click: { gain: 0.72, maxDurSec: 0.35, fadeOutSec: 0.08 },
+  switch: { gain: 0.62, maxDurSec: 0.38, fadeOutSec: 0.08 },
+  radar: { gain: 0.55, maxDurSec: 0.9, fadeOutSec: 0.2 },
+  checkpoint: { gain: 0.6, maxDurSec: 1.4, fadeOutSec: 0.35 },
+  victory: { gain: 0.78, maxDurSec: 2.8, fadeOutSec: 0.6 },
+};
 
 interface TacticalAudioContextValue {
   muted: boolean;
+  sfxVolume: number; // 0..100
   ambientEnabled: boolean;
   toggleMute: () => void;
   setMuted: (val: boolean) => void;
+  setSfxVolume: (val: number) => void;
   toggleAmbient: () => void;
   setVideoAudioActive: (active: boolean) => void;
   playHoverTick: () => void;
   playClickLatch: () => void;
+  playSwitch: () => void;
   playMetricBass: () => void;
   playRadarPing: () => void;
+  playCheckpoint: () => void;
   playCardFlip: () => void;
   playVictoryChord: () => void;
   playBootChime: () => void;
@@ -36,15 +67,35 @@ export const TacticalAudioProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [muted, setMutedState] = useState<boolean>(() => {
     try {
-      return localStorage.getItem(STORAGE_KEY) === 'true';
+      return localStorage.getItem(MUTE_STORAGE_KEY) === 'true';
     } catch {
       return false;
     }
   });
+
+  const [sfxVolume, setSfxVolumeState] = useState<number>(() => {
+    try {
+      const raw = localStorage.getItem(VOLUME_STORAGE_KEY);
+      if (raw !== null) {
+        const parsed = Number(raw);
+        if (Number.isFinite(parsed)) return Math.max(0, Math.min(100, parsed));
+      }
+      return 85;
+    } catch {
+      return 85;
+    }
+  });
+
   const [ambientEnabled, setAmbientEnabled] = useState(false);
   const [videoAudioActive, setVideoAudioActive] = useState(false);
 
   const ctxRef = useRef<AudioContext | null>(null);
+  const masterGainRef = useRef<GainNode | null>(null);
+  const buffersRef = useRef<Partial<Record<SfxKey, AudioBuffer>>>({});
+  const failedRef = useRef<Set<SfxKey>>(new Set());
+  const loadingStartedRef = useRef(false);
+  const lastHoverRef = useRef(0);
+  const lastCheckpointRef = useRef(0);
   const ambientAudioRef = useRef<HTMLAudioElement | null>(null);
   const fadeRafRef = useRef<number | null>(null);
 
@@ -55,19 +106,65 @@ export const TacticalAudioProvider: React.FC<{ children: React.ReactNode }> = ({
         window.AudioContext ||
         (window as unknown as { webkitAudioContext?: typeof AudioContext })
           .webkitAudioContext;
-      if (AudioCtx) {
-        ctxRef.current = new AudioCtx();
-      }
+      if (!AudioCtx) return null;
+      const ctx = new AudioCtx();
+      const master = ctx.createGain();
+      master.gain.value = muted ? 0 : (sfxVolume / 100) * MASTER_SFX_CAP;
+      master.connect(ctx.destination);
+      ctxRef.current = ctx;
+      masterGainRef.current = master;
     }
-    if (ctxRef.current && ctxRef.current.state === 'suspended') {
+    if (ctxRef.current.state === 'suspended') {
       ctxRef.current.resume().catch(() => {});
     }
     return ctxRef.current;
-  }, []);
+  }, [muted, sfxVolume]);
 
+  // Keep masterGain synced with mute + sfxVolume (capped strictly at 0.35)
+  useEffect(() => {
+    const master = masterGainRef.current;
+    const ctx = ctxRef.current;
+    if (!master || !ctx) return;
+    const target = muted ? 0 : (sfxVolume / 100) * MASTER_SFX_CAP;
+    master.gain.setTargetAtTime(target, ctx.currentTime, 0.02);
+  }, [muted, sfxVolume]);
+
+  // Preload & decode all 6 Foley samples into AudioBuffers (graceful fallback on 404/error)
+  const preloadSamples = useCallback(async () => {
+    if (loadingStartedRef.current || typeof window === 'undefined') return;
+    const ctx = getContext();
+    if (!ctx) return;
+    loadingStartedRef.current = true;
+
+    const entries = Object.entries(SFX_URLS) as [SfxKey, string][];
+    await Promise.allSettled(
+      entries.map(async ([key, url]) => {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) {
+            failedRef.current.add(key);
+            return;
+          }
+          const contentType = res.headers.get('content-type') ?? '';
+          if (contentType.includes('text/html')) {
+            failedRef.current.add(key);
+            return;
+          }
+          const arr = await res.arrayBuffer();
+          const decoded = await ctx.decodeAudioData(arr);
+          buffersRef.current[key] = decoded;
+        } catch {
+          failedRef.current.add(key);
+        }
+      })
+    );
+  }, [getContext]);
+
+  // Unlock AudioContext & kick off non-blocking sample preload on first user gesture
   useEffect(() => {
     const unlock = () => {
       getContext();
+      void preloadSamples();
     };
     window.addEventListener('pointerdown', unlock, { once: true, passive: true });
     window.addEventListener('keydown', unlock, { once: true, passive: true });
@@ -75,7 +172,7 @@ export const TacticalAudioProvider: React.FC<{ children: React.ReactNode }> = ({
       window.removeEventListener('pointerdown', unlock);
       window.removeEventListener('keydown', unlock);
     };
-  }, [getContext]);
+  }, [getContext, preloadSamples]);
 
   const fadeAmbientTo = useCallback(
     (audio: HTMLAudioElement, targetVol: number, pauseOnZero: boolean) => {
@@ -161,7 +258,23 @@ export const TacticalAudioProvider: React.FC<{ children: React.ReactNode }> = ({
   const setMuted = useCallback((val: boolean) => {
     setMutedState(val);
     try {
-      localStorage.setItem(STORAGE_KEY, String(val));
+      localStorage.setItem(MUTE_STORAGE_KEY, String(val));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const setSfxVolume = useCallback((val: number) => {
+    const clamped = Math.max(0, Math.min(100, Math.round(val)));
+    setSfxVolumeState(clamped);
+    if (clamped === 0) {
+      setMutedState(true);
+    } else if (clamped > 0) {
+      setMutedState(false);
+    }
+    try {
+      localStorage.setItem(VOLUME_STORAGE_KEY, String(clamped));
+      localStorage.setItem(MUTE_STORAGE_KEY, String(clamped === 0));
     } catch {
       // ignore storage errors
     }
@@ -171,7 +284,7 @@ export const TacticalAudioProvider: React.FC<{ children: React.ReactNode }> = ({
     setMutedState((prev) => {
       const next = !prev;
       try {
-        localStorage.setItem(STORAGE_KEY, String(next));
+        localStorage.setItem(MUTE_STORAGE_KEY, String(next));
       } catch {
         // ignore storage errors
       }
@@ -183,20 +296,21 @@ export const TacticalAudioProvider: React.FC<{ children: React.ReactNode }> = ({
     setAmbientEnabled((prev) => !prev);
   }, []);
 
-  // Warm low-pass filtered synth helper
-  const playFilteredTone = useCallback(
+  // Soft low-pass synthesized fallback (zero console errors when a sample is unavailable)
+  const playSynthTone = useCallback(
     (
       freqStart: number,
       freqEnd: number,
       duration: number,
       type: OscillatorType,
       volume: number,
-      cutoffHz = 620,
+      cutoffHz = 560,
       delay = 0
     ) => {
-      if (muted) return;
+      if (muted || sfxVolume <= 0) return;
       const ctx = getContext();
-      if (!ctx) return;
+      const master = masterGainRef.current;
+      if (!ctx || !master) return;
 
       const now = ctx.currentTime + delay;
       const osc = ctx.createOscillator();
@@ -211,7 +325,7 @@ export const TacticalAudioProvider: React.FC<{ children: React.ReactNode }> = ({
 
       filter.type = 'lowpass';
       filter.frequency.setValueAtTime(cutoffHz, now);
-      filter.Q.setValueAtTime(1.1, now);
+      filter.Q.setValueAtTime(1.0, now);
 
       gain.gain.setValueAtTime(0.0001, now);
       gain.gain.linearRampToValueAtTime(volume, now + 0.008);
@@ -219,74 +333,165 @@ export const TacticalAudioProvider: React.FC<{ children: React.ReactNode }> = ({
 
       osc.connect(filter);
       filter.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(master);
 
       osc.start(now);
-      osc.stop(now + duration + 0.015);
+      osc.stop(now + duration + 0.02);
     },
-    [muted, getContext]
+    [muted, sfxVolume, getContext]
+  );
+
+  // Play decoded AudioBuffer with fallback
+  const playSample = useCallback(
+    (key: SfxKey, rate = 1, fallback?: () => void): boolean => {
+      if (muted || sfxVolume <= 0) return false;
+      const ctx = getContext();
+      const master = masterGainRef.current;
+      if (!ctx || !master) return false;
+
+      if (!loadingStartedRef.current) {
+        void preloadSamples();
+      }
+
+      const buffer = buffersRef.current[key];
+      if (!buffer) {
+        fallback?.();
+        return false;
+      }
+
+      try {
+        const cfg = SFX_CONFIG[key];
+        const source = ctx.createBufferSource();
+        const gain = ctx.createGain();
+        source.buffer = buffer;
+        source.playbackRate.value = rate;
+
+        const now = ctx.currentTime;
+        const effectiveDur = cfg.maxDurSec
+          ? Math.min(buffer.duration / Math.max(0.25, rate), cfg.maxDurSec)
+          : buffer.duration / Math.max(0.25, rate);
+        const fadeOut = Math.min(cfg.fadeOutSec ?? 0.08, effectiveDur * 0.45);
+
+        gain.gain.setValueAtTime(cfg.gain, now);
+        if (cfg.maxDurSec && effectiveDur >= cfg.maxDurSec) {
+          gain.gain.setValueAtTime(cfg.gain, Math.max(now, now + effectiveDur - fadeOut));
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + effectiveDur);
+        }
+
+        source.connect(gain);
+        gain.connect(master);
+        source.start(now);
+        if (cfg.maxDurSec) {
+          source.stop(now + effectiveDur + 0.03);
+        }
+        return true;
+      } catch {
+        fallback?.();
+        return false;
+      }
+    },
+    [muted, sfxVolume, getContext, preloadSamples]
   );
 
   const playHoverTick = useCallback(() => {
-    playFilteredTone(260, 175, 0.028, 'triangle', 0.045, 520);
-  }, [playFilteredTone]);
+    const now = performance.now();
+    if (now - lastHoverRef.current < HOVER_THROTTLE_MS) return;
+    lastHoverRef.current = now;
+    const rate = 0.94 + Math.random() * 0.12;
+    playSample('hover', rate, () => {
+      playSynthTone(240, 160, 0.03, 'triangle', 0.18, 480);
+    });
+  }, [playSample, playSynthTone]);
 
   const playClickLatch = useCallback(() => {
-    playFilteredTone(135, 62, 0.055, 'triangle', 0.085, 420);
-    playFilteredTone(420, 240, 0.032, 'sine', 0.04, 650, 0.01);
-  }, [playFilteredTone]);
+    playSample('click', 1, () => {
+      playSynthTone(135, 62, 0.06, 'triangle', 0.34, 420);
+      playSynthTone(380, 220, 0.03, 'sine', 0.16, 620, 0.01);
+    });
+  }, [playSample, playSynthTone]);
+
+  const playSwitch = useCallback(() => {
+    playSample('switch', 1, () => {
+      playSynthTone(190, 280, 0.07, 'triangle', 0.28, 560);
+    });
+  }, [playSample, playSynthTone]);
 
   const playMetricBass = useCallback(() => {
-    playFilteredTone(98, 55, 0.14, 'sine', 0.1, 380);
-    playFilteredTone(220, 180, 0.07, 'triangle', 0.035, 520, 0.01);
-  }, [playFilteredTone]);
+    playSample('click', 0.82, () => {
+      playSynthTone(98, 55, 0.14, 'sine', 0.36, 360);
+    });
+  }, [playSample, playSynthTone]);
 
   const playRadarPing = useCallback(() => {
-    playFilteredTone(392, 440, 0.12, 'sine', 0.055, 720);
-  }, [playFilteredTone]);
+    playSample('radar', 1, () => {
+      playSynthTone(392, 440, 0.14, 'sine', 0.22, 680);
+    });
+  }, [playSample, playSynthTone]);
+
+  const playCheckpoint = useCallback(() => {
+    const now = performance.now();
+    if (now - lastCheckpointRef.current < 320) return;
+    lastCheckpointRef.current = now;
+    playSample('checkpoint', 1, () => {
+      playSynthTone(196, 293.66, 0.16, 'triangle', 0.26, 600);
+      playSynthTone(392, 392, 0.22, 'sine', 0.18, 680, 0.08);
+    });
+  }, [playSample, playSynthTone]);
 
   const playCardFlip = useCallback(() => {
-    playFilteredTone(150, 310, 0.11, 'triangle', 0.075, 640);
-  }, [playFilteredTone]);
+    playSample('switch', 1.08, () => {
+      playSynthTone(150, 310, 0.11, 'triangle', 0.28, 620);
+    });
+  }, [playSample, playSynthTone]);
 
   const playVictoryChord = useCallback(() => {
-    playFilteredTone(130.81, 130.81, 0.48, 'triangle', 0.08, 620, 0);
-    playFilteredTone(196.0, 196.0, 0.45, 'triangle', 0.06, 700, 0.05);
-    playFilteredTone(246.94, 246.94, 0.42, 'sine', 0.055, 760, 0.1);
-    playFilteredTone(293.66, 293.66, 0.45, 'sine', 0.05, 780, 0.15);
-    playFilteredTone(329.63, 329.63, 0.55, 'sine', 0.06, 800, 0.2);
-  }, [playFilteredTone]);
+    playSample('victory', 1, () => {
+      playSynthTone(130.81, 130.81, 0.45, 'triangle', 0.28, 580, 0);
+      playSynthTone(196.0, 196.0, 0.42, 'triangle', 0.22, 640, 0.06);
+      playSynthTone(246.94, 246.94, 0.4, 'sine', 0.2, 700, 0.12);
+      playSynthTone(329.63, 329.63, 0.5, 'sine', 0.22, 740, 0.18);
+    });
+  }, [playSample, playSynthTone]);
 
   const playBootChime = useCallback(() => {
-    playFilteredTone(146.83, 146.83, 0.14, 'triangle', 0.055, 480, 0);
-    playFilteredTone(220.0, 220.0, 0.16, 'sine', 0.05, 580, 0.09);
-    playFilteredTone(293.66, 329.63, 0.24, 'sine', 0.055, 680, 0.18);
-  }, [playFilteredTone]);
+    playSample('checkpoint', 1.04, () => {
+      playSynthTone(146.83, 146.83, 0.14, 'triangle', 0.2, 480, 0);
+      playSynthTone(220.0, 220.0, 0.16, 'sine', 0.18, 560, 0.09);
+      playSynthTone(293.66, 329.63, 0.22, 'sine', 0.2, 640, 0.18);
+    });
+  }, [playSample, playSynthTone]);
 
   const playCliBeep = useCallback(() => {
-    playFilteredTone(240, 180, 0.05, 'triangle', 0.05, 520);
-  }, [playFilteredTone]);
+    playSample('switch', 1.12, () => {
+      playSynthTone(240, 180, 0.05, 'triangle', 0.2, 500);
+    });
+  }, [playSample, playSynthTone]);
 
   const playLevelUpChord = useCallback(() => {
-    playFilteredTone(196.0, 196.0, 0.18, 'triangle', 0.065, 580, 0);
-    playFilteredTone(246.94, 246.94, 0.2, 'sine', 0.055, 660, 0.07);
-    playFilteredTone(293.66, 293.66, 0.24, 'sine', 0.06, 720, 0.14);
-    playFilteredTone(392.0, 392.0, 0.34, 'sine', 0.06, 780, 0.21);
-  }, [playFilteredTone]);
+    playSample('checkpoint', 1.15, () => {
+      playSynthTone(196.0, 196.0, 0.16, 'triangle', 0.24, 560, 0);
+      playSynthTone(246.94, 246.94, 0.18, 'sine', 0.22, 640, 0.07);
+      playSynthTone(392.0, 392.0, 0.3, 'sine', 0.22, 720, 0.14);
+    });
+  }, [playSample, playSynthTone]);
 
   return (
     <TacticalAudioContext.Provider
       value={{
         muted,
+        sfxVolume,
         ambientEnabled,
         toggleMute,
         setMuted,
+        setSfxVolume,
         toggleAmbient,
         setVideoAudioActive,
         playHoverTick,
         playClickLatch,
+        playSwitch,
         playMetricBass,
         playRadarPing,
+        playCheckpoint,
         playCardFlip,
         playVictoryChord,
         playBootChime,

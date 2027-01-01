@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type TacticalAccent = 'red' | 'cyan' | 'amber' | 'emerald' | 'neutral';
+export type TacticalAccent = 'red' | 'white' | 'neutral' | 'cyan' | 'amber' | 'emerald';
 
 interface TacticalPanelProps {
   children: React.ReactNode;
@@ -9,6 +9,7 @@ interface TacticalPanelProps {
   interactive?: boolean;
   lightSweep?: boolean;
   scanBeam?: boolean;
+  targetLock?: boolean;
   className?: string;
   innerClassName?: string;
   style?: React.CSSProperties;
@@ -31,31 +32,44 @@ const ACCENT_MAP: Record<
     bracket: '#FF2A2A',
     border: 'border-[#FF2A2A]/55',
     hoverBorder: 'hover:border-[#FF2A2A]',
-    hoverGlow: 'hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.9),0_0_26px_-8px_rgba(255,42,42,0.42)]',
+    hoverGlow:
+      'hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.92),0_0_24px_-8px_rgba(255,42,42,0.42)]',
   },
-  cyan: {
-    bracket: '#38BDF8',
-    border: 'border-[#38BDF8]/45',
-    hoverBorder: 'hover:border-[#38BDF8]',
-    hoverGlow: 'hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.9),0_0_26px_-8px_rgba(56,189,248,0.42)]',
-  },
-  amber: {
-    bracket: '#F59E0B',
-    border: 'border-[#F59E0B]/45',
-    hoverBorder: 'hover:border-[#F59E0B]',
-    hoverGlow: 'hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.9),0_0_26px_-8px_rgba(245,158,11,0.42)]',
-  },
-  emerald: {
-    bracket: '#10B981',
-    border: 'border-[#10B981]/45',
-    hoverBorder: 'hover:border-[#10B981]',
-    hoverGlow: 'hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.9),0_0_26px_-8px_rgba(16,185,129,0.42)]',
+  white: {
+    bracket: '#F5F5F7',
+    border: 'border-[#F5F5F7]/25',
+    hoverBorder: 'hover:border-[#FF2A2A]',
+    hoverGlow:
+      'hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.92),0_0_24px_-8px_rgba(255,42,42,0.34)]',
   },
   neutral: {
-    bracket: '#8E92A4',
-    border: 'border-white/10',
+    bracket: '#7C808A',
+    border: 'border-[#26282E]',
     hoverBorder: 'hover:border-[#FF2A2A]/80',
-    hoverGlow: 'hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.9),0_0_24px_-8px_rgba(255,42,42,0.35)]',
+    hoverGlow:
+      'hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.92),0_0_22px_-8px_rgba(255,42,42,0.32)]',
+  },
+  // Legacy aliases strictly mapped to monochrome/red palette
+  cyan: {
+    bracket: '#7C808A',
+    border: 'border-[#26282E]',
+    hoverBorder: 'hover:border-[#F5F5F7]/65',
+    hoverGlow:
+      'hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.92),0_0_22px_-8px_rgba(245,245,247,0.22)]',
+  },
+  amber: {
+    bracket: '#F5F5F7',
+    border: 'border-[#F5F5F7]/20',
+    hoverBorder: 'hover:border-[#FF2A2A]/85',
+    hoverGlow:
+      'hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.92),0_0_24px_-8px_rgba(255,42,42,0.35)]',
+  },
+  emerald: {
+    bracket: '#7C808A',
+    border: 'border-[#26282E]',
+    hoverBorder: 'hover:border-[#FF2A2A]/80',
+    hoverGlow:
+      'hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.92),0_0_22px_-8px_rgba(255,42,42,0.3)]',
   },
 };
 
@@ -66,6 +80,7 @@ export const TacticalPanel: React.FC<TacticalPanelProps> = ({
   interactive = true,
   lightSweep = false,
   scanBeam = false,
+  targetLock = false,
   className = '',
   innerClassName = '',
   style,
@@ -75,7 +90,8 @@ export const TacticalPanel: React.FC<TacticalPanelProps> = ({
   onMouseMove,
 }) => {
   const palette = ACCENT_MAP[accent];
-  const bracketColor = active && accent === 'neutral' ? '#FF2A2A' : palette.bracket;
+  const bracketColor = active ? '#FF2A2A' : palette.bracket;
+  const cornerCls = targetLock || interactive ? 'target-corner' : '';
 
   return (
     <div
@@ -85,30 +101,42 @@ export const TacticalPanel: React.FC<TacticalPanelProps> = ({
       onMouseMove={onMouseMove}
       style={style}
       className={`tactical-depth-panel relative rounded-none border transition-all duration-200 ${
-        active ? 'border-[#FF2A2A] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.9),0_0_28px_-8px_rgba(255,42,42,0.4)]' : palette.border
+        targetLock ? 'target-lock' : ''
+      } ${
+        active
+          ? 'border-[#FF2A2A] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.92),0_0_28px_-8px_rgba(255,42,42,0.42)]'
+          : palette.border
       } ${
         interactive ? `${palette.hoverBorder} ${palette.hoverGlow} hover:-translate-y-0.5` : ''
       } ${className}`}
     >
-      {/* 6px Corner Architectural L-Ticks */}
+      {/* 6px Corner Architectural L-Ticks (contract inward 2px on Target Lock hover) */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-[1px] -left-[1px] z-20 h-[6px] w-[6px] border-t border-l"
+        className={`pointer-events-none absolute -top-[1px] -left-[1px] z-20 h-[7px] w-[7px] border-t border-l ${cornerCls} ${
+          targetLock || interactive ? 'target-corner-tl' : ''
+        }`}
         style={{ borderColor: bracketColor }}
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-[1px] -right-[1px] z-20 h-[6px] w-[6px] border-t border-r"
+        className={`pointer-events-none absolute -top-[1px] -right-[1px] z-20 h-[7px] w-[7px] border-t border-r ${cornerCls} ${
+          targetLock || interactive ? 'target-corner-tr' : ''
+        }`}
         style={{ borderColor: bracketColor }}
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-[1px] -left-[1px] z-20 h-[6px] w-[6px] border-b border-l"
+        className={`pointer-events-none absolute -bottom-[1px] -left-[1px] z-20 h-[7px] w-[7px] border-b border-l ${cornerCls} ${
+          targetLock || interactive ? 'target-corner-bl' : ''
+        }`}
         style={{ borderColor: bracketColor }}
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-[1px] -bottom-[1px] z-20 h-[6px] w-[6px] border-r border-b"
+        className={`pointer-events-none absolute -right-[1px] -bottom-[1px] z-20 h-[7px] w-[7px] border-r border-b ${cornerCls} ${
+          targetLock || interactive ? 'target-corner-br' : ''
+        }`}
         style={{ borderColor: bracketColor }}
       />
 
